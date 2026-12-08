@@ -21,3 +21,10 @@ Všechna data jsou uložená jen v prohlížeči (localStorage).
 - 💸 Kapesné ($ → Kč), 🧳 seznam na balení
 - 💌 Dopis budoucímu já (otevře se v den odletu)
 - 🏅 18 odznaků, 🎁 „Můj rok Wrapped“, 🎨 barevné motivy
+
+### Nové ve v4
+- 📷 Fotky v deníku + 🖼️ galerie, 📖 všechny zápisy s hledáním, export deníku do .txt, 💭 otázka dne
+- 🗺️ Mapa navštívených států USA, 👥 kamarádi z USA (s Instagramem), 📆 týdenní návyky
+- 🎲 USA Bingo, 🧠 kvíz o USA (30 otázek), 📏 převodník jednotek, 💵 kalkulačka spropitného
+- 🔊 výslovnost slovíčka, 🔈 zvuky, 🎉 odpočet do víkendu, 25 odznaků
+- 🎆 tajný ohňostroj (klepni 5× na nadpis)

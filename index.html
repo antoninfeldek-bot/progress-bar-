@@ -160,7 +160,7 @@ label.l{display:block;font-size:.75rem;font-weight:700;color:var(--muted);margin
 
 /* NAV */
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--safe-bot));z-index:40;display:flex;gap:2px;padding:6px;border-radius:22px;background:rgba(10,14,32,.82);border:1px solid var(--line2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 15px 40px -10px #000}
-.nav a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 8px;border-radius:16px;font-size:.58rem;font-weight:700;color:var(--muted);text-decoration:none;min-width:50px}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px;border-radius:16px;font-size:.55rem;font-weight:700;color:var(--muted);text-decoration:none;min-width:46px}
 .nav a span{font-size:1.15rem}
 .nav a.on{background:rgba(124,108,255,.22);color:#fff}
 
@@ -235,6 +235,50 @@ textarea{min-height:110px;resize:vertical}
 .wrapped .t{font-size:1.15rem;font-weight:700;max-width:340px;animation:pop .5s .2s both}
 .wrapped .h{position:absolute;bottom:calc(24px + var(--safe-bot));font-size:.75rem;color:rgba(255,255,255,.6)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
+
+/* v4 */
+.states{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:12px}
+.st{aspect-ratio:1;border-radius:6px;font-size:.52rem;font-weight:800;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05);color:var(--dim);cursor:pointer;transition:transform .12s}
+.st:active{transform:scale(.85)}
+.st.v{background:var(--blue);color:#fff;box-shadow:0 0 10px -2px var(--blue)}
+.st.h{background:var(--red);color:#fff;box-shadow:0 0 12px -2px var(--red)}
+.bingo{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:12px}
+.bc{aspect-ratio:1;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:.55rem;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3px;cursor:pointer;line-height:1.15;transition:all .15s;color:#c8d0ee}
+.bc .ic{font-size:1.15rem;margin-bottom:2px}
+.bc.on{background:var(--grad);color:#fff;border-color:transparent;transform:scale(.96)}
+.bc.line{box-shadow:0 0 0 2px var(--amber)}
+.qopt{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--card2);margin-top:8px;font-weight:600;font-size:.88rem}
+.qopt.ok{background:rgba(46,229,157,.2);border-color:var(--green)}
+.qopt.bad{background:rgba(255,77,109,.2);border-color:var(--red)}
+.friend{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card2);margin-top:8px}
+.friend .av{width:40px;height:40px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.friend a{color:#c9c2ff;font-size:.75rem;text-decoration:none}
+.habits{margin-top:10px;overflow-x:auto}
+.habits table{width:100%;border-collapse:separate;border-spacing:3px;font-size:.75rem}
+.habits th{font-size:.6rem;color:var(--dim);font-weight:700}
+.habits td.n{font-weight:700;white-space:nowrap;padding-right:6px;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.hc{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer;margin:auto;font-size:.8rem}
+.hc.on{background:var(--green);border-color:var(--green);color:#03261a;font-weight:900}
+.hc.fut{opacity:.25;cursor:default}
+.hc.today{border-color:var(--amber)}
+.conv{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;margin-top:10px}
+.conv .sw{padding-bottom:10px;font-size:1.2rem;color:var(--muted)}
+.tips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tips button{padding:7px 12px;border-radius:11px;border:1px solid var(--line2);font-weight:700;font-size:.8rem}
+.tips button.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.tipres{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.tipres .stat{padding:10px}
+.tipres .stat b{font-size:1.1rem}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:pointer}
+.jphoto{margin-top:10px}
+.jphoto img{width:100%;border-radius:14px;max-height:260px;object-fit:cover;display:block}
+.prompt{margin-top:10px;font-size:.8rem;color:#c9c2ff;background:rgba(124,108,255,.1);border:1px solid rgba(124,108,255,.3);padding:8px 10px;border-radius:12px;cursor:pointer}
+.d.ph::before{content:"";position:absolute;top:2px;right:2px;width:5px;height:5px;border-radius:50%;background:#4fd1ff}
+.wkchip{margin-top:12px}
+.jitem{padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card2);margin-top:8px;cursor:pointer;font-size:.84rem}
+.jitem b{display:block;font-size:.75rem;color:var(--muted)}
+.jitem mark{background:var(--amber);color:#1a0f00;border-radius:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -252,7 +296,7 @@ textarea{min-height:110px;resize:vertical}
       <span class="chip">🇺🇸 Exchange Year</span>
       <span class="chip red" id="phaseChip">…</span>
     </div>
-    <h1>Už jsem skoro doma! ✈️</h1>
+    <h1 id="title" onclick="titleTap()" style="cursor:default">Už jsem skoro doma! ✈️</h1>
     <p class="tag" id="tagline">Každá sekunda tě přibližuje k návratu.</p>
 
     <div class="ringwrap">
@@ -276,6 +320,7 @@ textarea{min-height:110px;resize:vertical}
     <div class="monthticks" id="monthTicks"></div>
     <div class="dates"><span>🛬 <b id="dStart">–</b></span><span>🏠 <b id="dEnd">–</b></span></div>
 
+    <div class="chip green wkchip" id="wkChip">🎉 Do víkendu…</div>
     <div class="countdown">
       <div class="cd" id="cdD"><b>0</b><span>dní</span></div>
       <div class="cd" id="cdH"><b>0</b><span>hodin</span></div>
@@ -344,7 +389,7 @@ textarea{min-height:110px;resize:vertical}
       <button class="btn sm" id="chalBtn" onclick="doChallenge()">✓ Splněno</button>
       <div style="height:1px;background:var(--line);margin:16px 0"></div>
       <div class="row"><h2 class="sec">🗣️ Slovíčko dne</h2><button class="btn sm" onclick="wordShift++;renderWord()">Další ➜</button></div>
-      <div class="word" id="wWord">…</div>
+      <div class="row" style="justify-content:flex-start;gap:8px"><div class="word" id="wWord">…</div><button class="btn sm" onclick="speakWord()" title="Výslovnost">🔊</button></div>
       <div class="sub" id="wMean" style="font-size:.88rem;color:#cfd6f3"></div>
       <div class="ex" id="wEx"></div>
     </section>
@@ -354,7 +399,7 @@ textarea{min-height:110px;resize:vertical}
   <section class="card mb" id="cal">
     <div class="row">
       <div><h2 class="sec">📅 Celý rok na jedné obrazovce</h2><div class="sub">Klepni na den a zapiš si náladu a vzpomínku do deníku.</div></div>
-      <button class="btn sm" onclick="randomMemory()">🎲 Náhodná vzpomínka</button>
+      <div class="row" style="gap:6px"><button class="btn sm" onclick="randomMemory()">🎲 Vzpomínka</button><button class="btn sm" onclick="openEntries()">📖 Všechny zápisy</button><button class="btn sm" onclick="openGallery()">🖼️ Fotky</button></div>
     </div>
     <div class="moodbar" id="moodStats"></div>
     <div class="row" style="margin-top:8px"><span class="chip amber" id="streakChip">🔥 série 0 dní</span><span class="sub" id="moodTrend"></span></div>
@@ -465,6 +510,78 @@ textarea{min-height:110px;resize:vertical}
     <div id="letterBox"></div>
   </section>
 
+  <!-- STATES -->
+  <section class="card mb" id="statesSec">
+    <div class="row"><div><h2 class="sec">🗺️ Moje státy USA</h2><div class="sub">Klepni na stát: 1× = navštíveno, 2× = tady bydlím, 3× = zrušit.</div></div><span class="chip" id="statesCount">0/51</span></div>
+    <div class="states" id="states"></div>
+    <div class="legend"><span><i style="background:var(--blue)"></i>navštíveno</span><span><i style="background:var(--red)"></i>tady bydlím</span><span id="statesPct"></span></div>
+  </section>
+
+  <div class="grid two mb">
+    <!-- FRIENDS -->
+    <section class="card" id="friendsSec">
+      <div class="row"><div><h2 class="sec">👥 Kamarádi z USA</h2><div class="sub">Ať nikoho nezapomeneš.</div></div><span class="chip" id="friendCount">0</span></div>
+      <form class="form" onsubmit="addFriend(event)" style="grid-template-columns:1fr 1fr">
+        <input id="fName" placeholder="Jméno" required maxlength="30">
+        <input id="fIg" placeholder="Instagram (bez @)" maxlength="30">
+        <input id="fWhere" placeholder="Kde jsme se potkali (kapela, škola…)" maxlength="50" style="grid-column:1/-1">
+        <button class="btn primary" type="submit" style="grid-column:1/-1">＋ Přidat kamaráda</button>
+      </form>
+      <div id="friends"></div>
+    </section>
+    <!-- HABITS -->
+    <section class="card" id="habitsSec">
+      <div class="row"><div><h2 class="sec">📆 Návyky</h2><div class="sub">Tento týden. Odškrtávej, co se ti povedlo.</div></div><span class="chip green" id="habitScore">0 %</span></div>
+      <div class="habits" id="habits"></div>
+      <form class="form" onsubmit="addHabit(event)" style="grid-template-columns:1fr auto">
+        <input id="hText" placeholder="Nový návyk (např. 🎹 Cvičit klavír)" required maxlength="30">
+        <button class="btn primary" type="submit">＋</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="grid two mb" id="fun">
+    <!-- BINGO -->
+    <section class="card">
+      <div class="row"><div><h2 class="sec">🎲 USA Bingo</h2><div class="sub">Zažil jsi to? Klepni. Celá řada = BINGO!</div></div><span class="chip amber" id="bingoCount">0 bing</span></div>
+      <div class="bingo" id="bingo"></div>
+    </section>
+    <!-- QUIZ -->
+    <section class="card">
+      <div class="row"><div><h2 class="sec">🧠 Kvíz o USA</h2><div class="sub">10 otázek. Kolik dáš?</div></div><span class="chip" id="quizBest">rekord –</span></div>
+      <div id="quiz"></div>
+    </section>
+  </div>
+
+  <div class="grid two mb" id="tools">
+    <!-- CONVERTER -->
+    <section class="card">
+      <h2 class="sec">📏 Převodník USA ⇄ CZ</h2>
+      <div class="sub">Konečně pochopíš ty jejich míle a stupně 😄</div>
+      <select id="cvType" style="margin-top:10px" onchange="cvInit()"></select>
+      <div class="conv">
+        <div><label class="l" id="cvAL">A</label><input id="cvA" type="number" step="any" inputmode="decimal" oninput="cvCalc('a')"></div>
+        <div class="sw">⇄</div>
+        <div><label class="l" id="cvBL">B</label><input id="cvB" type="number" step="any" inputmode="decimal" oninput="cvCalc('b')"></div>
+      </div>
+    </section>
+    <!-- TIP -->
+    <section class="card">
+      <h2 class="sec">💵 Spropitné</h2>
+      <div class="sub">V USA se dává 15–25 %. Spočítám to za tebe.</div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+        <div><label class="l">Účet ($)</label><input id="tBill" type="number" step="0.01" inputmode="decimal" placeholder="45.00" oninput="tipCalc()"></div>
+        <div><label class="l">Počet lidí</label><input id="tPeople" type="number" min="1" value="1" inputmode="numeric" oninput="tipCalc()"></div>
+      </div>
+      <div class="tips" id="tipBtns"></div>
+      <div class="tipres">
+        <div class="stat"><b id="tTip">$0</b><span>dýško</span></div>
+        <div class="stat"><b id="tTot">$0</b><span>celkem</span></div>
+        <div class="stat"><b id="tPer">$0</b><span id="tPerL">na osobu</span></div>
+      </div>
+    </section>
+  </div>
+
   <!-- BADGES -->
   <section class="card mb" id="badgesSec">
     <div class="row"><div><h2 class="sec">🏅 Odznaky</h2><div class="sub">Sbírej je za deník, cíle, výzvy a další.</div></div><span class="chip amber" id="badgeCount">0/0</span></div>
@@ -484,9 +601,10 @@ textarea{min-height:110px;resize:vertical}
 <nav class="nav" id="nav">
   <a href="#home" class="on"><span>🏠</span>Domů</a>
   <a href="#cal"><span>📅</span>Kalendář</a>
-  <a href="#cmpSec"><span>⏱️</span>Čas</a>
   <a href="#ev"><span>🎆</span>Akce</a>
   <a href="#bucket"><span>✅</span>Cíle</a>
+  <a href="#statesSec"><span>🗺️</span>Státy</a>
+  <a href="#fun"><span>🎲</span>Zábava</a>
   <a href="#badgesSec"><span>🏅</span>Odznaky</a>
 </nav>
 
@@ -509,6 +627,8 @@ textarea{min-height:110px;resize:vertical}
       <button class="btn" onclick="resetDates()">Obnovit</button>
     </div>
     <div class="box">
+      <div class="row"><b style="font-size:.85rem">🔈 Zvuky</b><button class="btn sm" id="soundBtn" onclick="toggleSound()">Zapnuto</button></div>
+      <div style="height:12px"></div>
       <b style="font-size:.85rem">🎨 Barevný motiv</b>
       <div class="themes" id="themes"></div>
     </div>
@@ -550,11 +670,38 @@ textarea{min-height:110px;resize:vertical}
     <h3 id="jTitle">Deník</h3>
     <div class="sub" id="jSub"></div>
     <div class="moods" id="jMoods"></div>
+    <div class="prompt" id="jPrompt" onclick="usePrompt()"></div>
+    <div class="jphoto" id="jPhotoBox"></div>
+    <div class="row" style="margin:10px 0;justify-content:flex-start;gap:6px">
+      <button class="btn sm" onclick="$('jFile').click()">📷 Přidat fotku</button>
+      <button class="btn sm hidden" id="jPhotoDel" onclick="removeJPhoto()">🗑️ Smazat fotku</button>
+      <input type="file" id="jFile" accept="image/*" class="hidden" onchange="pickJPhoto(event)">
+    </div>
     <textarea id="jNote" maxlength="1000" placeholder="Co se dnes stalo? Na co chceš za 10 let vzpomínat?"></textarea>
     <div class="row" style="margin-top:12px;flex-wrap:nowrap">
       <button class="btn primary" style="flex:1" onclick="saveJournal()">💾 Uložit</button>
       <button class="btn" onclick="deleteJournal()">🗑️</button>
     </div>
+  </div>
+</div>
+
+<!-- ENTRIES -->
+<div class="modal" id="m-entries" onclick="bgClose(event)">
+  <div class="sheet">
+    <button class="x" onclick="closeModal()">✕</button>
+    <h3>📖 Všechny zápisy</h3>
+    <input id="jSearch" placeholder="🔍 Hledat v deníku…" style="margin-top:10px" oninput="renderEntries()">
+    <div id="entries"></div>
+    <button class="btn sm" style="margin-top:12px" onclick="exportJournalTxt()">⬇️ Stáhnout deník jako text</button>
+  </div>
+</div>
+<!-- GALLERY -->
+<div class="modal" id="m-gallery" onclick="bgClose(event)">
+  <div class="sheet">
+    <button class="x" onclick="closeModal()">✕</button>
+    <h3>🖼️ Fotky roku</h3>
+    <div class="sub">Fotky z deníku. Klepni a otevře se den.</div>
+    <div class="gallery" id="gallery"></div>
   </div>
 </div>
 
@@ -589,7 +736,7 @@ const S = {
   set(k, v){ try{ localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); }catch(e){} },
   del(k){ try{ localStorage.removeItem(k); }catch(e){} }
 };
-const KEYS = ['usa_start_date','usa_end_date','usa_end_time','usa_name','usa_custom_metrics','usa_bucket_list','usa_journal','usa_events','usa_celebrated','usa_challenges','usa_letter','usa_money','usa_rate','usa_pack','usa_theme','usa_badges','usa_coords'];
+const KEYS = ['usa_start_date','usa_end_date','usa_end_time','usa_name','usa_custom_metrics','usa_bucket_list','usa_journal','usa_events','usa_celebrated','usa_challenges','usa_letter','usa_money','usa_rate','usa_pack','usa_theme','usa_badges','usa_coords','usa_states','usa_friends','usa_bingo','usa_quiz_best','usa_habits','usa_habit_log','usa_sound','usa_story_done','usa_wrapped_done'];
 
 const DEFAULT_START = '2026-08-25', DEFAULT_END = '2027-06-05';
 const DEFAULT_BUCKET = [
@@ -633,6 +780,7 @@ function progress(now=new Date()){ const s=startD(), e=endD(); const p=(now-s)/(
 function toast(msg, ms=2600){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; $('toasts').appendChild(t); setTimeout(()=>{t.style.transition='opacity .4s';t.style.opacity=0;setTimeout(()=>t.remove(),400)}, ms); }
 const cc = $('confetti'), cx = cc.getContext('2d'); let parts=[], confRunning=false;
 function confetti(n=160){
+  sfx(n>150?'win':'pop');
   cc.width=innerWidth*devicePixelRatio; cc.height=innerHeight*devicePixelRatio; cc.style.width='100%'; cc.style.height='100%';
   const cols=['#4f8cff','#ff4d6d','#ffffff','#ffb547','#2ee59d','#7c6cff'];
   for(let i=0;i<n;i++){ const fromLeft=i%2===0; parts.push({x:fromLeft?0:cc.width, y:cc.height*0.75, vx:(fromLeft?1:-1)*(Math.random()*14+6)*devicePixelRatio, vy:-(Math.random()*22+12)*devicePixelRatio, r:Math.random()*Math.PI, vr:(Math.random()-.5)*.4, w:(Math.random()*8+6)*devicePixelRatio, h:(Math.random()*5+4)*devicePixelRatio, c:cols[i%cols.length], life:1}); }
@@ -693,6 +841,7 @@ function liveTick(){
   if(now.getSeconds()===0 || !$('clkHomeD').dataset.ok) updateClockInfo(now);
 
   renderComparisons(rem/36e5);
+  if(now.getSeconds()%5===0 || !$('wkChip').dataset.ok) weekendChip(now);
 
   const dk = ymd(now);
   if(dk !== lastDay){ lastDay = dk; renderDaily(); }
@@ -748,7 +897,7 @@ function renderDaily(){
   $('stats').innerHTML = stats.map(([e,v,l])=>`<div class="stat"><span class="e">${e}</span><b>${v}</b><span>${l}</span></div>`).join('');
 
   renderCalendar(); renderMilestones(true); renderEvents(); renderBucket(); renderMoodStats(); setQuoteOfDay();
-  renderTimeMachine(); renderChallenge(); renderWord(); renderMoney(); renderPack(); renderLetter(); renderMoodChart(); checkBadges();
+  renderTimeMachine(); renderChallenge(); renderWord(); renderMoney(); renderPack(); renderLetter(); renderMoodChart(); renderStates(); renderFriends(); renderHabits(); renderBingo(); checkBadges();
 }
 
 /* ================= CALENDAR + JOURNAL ================= */
@@ -960,15 +1109,16 @@ function saveSettings(){
   closeModal(); lastDay=''; liveTick(); toast('✓ Uloženo');
 }
 function resetDates(){ $('sStart').value=DEFAULT_START; $('sEnd').value=DEFAULT_END; $('sEndTime').value='00:00'; }
-function exportData(){
-  const data={app:'usa-tracker',v:2,at:new Date().toISOString()}; KEYS.forEach(k=>{ const v=S.get(k,null); if(v!==null) data[k]=v; });
+async function exportData(){
+  const data={app:'usa-tracker',v:4,at:new Date().toISOString()}; KEYS.forEach(k=>{ const v=S.get(k,null); if(v!==null) data[k]=v; });
+  try{ data.photos = await DB.all(); }catch(e){}
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); const a=document.createElement('a');
   a.href=URL.createObjectURL(blob); a.download=`usa-tracker-zaloha-${ymd(new Date())}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   toast('⬇️ Záloha stažena');
 }
 function importData(ev){
   const f=ev.target.files[0]; if(!f) return; const r=new FileReader();
-  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(d.app!=='usa-tracker') throw 0; KEYS.forEach(k=>{ if(k in d) S.set(k,d[k]); }); toast('✓ Záloha nahrána'); setTimeout(()=>location.reload(),700); }catch(e){ toast('❌ Tohle není platná záloha'); } };
+  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(d.app!=='usa-tracker') throw 0; KEYS.forEach(k=>{ if(k in d) S.set(k,d[k]); }); if(d.photos) Object.entries(d.photos).forEach(([k,v])=>DB.set(k,v).catch(()=>{})); toast('✓ Záloha nahrána'); setTimeout(()=>location.reload(),700); }catch(e){ toast('❌ Tohle není platná záloha'); } };
   r.readAsText(f); ev.target.value='';
 }
 
@@ -1028,7 +1178,7 @@ async function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); await 
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* ================= NAV highlight ================= */
-const secs=['home','cal','cmpSec','ev','bucket','badgesSec'].map(id=>$(id));
+const secs=['home','cal','ev','bucket','statesSec','fun','badgesSec'].map(id=>$(id));
 const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); } }); },{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s=>io.observe(s));
 
@@ -1200,7 +1350,11 @@ function badgeDefs(){
     ['🎯','Výzvy 10','10 výzev dne',cfg.challenges.length>=10],['💪','Výzvy 50','50 výzev dne',cfg.challenges.length>=50],
     ['💯','100 dní','100 dní v USA',dIn>=100],['🌗','Půlka','50 % pobytu',p>=.5],['🏁','Finále','90 % pobytu',p>=.9],
     ['💌','Pisatel','zamčený dopis',!!cfg.letter],['💸','Účetní','10 výdajů',cfg.money.length>=10],['🧳','Sbaleno','vše zabaleno',cfg.pack.length>0&&cfg.pack.every(x=>x.done)],
-    ['📸','Influencer','story obrázek',S.get('usa_story_done','')==='1'],['🎁','Wrapped','pustil sis Wrapped',S.get('usa_wrapped_done','')==='1']
+    ['📸','Influencer','story obrázek',S.get('usa_story_done','')==='1'],['🎁','Wrapped','pustil sis Wrapped',S.get('usa_wrapped_done','')==='1'],
+    ['🚗','Cestovatel','5 států',statesVisited()>=5],['🛣️','Road trip','15 států',statesVisited()>=15],
+    ['📷','Fotograf','10 fotek v deníku',photoCount()>=10],['🤝','Parta','5 kamarádů',cfg.friends.length>=5],
+    ['🎲','BINGO!','první bingo',bingoLines().length>=1],['🧠','Kvízový mistr','10/10 v kvízu',(+S.get('usa_quiz_best','0'))>=10],
+    ['📆','Disciplína','50× návyk splněn',habitTotal()>=50]
   ].map(([ic,n,d,ok])=>({id:n,ic,n,d,ok}));
 }
 function checkBadges(){
@@ -1227,6 +1381,10 @@ function openWrapped(){
     ['🎯',cfg.challenges.length,'splněných výzev dne'],
     ['💸','$'+Math.round(money),`utraceno (${fmtNum(money*cfg.rate)} Kč)`],
     ['🏅',`${(cfg.badges||[]).length}`,'získaných odznaků'],
+    ['🗺️',statesVisited(),pl(statesVisited(),'navštívený stát','navštívené státy','navštívených států')+' USA'],
+    ['👥',cfg.friends.length,'nových kamarádů na druhé straně oceánu'],
+    ['📷',photoCount(),'fotek v deníku'],
+    ['🎲',bingoLines().length,'bing v USA Bingu'],
     ['✈️',(p*100).toFixed(1)+'%',p>=1?'Jsi doma. Byl to neuvěřitelný rok! 🇨🇿':`roku za tebou. Ještě ${daysLeft()} ${pl(daysLeft(),'den','dny','dní')} – užij si je! 💙`]
   ];
   wI=0; $('wrapped').classList.add('open'); document.body.style.overflow='hidden'; showSlide();
@@ -1261,6 +1419,258 @@ function applyTheme(t){
 function setTheme(t){ cfg.theme=t; S.set('usa_theme',t); applyTheme(t); toast('🎨 Motiv změněn'); }
 applyTheme(cfg.theme);
 renderWeather();
+
+/* ================= V4 FEATURES ================= */
+Object.assign(cfg,{
+  states: S.json('usa_states', {}),
+  friends: S.json('usa_friends', []),
+  bingo: S.json('usa_bingo', [12]),
+  habits: S.json('usa_habits', null) || [{id:1,t:'🎺 Cvičit na nástroj'},{id:2,t:'🇬🇧 Angličtina 30 min'},{id:3,t:'🏃 Pohyb'},{id:4,t:'📵 Večer bez mobilu'}],
+  habitLog: S.json('usa_habit_log', {}),
+  sound: S.get('usa_sound','1')==='1'
+});
+
+/* --- IndexedDB pro fotky --- */
+const DB = {
+  p:null,
+  open(){ return this.p || (this.p = new Promise((res,rej)=>{ const r=indexedDB.open('usa-tracker',1); r.onupgradeneeded=()=>r.result.createObjectStore('photos'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); })); },
+  async tx(mode, fn){ const db=await this.open(); return new Promise((res,rej)=>{ const t=db.transaction('photos',mode), st=t.objectStore('photos'), r=fn(st); t.oncomplete=()=>res(r&&r.result); t.onerror=()=>rej(t.error); }); },
+  get(k){ return this.tx('readonly', st=>st.get(k)); },
+  set(k,v){ return this.tx('readwrite', st=>st.put(v,k)); },
+  del(k){ return this.tx('readwrite', st=>st.delete(k)); },
+  async all(){ const db=await this.open(); return new Promise((res,rej)=>{ const out={}, r=db.transaction('photos').objectStore('photos').openCursor(); r.onsuccess=()=>{ const c=r.result; if(c){ out[c.key]=c.value; c.continue(); } else res(out); }; r.onerror=()=>rej(r.error); }); }
+};
+const photoCount = () => Object.values(cfg.journal).filter(j=>j.photo).length;
+
+/* --- 1+2. Deník: fotky + otázka dne (přepisuje původní funkce) --- */
+const PROMPTS = ["Co tě dnes nejvíc překvapilo?","Co bys řekl sobě před odletem do USA?","Za co jsi dnes vděčný?","Jaký byl nejvtipnější moment dne?","Co ti dnes chybělo z domova?","S kým jsi dnes mluvil nejvíc?","Co nového ses dnes naučil?","Jakou písničku si budeš s tímhle dnem pamatovat?","Co bys chtěl zítra udělat jinak?","Jaká věc v USA je lepší než doma?","Jaká věc je doma lepší než v USA?","Na co se těšíš tento týden?","Co tě dnes rozesmálo?","Jaké jídlo jsi dnes jedl a jaké bylo?","Co by tě před rokem šokovalo?","Komu bys dnes chtěl poděkovat?","Jaký moment bys chtěl zažít znovu?","Co nového jsi dnes zkusil?","Jaká věta v angličtině ti dnes utkvěla?","Jak se dnes cítíš a proč?"];
+let jPhoto=undefined; // undefined = beze změny, null = smazat, string = nová
+function openJournal(k){
+  jKey=k; const j=cfg.journal[k]||{}; jMood=j.mood||null; jPhoto=undefined;
+  const d=parseLocal(k); const n=daysBetween(startD(), d)+1;
+  $('jTitle').textContent = '📓 '+d.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long'});
+  const evs = allEvents().filter(e=>e.date===k).map(e=>e.name).join(', ');
+  $('jSub').textContent = `Den ${n} v USA`+(evs?` · ${evs}`:'');
+  $('jNote').value = j.note||'';
+  $('jPrompt').textContent = '💭 '+PROMPTS[Math.floor(d/DAY)%PROMPTS.length]+'  (klepni pro vložení)';
+  $('jPhotoBox').innerHTML=''; $('jPhotoDel').classList.add('hidden');
+  if(j.photo) DB.get(k).then(src=>{ if(src && jKey===k){ $('jPhotoBox').innerHTML=`<img src="${src}" alt="">`; $('jPhotoDel').classList.remove('hidden'); } }).catch(()=>{});
+  renderMoodPick(); openModal('journal');
+}
+function usePrompt(){ const q=$('jPrompt').textContent.replace('💭 ','').replace('  (klepni pro vložení)',''); const t=$('jNote'); t.value=(t.value?t.value+'\n\n':'')+q+'\n'; t.focus(); }
+function pickJPhoto(ev){
+  const f=ev.target.files[0]; if(!f) return; const img=new Image(), url=URL.createObjectURL(f);
+  img.onload=()=>{ const M=900, sc=Math.min(1,M/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc); c.getContext('2d').drawImage(img,0,0,c.width,c.height); jPhoto=c.toDataURL('image/jpeg',.78); URL.revokeObjectURL(url); $('jPhotoBox').innerHTML=`<img src="${jPhoto}" alt="">`; $('jPhotoDel').classList.remove('hidden'); };
+  img.onerror=()=>toast('❌ Fotku nejde načíst'); img.src=url; ev.target.value='';
+}
+function removeJPhoto(){ jPhoto=null; $('jPhotoBox').innerHTML=''; $('jPhotoDel').classList.add('hidden'); }
+async function saveJournal(){
+  const note=$('jNote').value.trim(), prev=cfg.journal[jKey]||{};
+  let hasPhoto=!!prev.photo;
+  try{ if(typeof jPhoto==='string'){ await DB.set(jKey,jPhoto); hasPhoto=true; } else if(jPhoto===null){ await DB.del(jKey); hasPhoto=false; } }catch(e){ toast('❌ Fotku se nepodařilo uložit'); }
+  if(!note && !jMood && !hasPhoto) delete cfg.journal[jKey]; else cfg.journal[jKey]={mood:jMood, note, photo:hasPhoto||undefined};
+  S.set('usa_journal', cfg.journal); closeModal(); renderDaily(); toast('📓 Uloženo do deníku');
+}
+function deleteJournal(){ DB.del(jKey).catch(()=>{}); delete cfg.journal[jKey]; S.set('usa_journal', cfg.journal); closeModal(); renderDaily(); toast('🗑️ Zápis smazán'); }
+// fotky v kalendáři – přidá tečku
+const _renderCalendar = renderCalendar;
+renderCalendar = function(){ _renderCalendar(); document.querySelectorAll('#months .d[onclick]').forEach(el=>{ const k=el.getAttribute('onclick').match(/'(.+)'/)[1]; if(cfg.journal[k]&&cfg.journal[k].photo) el.classList.add('ph'); }); };
+
+/* --- 3. Všechny zápisy + hledání + export --- */
+function openEntries(){ $('jSearch').value=''; renderEntries(); openModal('entries'); }
+function renderEntries(){
+  const q=$('jSearch').value.trim().toLowerCase();
+  const ks=Object.keys(cfg.journal).sort().reverse().filter(k=>!q||(cfg.journal[k].note||'').toLowerCase().includes(q));
+  const hl=t=>{ let h=esc(t); if(q){ const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'); h=h.replace(re,'<mark>$1</mark>'); } return h; };
+  $('entries').innerHTML = ks.length ? ks.map(k=>{ const j=cfg.journal[k]; const n=(j.note||'').slice(0,160); return `<div class="jitem" onclick="openJournal('${k}')"><b>${j.mood||'📓'} ${parseLocal(k).toLocaleDateString('cs-CZ',{weekday:'short',day:'numeric',month:'long'})}${j.photo?' · 📷':''}</b>${n?hl(n)+((j.note||'').length>160?'…':''):'<span class="sub">bez textu</span>'}</div>`; }).join('') : '<div class="empty">Nic nenalezeno 🔍</div>';
+}
+function exportJournalTxt(){
+  const ks=Object.keys(cfg.journal).sort(); if(!ks.length) return toast('Deník je zatím prázdný');
+  const txt='MŮJ DENÍK – ROK V USA 🇺🇸\n\n'+ks.map(k=>{ const j=cfg.journal[k]; return `── ${parseLocal(k).toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} ${j.mood||''}\n${j.note||''}\n`; }).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'})); a.download='denik-usa.txt'; a.click(); toast('⬇️ Deník stažen');
+}
+
+/* --- 4. Galerie --- */
+async function openGallery(){
+  openModal('gallery'); $('gallery').innerHTML='<div class="empty" style="grid-column:1/-1">Načítám…</div>';
+  try{ const all=await DB.all(); const ks=Object.keys(all).filter(k=>cfg.journal[k]).sort();
+    $('gallery').innerHTML = ks.length ? ks.map(k=>`<img src="${all[k]}" alt="" onclick="openJournal('${k}')" title="${k}">`).join('') : '<div class="empty" style="grid-column:1/-1">Zatím žádné fotky. Přidej je v deníku 📷</div>';
+  }catch(e){ $('gallery').innerHTML='<div class="empty" style="grid-column:1/-1">Fotky nejde načíst</div>'; }
+}
+
+/* --- 5. Státy USA --- */
+const STATES = {AK:[0,0,'Alaska'],ME:[11,0,'Maine'],VT:[10,1,'Vermont'],NH:[11,1,'New Hampshire'],WA:[1,2,'Washington'],ID:[2,2,'Idaho'],MT:[3,2,'Montana'],ND:[4,2,'Severní Dakota'],MN:[5,2,'Minnesota'],IL:[6,2,'Illinois'],WI:[7,2,'Wisconsin'],MI:[8,2,'Michigan'],NY:[9,2,'New York'],RI:[10,2,'Rhode Island'],MA:[11,2,'Massachusetts'],OR:[1,3,'Oregon'],NV:[2,3,'Nevada'],WY:[3,3,'Wyoming'],SD:[4,3,'Jižní Dakota'],IA:[5,3,'Iowa'],IN:[6,3,'Indiana'],OH:[7,3,'Ohio'],PA:[8,3,'Pensylvánie'],NJ:[9,3,'New Jersey'],CT:[10,3,'Connecticut'],CA:[1,4,'Kalifornie'],UT:[2,4,'Utah'],CO:[3,4,'Colorado'],NE:[4,4,'Nebraska'],MO:[5,4,'Missouri'],KY:[6,4,'Kentucky'],WV:[7,4,'Západní Virginie'],VA:[8,4,'Virginie'],MD:[9,4,'Maryland'],DE:[10,4,'Delaware'],AZ:[2,5,'Arizona'],NM:[3,5,'Nové Mexiko'],KS:[4,5,'Kansas'],AR:[5,5,'Arkansas'],TN:[6,5,'Tennessee'],NC:[7,5,'Severní Karolína'],SC:[8,5,'Jižní Karolína'],DC:[9,5,'Washington D.C.'],OK:[4,6,'Oklahoma'],LA:[5,6,'Louisiana'],MS:[6,6,'Mississippi'],AL:[7,6,'Alabama'],GA:[8,6,'Georgie'],HI:[1,7,'Havaj'],TX:[4,7,'Texas'],FL:[9,7,'Florida']};
+const statesVisited = () => Object.values(cfg.states).filter(v=>v).length;
+function renderStates(){
+  const grid=Array(8*12).fill('<div></div>');
+  Object.entries(STATES).forEach(([k,[c,r,n]])=>{ const v=cfg.states[k]; grid[r*12+c]=`<div class="st ${v===1?'v':v===2?'h':''}" title="${n}" onclick="tapState('${k}')">${v===2?'🏠':k}</div>`; });
+  $('states').innerHTML=grid.join('');
+  const n=statesVisited(); $('statesCount').textContent=`${n}/51`;
+  $('statesPct').textContent=`${Math.round(n/51*100)} % Ameriky`;
+}
+function tapState(k){
+  const v=((cfg.states[k]||0)+1)%3;
+  if(v===2) Object.keys(cfg.states).forEach(x=>{ if(cfg.states[x]===2) cfg.states[x]=1; });
+  if(v) cfg.states[k]=v; else delete cfg.states[k];
+  S.set('usa_states',cfg.states); renderStates(); checkBadges(); sfx('tick');
+  toast(v===1?`✅ ${STATES[k][2]} – navštíveno`:v===2?`🏠 Bydlíš v: ${STATES[k][2]}`:`↩️ ${STATES[k][2]} zrušeno`,1600);
+}
+
+/* --- 6. Kamarádi --- */
+const AV=['😎','🤠','🥳','🤓','😄','🦅','🏈','🎺','🌟','🍕'];
+function renderFriends(){
+  $('friendCount').textContent=cfg.friends.length+' '+pl(cfg.friends.length,'kamarád','kamarádi','kamarádů');
+  $('friends').innerHTML=cfg.friends.length?cfg.friends.map(f=>`<div class="friend"><div class="av">${f.av}</div><div class="grow" style="flex:1;min-width:0"><b>${esc(f.name)}</b><div class="sub" style="margin:0">${esc(f.where||'')}</div>${f.ig?`<a href="https://instagram.com/${encodeURIComponent(f.ig)}" target="_blank" rel="noopener">@${esc(f.ig)}</a>`:''}</div><button class="del" onclick="delFriend(${f.id})">✕</button></div>`).join(''):'<div class="empty">Přidej první kamarády 🤝</div>';
+}
+function addFriend(ev){ ev.preventDefault(); const name=$('fName').value.trim(); if(!name) return; const ig=$('fIg').value.trim().replace(/^@/,'').replace(/[^\w.]/g,''); cfg.friends.push({id:Date.now(),name,ig,where:$('fWhere').value.trim(),av:AV[cfg.friends.length%AV.length]}); S.set('usa_friends',cfg.friends); ev.target.reset(); renderFriends(); checkBadges(); toast('🤝 Kamarád přidán'); }
+function delFriend(id){ cfg.friends=cfg.friends.filter(f=>f.id!==id); S.set('usa_friends',cfg.friends); renderFriends(); }
+
+/* --- 7. Návyky --- */
+function weekDays(){ const t=midnight(new Date()), mon=new Date(t); mon.setDate(t.getDate()-((t.getDay()+6)%7)); return Array.from({length:7},(_,i)=>new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i)); }
+const habitTotal = () => Object.values(cfg.habitLog).reduce((a,l)=>a+l.length,0);
+function renderHabits(){
+  const days=weekDays(), today=ymd(new Date()); let done=0, possible=0;
+  let h='<table><tr><th></th>'+['Po','Út','St','Čt','Pá','So','Ne'].map(d=>`<th>${d}</th>`).join('')+'<th></th></tr>';
+  cfg.habits.forEach(hb=>{
+    h+=`<tr><td class="n" title="${esc(hb.t)}">${esc(hb.t)}</td>`+days.map(d=>{ const k=ymd(d), fut=k>today, on=(cfg.habitLog[k]||[]).includes(hb.id); if(!fut){possible++; if(on) done++;} return `<td><div class="hc ${on?'on':''} ${fut?'fut':''} ${k===today?'today':''}" ${fut?'':`onclick="toggleHabit('${k}',${hb.id})"`}>${on?'✓':''}</div></td>`; }).join('')+`<td><button class="del" onclick="delHabit(${hb.id})">✕</button></td></tr>`;
+  });
+  $('habits').innerHTML=h+'</table>';
+  $('habitScore').textContent=(possible?Math.round(done/possible*100):0)+' % týdne';
+}
+function toggleHabit(k,id){ const l=cfg.habitLog[k]||[]; cfg.habitLog[k]=l.includes(id)?l.filter(x=>x!==id):[...l,id]; if(!cfg.habitLog[k].length) delete cfg.habitLog[k]; S.set('usa_habit_log',cfg.habitLog); renderHabits(); checkBadges(); sfx('tick'); }
+function addHabit(ev){ ev.preventDefault(); const t=$('hText').value.trim(); if(!t) return; cfg.habits.push({id:Date.now(),t}); S.set('usa_habits',cfg.habits); ev.target.reset(); renderHabits(); }
+function delHabit(id){ cfg.habits=cfg.habits.filter(h=>h.id!==id); S.set('usa_habits',cfg.habits); renderHabits(); }
+
+/* --- 8. Bingo --- */
+const BINGO=[["🏈","Football zápas"],["🦃","Thanksgiving"],["🌮","Taco Bell"],["🛒","Walmart ve 2 ráno"],["🎃","Halloween kostým"],
+ ["📣","Pep rally"],["🚌","Žlutý školní bus"],["🥞","Pancakes se sirupem"],["🎳","Bowling"],["🏀","Basket zápas"],
+ ["🍗","Chick-fil-A"],["🎬","Kino s popcornem XXL"],["🇺🇸","PŘILETĚL JSEM"],["🚗","Drive-thru"],["❄️","Snow day"],
+ ["🎤","Karaoke"],["🛍️","Mall"],["🌭","Hot dog na zápase"],["🎄","Americké Vánoce"],["🔥","S'mores"],
+ ["⛪","Kostel s host family"],["🍕","Pizza Party"],["🎢","Zábavní park"],["📸","Yearbook fotka"],["💃","Prom / Homecoming"]];
+function bingoLines(){ const b=new Set(cfg.bingo), L=[]; for(let i=0;i<5;i++){ L.push([0,1,2,3,4].map(j=>i*5+j)); L.push([0,1,2,3,4].map(j=>j*5+i)); } L.push([0,6,12,18,24],[4,8,12,16,20]); return L.filter(l=>l.every(x=>b.has(x))); }
+function renderBingo(){
+  const lines=bingoLines(), inLine=new Set(lines.flat());
+  $('bingo').innerHTML=BINGO.map(([ic,t],i)=>`<div class="bc ${cfg.bingo.includes(i)?'on':''} ${inLine.has(i)?'line':''}" onclick="tapBingo(${i})"><span class="ic">${ic}</span>${t}</div>`).join('');
+  $('bingoCount').textContent=`${lines.length} ${pl(lines.length,'bingo','binga','bing')}`;
+}
+function tapBingo(i){
+  if(i===12) return toast('Tohle už máš 😄🇺🇸');
+  const before=bingoLines().length;
+  cfg.bingo=cfg.bingo.includes(i)?cfg.bingo.filter(x=>x!==i):[...cfg.bingo,i]; S.set('usa_bingo',cfg.bingo);
+  const after=bingoLines().length; renderBingo(); sfx('tick');
+  if(after>before){ confetti(220); toast(after===12?'🏆 CELÁ KARTA! Jsi pravý Američan!':'🎲 BINGO!!!',3000); checkBadges(); }
+}
+
+/* --- 9. Kvíz --- */
+const QUIZ=[
+ ["Kolik hvězd má americká vlajka?",["50","48","51","13"],0],["Kolik pruhů má americká vlajka?",["13","50","10","15"],0],
+ ["Hlavní město USA je…",["Washington, D.C.","New York","Los Angeles","Chicago"],0],["Největší stát USA (rozlohou)?",["Aljaška","Texas","Kalifornie","Montana"],0],
+ ["Nejmenší stát USA?",["Rhode Island","Delaware","Connecticut","Vermont"],0],["Kdy je Den nezávislosti?",["4. července","1. července","14. července","4. srpna"],0],
+ ["Kolik států má USA?",["50","48","52","51"],0],["Na kterém dolaru je George Washington?",["1 $","5 $","10 $","20 $"],0],
+ ["Kolik je 32 °F ve °C?",["0 °C","32 °C","-10 °C","10 °C"],0],["Jedna míle je asi…",["1,6 km","1 km","2 km","0,8 km"],0],
+ ["Ve kterém městě je Golden Gate Bridge?",["San Francisco","Los Angeles","Seattle","San Diego"],0],["Kolik let trvá funkční období prezidenta?",["4 roky","5 let","6 let","8 let"],0],
+ ["Socha svobody byla darem od…",["Francie","Británie","Španělska","Německa"],0],["Super Bowl je finále…",["amerického fotbalu","basketbalu","baseballu","hokeje"],0],
+ ["Jaký stát se přezdívá „Sunshine State“?",["Florida","Kalifornie","Arizona","Havaj"],0],["Nejdelší řeka USA?",["Missouri","Mississippi","Colorado","Hudson"],0],
+ ["Kde je Grand Canyon?",["Arizona","Utah","Nevada","Colorado"],0],["Jak se říká 12. ročníku střední školy?",["Senior","Junior","Sophomore","Freshman"],0],
+ ["Jak se říká 9. ročníku?",["Freshman","Sophomore","Junior","Senior"],0],["Kolik je 1 libra (lb)?",["0,45 kg","1 kg","0,1 kg","2,2 kg"],0],
+ ["Kolik amerických časových pásem je na pevnině (48 států)?",["4","3","5","6"],0],["Které město se přezdívá „Windy City“?",["Chicago","Boston","Denver","Detroit"],0],
+ ["Ve kterém státě je Hollywood?",["Kalifornie","Nevada","Florida","Texas"],0],["Kdo byl první prezident USA?",["George Washington","Abraham Lincoln","Thomas Jefferson","John Adams"],0],
+ ["Kdy se slaví Thanksgiving?",["4. čtvrtek v listopadu","poslední pondělí v listopadu","1. čtvrtek v prosinci","25. listopadu"],0],["Jak se v USA řekne „chodník“?",["sidewalk","pavement","footway","path"],0],
+ ["Jak se v USA řekne „hranolky“?",["French fries","chips","crisps","wedges"],0],["Na Havaji se zdraví…",["Aloha","Howdy","Hola","Ciao"],0],
+ ["Kolik je 1 galon?",["3,8 l","1 l","2 l","5 l"],0],["Jaký je národní pták USA?",["Orel bělohlavý","Krocan","Sokol","Kondor"],0]
+];
+let qz=null;
+function quizIntro(){ $('quizBest').textContent='rekord '+(S.get('usa_quiz_best','')?S.get('usa_quiz_best','')+'/10':'–'); $('quiz').innerHTML=`<div class="empty" style="font-size:2.5rem">🧠🇺🇸</div><button class="btn primary" style="width:100%" onclick="quizStart()">▶️ Spustit kvíz</button>`; }
+function quizStart(){ const idx=[...QUIZ.keys()].sort(()=>Math.random()-.5).slice(0,10); qz={idx,i:0,score:0,lock:false}; quizShow(); }
+function quizShow(){
+  const [q,opts,ok]=QUIZ[qz.idx[qz.i]]; const order=opts.map((o,i)=>i).sort(()=>Math.random()-.5);
+  $('quiz').innerHTML=`<div class="sub" style="margin-top:10px">Otázka ${qz.i+1}/10 · skóre ${qz.score}</div><div class="chal">${q}</div>`+order.map(i=>`<button class="qopt" data-i="${i}" onclick="quizAnswer(this,${i===ok})">${opts[i]}</button>`).join('');
+}
+function quizAnswer(btn,good){
+  if(qz.lock) return; qz.lock=true;
+  const [,,ok]=QUIZ[qz.idx[qz.i]];
+  document.querySelectorAll('#quiz .qopt').forEach(b=>{ if(+b.dataset.i===ok) b.classList.add('ok'); });
+  if(good){ qz.score++; sfx('pop'); } else { btn.classList.add('bad'); sfx('bad'); }
+  setTimeout(()=>{ qz.lock=false; qz.i++; if(qz.i<10) quizShow(); else quizEnd(); }, 900);
+}
+function quizEnd(){
+  const best=Math.max(+S.get('usa_quiz_best','0'),qz.score); S.set('usa_quiz_best',String(best));
+  const msg=qz.score===10?'Perfektní! Jsi skoro Američan 🦅':qz.score>=7?'Super výsledek! 👏':qz.score>=4?'Dobrý, ale jde to líp 😉':'Hmm, ještě se uč 😅';
+  $('quiz').innerHTML=`<div style="text-align:center;padding:10px"><div style="font-size:3rem">${qz.score>=7?'🏆':'📚'}</div><div class="pct">${qz.score}/10</div><div class="sub">${msg}</div><button class="btn primary" style="margin-top:12px" onclick="quizStart()">🔄 Znovu</button></div>`;
+  $('quizBest').textContent='rekord '+best+'/10'; if(qz.score>=7) confetti(qz.score===10?240:100); checkBadges();
+}
+
+/* --- 10. Převodník --- */
+const CONV=[
+ ['🌡️ Teplota','°F','°C',f=>(f-32)*5/9,c=>c*9/5+32],['🛣️ Vzdálenost','míle','km',x=>x*1.609344,x=>x/1.609344],
+ ['📏 Výška','stopy (ft)','metry',x=>x*0.3048,x=>x/0.3048],['📐 Délka','palce (in)','cm',x=>x*2.54,x=>x/2.54],
+ ['⚖️ Váha','libry (lb)','kg',x=>x*0.453592,x=>x/0.453592],['🧂 Malá váha','unce (oz)','gramy',x=>x*28.3495,x=>x/28.3495],
+ ['⛽ Objem','galony','litry',x=>x*3.78541,x=>x/3.78541],['🥤 Hrnky','cups','ml',x=>x*236.588,x=>x/236.588],
+ ['🚗 Rychlost','mph','km/h',x=>x*1.609344,x=>x/1.609344],['💵 Peníze','$','Kč',x=>x*cfg.rate,x=>x/cfg.rate]
+];
+function cvInit(){ if(!$('cvType').options.length) $('cvType').innerHTML=CONV.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join(''); const c=CONV[+$('cvType').value]; $('cvAL').textContent=c[1]; $('cvBL').textContent=c[2]; if($('cvA').value==='') $('cvA').value=c[1]==='°F'?72:1; cvCalc('a'); }
+function cvCalc(from){ const c=CONV[+$('cvType').value]; const r=v=>Math.round(v*100)/100; if(from==='a'){ const v=parseFloat($('cvA').value); $('cvB').value=isNaN(v)?'':r(c[3](v)); } else { const v=parseFloat($('cvB').value); $('cvA').value=isNaN(v)?'':r(c[4](v)); } }
+
+/* --- 11. Spropitné --- */
+let tipPct=18;
+function tipCalc(){
+  $('tipBtns').innerHTML=[15,18,20,25].map(p=>`<button class="${p===tipPct?'on':''}" onclick="tipPct=${p};tipCalc()">${p} %</button>`).join('');
+  const bill=parseFloat($('tBill').value)||0, ppl=Math.max(1,parseInt($('tPeople').value)||1), tip=bill*tipPct/100, tot=bill+tip;
+  $('tTip').textContent='$'+tip.toFixed(2); $('tTot').textContent='$'+tot.toFixed(2); $('tPer').textContent='$'+(tot/ppl).toFixed(2);
+  $('tPerL').textContent=`na osobu (${fmtNum(tot/ppl*cfg.rate)} Kč)`;
+}
+
+/* --- 12. Výslovnost --- */
+function speakWord(){
+  if(!('speechSynthesis' in window)) return toast('Tvůj prohlížeč neumí mluvit 🙊');
+  const u=new SpeechSynthesisUtterance($('wWord').textContent.replace(/\(.*\)/,'')); u.lang='en-US'; u.rate=.9;
+  const v=speechSynthesis.getVoices().find(v=>v.lang==='en-US'); if(v) u.voice=v; speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+/* --- 13. Zvuky (WebAudio) --- */
+let AC=null;
+function sfx(type){
+  if(!cfg.sound) return;
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    const notes={pop:[[660,.06],[880,.08]],tick:[[1200,.03]],bad:[[220,.12],[180,.14]],win:[[523,.09],[659,.09],[784,.09],[1047,.2]]}[type]||[[600,.05]];
+    let t=AC.currentTime;
+    notes.forEach(([f,d])=>{ const o=AC.createOscillator(), g=AC.createGain(); o.type='triangle'; o.frequency.value=f; g.gain.setValueAtTime(.12,t); g.gain.exponentialRampToValueAtTime(.001,t+d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t+d); t+=d*.9; });
+  }catch(e){}
+}
+function toggleSound(){ cfg.sound=!cfg.sound; S.set('usa_sound',cfg.sound?'1':'0'); $('soundBtn').textContent=cfg.sound?'Zapnuto':'Vypnuto'; if(cfg.sound) sfx('pop'); }
+$('soundBtn').textContent=cfg.sound?'Zapnuto':'Vypnuto';
+
+/* --- 14. Do víkendu --- */
+function weekendChip(now){
+  const d=now.getDay(), el=$('wkChip'); el.dataset.ok=1;
+  if(d===0||d===6){ el.textContent='🎉 Je víkend! Užij si ho'; return; }
+  const sat=new Date(now.getFullYear(),now.getMonth(),now.getDate()+(6-d)); const ms=sat-now;
+  const dd=Math.floor(ms/DAY), hh=Math.floor(ms%DAY/36e5), mm=Math.floor(ms%36e5/6e4);
+  el.textContent=`🎉 Do víkendu: ${dd?dd+' d ':''}${hh} h ${mm} min`;
+}
+
+/* --- 15. Tajný ohňostroj (klepni 5× na nadpis) --- */
+let taps=[];
+function titleTap(){ const t=Date.now(); taps=taps.filter(x=>t-x<2000); taps.push(t); if(taps.length>=5){ taps=[]; fireworks(); } }
+function fireworks(){
+  toast('🎆 Happy 4th of July! 🇺🇸',3500); sfx('win');
+  const W=cc.width=innerWidth*devicePixelRatio, H=cc.height=innerHeight*devicePixelRatio; const cols=['#ff4d6d','#ffffff','#4f8cff','#ffb547'];
+  let rockets=[], sparks=[], frames=0;
+  const loop=()=>{
+    frames++; cx.fillStyle='rgba(7,11,26,.22)'; cx.fillRect(0,0,W,H);
+    if(frames<240 && frames%18===0) rockets.push({x:W*(.15+Math.random()*.7),y:H,vy:-(H/60)*(0.9+Math.random()*.3),c:cols[Math.floor(Math.random()*4)]});
+    rockets.forEach(r=>{ r.y+=r.vy; r.vy+=H/4000; cx.fillStyle=r.c; cx.fillRect(r.x,r.y,3*devicePixelRatio,8*devicePixelRatio);
+      if(r.vy>=-1){ r.dead=true; for(let i=0;i<70;i++){ const a=Math.PI*2*i/70, sp=(Math.random()*4+2)*devicePixelRatio; sparks.push({x:r.x,y:r.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:Math.random()<.3?'#fff':r.c,l:1}); } sfx('tick'); } });
+    rockets=rockets.filter(r=>!r.dead);
+    sparks.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=.06*devicePixelRatio; p.vx*=.98; p.l-=.012; cx.globalAlpha=Math.max(0,p.l); cx.fillStyle=p.c; cx.beginPath(); cx.arc(p.x,p.y,2*devicePixelRatio,0,7); cx.fill(); }); cx.globalAlpha=1;
+    sparks=sparks.filter(p=>p.l>0);
+    if(frames<240||sparks.length||rockets.length) requestAnimationFrame(loop); else cx.clearRect(0,0,W,H);
+  };
+  loop();
+}
+
+quizIntro(); cvInit(); tipCalc();
 
 /* ================= START ================= */
 S.set('usa_bucket_list', cfg.bucket); S.set('usa_pack', cfg.pack);
