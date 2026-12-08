@@ -1,763 +1,902 @@
 <!DOCTYPE html>
-<html lang="cs" class="dark">
+<html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>USA Exchange Progress Tracker 🇺🇸✈️🇨🇿</title>
-    <!-- Web App & Mobile Meta Tags -->
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="USA Tracker">
-    <meta name="theme-color" content="#0f172a">
-    <link rel="apple-touch-icon" href="https://fav.farm/🇺🇸">
-    <link rel="icon" href="https://fav.farm/🇺🇸">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>USA Exchange Tracker 🇺🇸✈️🇨🇿</title>
+<meta name="description" content="Odpočet výměnného roku v USA – progress, deník, bucket list a cesta domů.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="USA Tracker">
+<meta name="theme-color" content="#070b1a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{
+  --bg:#070b1a; --bg2:#0e1430; --card:rgba(22,30,58,.62); --card2:rgba(12,18,40,.75);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --text:#eef2ff; --muted:#93a0c4; --dim:#5b678c;
+  --blue:#4f8cff; --indigo:#7c6cff; --red:#ff4d6d; --amber:#ffb547; --green:#2ee59d; --pink:#ff7ad9;
+  --grad:linear-gradient(90deg,#4f8cff,#7c6cff 50%,#ff4d6d);
+  --r:22px;
+  --safe-top:env(safe-area-inset-top,0px); --safe-bot:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.45}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.glow{position:fixed;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.22;z-index:0;pointer-events:none}
+.glow.a{background:#2c4bff;top:-25vmax;left:-20vmax}
+.glow.b{background:#ff2d55;bottom:-30vmax;right:-25vmax;opacity:.16}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:calc(18px + var(--safe-top)) 14px calc(110px + var(--safe-bot))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 50px -25px rgba(0,0,0,.7)}
+.grid{display:grid;gap:14px}
+.mb{margin-bottom:14px}
+h2.sec{font-size:1.15rem;font-weight:800;display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:.82rem;margin-top:2px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(124,108,255,.14);border:1px solid rgba(124,108,255,.35);color:#c9c2ff;white-space:nowrap}
+.chip.red{background:rgba(255,77,109,.14);border-color:rgba(255,77,109,.4);color:#ffb3c1}
+.chip.green{background:rgba(46,229,157,.12);border-color:rgba(46,229,157,.4);color:#9ff5d2}
+.chip.amber{background:rgba(255,181,71,.13);border-color:rgba(255,181,71,.4);color:#ffd99a}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border-radius:14px;font-size:.85rem;font-weight:700;background:rgba(255,255,255,.06);border:1px solid var(--line2);transition:transform .15s,background .2s}
+.btn:active{transform:scale(.96)}
+.btn:hover{background:rgba(255,255,255,.11)}
+.btn.primary{background:var(--grad);border:none;color:#fff;box-shadow:0 10px 25px -10px rgba(124,108,255,.8)}
+.btn.amber{background:linear-gradient(90deg,#ffb547,#ff7a45);color:#1a0f00;border:none}
+.btn.sm{padding:7px 11px;font-size:.76rem;border-radius:11px}
+input,select,textarea{font:inherit;color:var(--text);background:var(--card2);border:1px solid var(--line2);border-radius:13px;padding:11px 13px;font-size:.9rem;width:100%;outline:none;transition:border .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--indigo)}
+input[type=date],input[type=time]{color-scheme:dark}
+label.l{display:block;font-size:.75rem;font-weight:700;color:var(--muted);margin:0 0 5px 2px}
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        usaRed: '#ef4444',
-                        usaBlue: '#3b82f6',
-                        usaNavy: '#0f172a',
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
-            min-height: 100vh;
-            color: #f8fafc;
-        }
-        .glass-card {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .glass-card-hover {
-            transition: all 0.3s ease;
-        }
-        .glass-card-hover:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.2);
-            border-color: rgba(99, 102, 241, 0.4);
-        }
-        .progress-glow {
-            box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0f172a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #475569;
-        }
-    </style>
+/* HERO */
+.hero{text-align:center;position:relative;overflow:hidden;padding:24px 18px 22px}
+.hero h1{font-size:clamp(1.9rem,7vw,3.2rem);font-weight:900;letter-spacing:-.03em;background:linear-gradient(90deg,#8fb4ff,#c3b8ff 45%,#ff8fa3);-webkit-background-clip:text;background-clip:text;color:transparent;margin:10px 0 4px}
+.hero .tag{color:var(--muted);font-size:.9rem}
+.ringwrap{position:relative;width:min(270px,72vw);aspect-ratio:1;margin:18px auto 6px}
+.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.ring-bg{stroke:rgba(255,255,255,.07)}
+.ring-fg{filter:drop-shadow(0 0 10px rgba(124,108,255,.7));transition:stroke-dashoffset .4s linear}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pct{font-size:clamp(2.1rem,10vw,3rem);font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.pct small{font-size:.45em;color:var(--muted);font-weight:700}
+.pctlab{font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:700}
+.daybadge{margin-top:8px}
+.bar{position:relative;height:14px;background:rgba(0,0,0,.35);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar>i{position:absolute;inset:0 auto 0 0;background:var(--grad);border-radius:99px;box-shadow:0 0 18px rgba(124,108,255,.7);transition:width .4s linear}
+.bar>i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 2.4s infinite;transform:translateX(-100%)}
+@keyframes shine{to{transform:translateX(100%)}}
+.monthticks{position:relative;height:16px;margin-top:4px;font-size:.6rem;color:var(--dim);font-weight:700}
+.monthticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.cd{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 4px}
+.cd b{display:block;font-size:clamp(1.4rem,6vw,2.1rem);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.cd span{font-size:.68rem;color:var(--muted);font-weight:600}
+.cd.tick b{animation:tick .35s ease}
+@keyframes tick{0%{transform:translateY(-4px);opacity:.4}100%{transform:none;opacity:1}}
+.dates{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+
+/* FLIGHT */
+.flight svg{width:100%;height:auto;display:block}
+.clocks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.clock{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px}
+.clock .t{font-size:1.6rem;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.clock .n{font-size:.72rem;color:var(--muted);font-weight:700}
+
+/* STATS */
+.stats{grid-template-columns:repeat(2,1fr)}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:14px}
+.stat b{font-size:1.6rem;font-weight:900;font-variant-numeric:tabular-nums;display:block;letter-spacing:-.02em}
+.stat span{font-size:.74rem;color:var(--muted);font-weight:600}
+.stat .e{float:right;font-size:1.2rem}
+
+/* CALENDAR */
+.months{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+@media(min-width:620px){.months{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.months{grid-template-columns:repeat(4,1fr)}}
+.month{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:10px}
+.month h4{font-size:.78rem;font-weight:800;margin-bottom:6px;display:flex;justify-content:space-between;color:#c8d0ee}
+.month h4 em{font-style:normal;color:var(--dim);font-weight:700}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.wd{font-size:.55rem;text-align:center;color:var(--dim);font-weight:700}
+.d{aspect-ratio:1;border-radius:6px;font-size:.6rem;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--dim);background:rgba(255,255,255,.03);cursor:pointer;transition:transform .12s;position:relative}
+.d:active{transform:scale(.85)}
+.d.out{visibility:hidden}
+.d.past{background:linear-gradient(135deg,rgba(79,140,255,.55),rgba(124,108,255,.55));color:#fff}
+.d.wkend.past{background:linear-gradient(135deg,rgba(255,77,109,.55),rgba(124,108,255,.5))}
+.d.today{background:var(--amber);color:#1a0f00;box-shadow:0 0 0 2px #fff,0 0 14px var(--amber);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 2px #fff,0 0 26px var(--amber)}}
+.d.mood{font-size:.85rem;background:rgba(255,255,255,.12)}
+.d.ev::after{content:"";position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--amber)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.7rem;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.moodbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+
+/* COMPARISONS */
+.cmp{grid-template-columns:repeat(2,1fr)}
+@media(min-width:700px){.cmp{grid-template-columns:repeat(3,1fr)}}
+.cmpc{border-radius:18px;padding:14px;border:1px solid var(--line);position:relative;overflow:hidden;background:var(--card2)}
+.cmpc .e{font-size:1.5rem}
+.cmpc b{display:block;font-size:1.45rem;font-weight:900;font-variant-numeric:tabular-nums;margin-top:4px;letter-spacing:-.02em}
+.cmpc .nm{font-size:.74rem;font-weight:700;color:#c8d0ee}
+.cmpc .tx{font-size:.66rem;color:var(--muted)}
+.cmpc .x{position:absolute;top:8px;right:10px;color:var(--dim);font-size:.9rem}
+.form{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+@media(min-width:620px){.form{grid-template-columns:2fr 1fr auto}}
+
+/* LISTS */
+.item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card2);margin-top:8px;transition:border .2s,background .2s}
+.item .grow{flex:1;min-width:0;font-size:.86rem;font-weight:600}
+.item.done{background:rgba(46,229,157,.07);border-color:rgba(46,229,157,.3)}
+.item.done .grow{color:var(--muted);text-decoration:line-through}
+.item.next{border-color:rgba(255,181,71,.6);background:rgba(255,181,71,.08)}
+.item.passed{opacity:.45}
+.item.passed .grow{text-decoration:line-through}
+.check{width:24px;height:24px;border-radius:8px;border:2px solid var(--line2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.8rem;font-weight:900;transition:all .2s}
+.item.done .check{background:var(--green);border-color:var(--green);color:#03261a}
+.del{color:var(--dim);padding:4px 6px;border-radius:8px;font-size:.9rem}
+.del:hover{color:var(--red);background:rgba(255,77,109,.1)}
+.tabs{display:flex;gap:6px;margin-top:12px}
+.tab{padding:6px 12px;border-radius:999px;font-size:.75rem;font-weight:700;border:1px solid var(--line2);color:var(--muted)}
+.tab.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.ms{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card2);margin-top:8px;font-size:.84rem}
+.ms .dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;background:rgba(255,255,255,.06);flex-shrink:0}
+.ms.ok{border-color:rgba(46,229,157,.35)}
+.ms.ok .dot{background:var(--green);color:#03261a;font-weight:900}
+.ms .grow{flex:1}
+.ms .when{font-size:.7rem;color:var(--muted);font-weight:700;white-space:nowrap}
+.two{grid-template-columns:1fr}
+@media(min-width:860px){.two{grid-template-columns:1fr 1fr}}
+
+/* QUOTE */
+.quote{text-align:center;padding:26px 20px}
+.quote p{font-size:1.05rem;font-weight:600;font-style:italic;margin:8px auto 12px;max-width:560px}
+
+/* NAV */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--safe-bot));z-index:40;display:flex;gap:2px;padding:6px;border-radius:22px;background:rgba(10,14,32,.82);border:1px solid var(--line2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 15px 40px -10px #000}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 11px;border-radius:16px;font-size:.6rem;font-weight:700;color:var(--muted);text-decoration:none;min-width:54px}
+.nav a span{font-size:1.15rem}
+.nav a.on{background:rgba(124,108,255,.22);color:#fff}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(3,5,14,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;padding:12px}
+.modal.open{display:flex;animation:fade .2s}
+@media(min-width:620px){.modal{align-items:center}}
+.sheet{width:100%;max-width:460px;max-height:88vh;overflow:auto;background:#0f1533;border:1px solid var(--line2);border-radius:26px;padding:22px;animation:up .28s cubic-bezier(.2,.9,.3,1.2);margin-bottom:var(--safe-bot)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+.sheet h3{font-size:1.2rem;font-weight:900;margin-bottom:4px}
+.sheet .x{float:right;font-size:1.3rem;color:var(--muted);padding:2px 8px}
+.moods{display:flex;gap:6px;justify-content:space-between;margin:12px 0}
+.moods button{font-size:1.7rem;padding:6px;border-radius:14px;border:2px solid transparent;flex:1;transition:transform .15s}
+.moods button.on{border-color:var(--indigo);background:rgba(124,108,255,.18);transform:scale(1.08)}
+textarea{min-height:110px;resize:vertical}
+.steps li{margin:6px 0 6px 18px;font-size:.86rem;color:#cfd6f3}
+.box{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+#storyPreview{width:100%;border-radius:18px;margin-top:12px;border:1px solid var(--line2)}
+
+/* TOAST */
+#toasts{position:fixed;top:calc(14px + var(--safe-top));left:50%;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:92%;max-width:420px}
+.toast{background:rgba(20,26,56,.96);border:1px solid var(--line2);padding:11px 16px;border-radius:16px;font-size:.85rem;font-weight:700;box-shadow:0 15px 40px -10px #000;animation:up .3s;text-align:center}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
+.empty{color:var(--dim);font-size:.82rem;text-align:center;padding:14px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body class="pb-12 px-3 sm:px-6">
+<body>
+<canvas id="stars"></canvas>
+<div class="glow a"></div><div class="glow b"></div>
+<canvas id="confetti"></canvas>
+<div id="toasts"></div>
 
-    <div class="max-w-6xl mx-auto pt-6 sm:pt-10">
-        
-        <!-- Header -->
-        <header class="text-center mb-8 glass-card p-6 rounded-3xl relative overflow-hidden shadow-2xl">
-            <div class="absolute -right-10 -top-10 w-40 h-40 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-red-600/20 rounded-full blur-3xl pointer-events-none"></div>
+<main class="wrap">
 
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs sm:text-sm font-semibold mb-3">
-                <span>🇺🇸 Exchange Year Tracker</span>
-                <span class="text-slate-500">•</span>
-                <span>🇨🇿 Cesta Zpátky</span>
-            </div>
-            
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-indigo-300 to-red-400">
-                Už Jsem Skoro Doma! ✈️
-            </h1>
-            <p class="text-slate-400 mt-2 text-sm sm:text-base max-w-xl mx-auto">
-                Každá sekunda v USA tě přibližuje k návratu. Tady vidíš, jak rychle ten čas ve skutečnosti utíká!
-            </p>
+  <!-- HERO -->
+  <section class="card hero mb" id="home">
+    <div class="row" style="justify-content:center;gap:6px">
+      <span class="chip">🇺🇸 Exchange Year</span>
+      <span class="chip red" id="phaseChip">…</span>
+    </div>
+    <h1>Už jsem skoro doma! ✈️</h1>
+    <p class="tag" id="tagline">Každá sekunda tě přibližuje k návratu.</p>
 
-            <!-- Quick Action Controls -->
-            <div class="mt-4 flex flex-wrap justify-center gap-3">
-                <button onclick="toggleSettingsModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium rounded-xl border border-slate-700 transition flex items-center gap-2">
-                    <i class="fa-solid fa-gear text-indigo-400"></i> Upravit data pobytu
-                </button>
-                <button onclick="toggleHomeScreenModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium rounded-xl border border-slate-700 transition flex items-center gap-2">
-                    <i class="fa-solid fa-mobile-screen-button text-emerald-400"></i> Přidat na plochu
-                </button>
-                <button onclick="triggerConfetti()" class="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 font-bold text-xs sm:text-sm rounded-xl shadow-lg transition flex items-center gap-2">
-                    <i class="fa-solid fa-party-horn"></i> Oslavit pokrok! 🎉
-                </button>
-            </div>
-        </header>
-
-        <!-- Main Progress Showcase -->
-        <section class="glass-card rounded-3xl p-6 sm:p-8 mb-8 shadow-xl relative">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-4">
-                <div>
-                    <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Celkový Progres Pobytu</span>
-                    <div class="flex items-baseline gap-3">
-                        <h2 id="percentText" class="text-4xl sm:text-6xl font-black text-white tracking-tight">0.0000%</h2>
-                        <span id="daysRemainingBadge" class="text-sm font-bold px-3 py-1 bg-red-500/20 text-red-400 border border-red-500/30 rounded-full">
-                            nacitání...
-                        </span>
-                    </div>
-                </div>
-                <div class="text-left sm:text-right text-xs sm:text-sm text-slate-400 font-mono">
-                    <div>Začátek: <span id="displayStartDate" class="text-slate-200 font-semibold">-</span></div>
-                    <div>Konec: <span id="displayEndDate" class="text-indigo-400 font-semibold">-</span></div>
-                </div>
-            </div>
-
-            <!-- Big Interactive Bar -->
-            <div class="relative w-full h-8 bg-slate-900/80 rounded-2xl overflow-hidden p-1 border border-slate-700/60 shadow-inner mb-6">
-                <div id="progressBar" class="h-full bg-gradient-to-r from-blue-600 via-indigo-500 to-red-500 rounded-xl transition-all duration-300 progress-glow relative" style="width: 0%">
-                    <div class="absolute right-0 top-0 bottom-0 w-2 bg-white/60 animate-pulse rounded-r-xl"></div>
-                </div>
-            </div>
-
-            <!-- Countdown Precision Stats Grid -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                <div class="bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800">
-                    <div id="statDays" class="text-2xl sm:text-3xl font-bold text-blue-400 font-mono">0</div>
-                    <div class="text-xs text-slate-400 mt-0.5">Dní zbývá</div>
-                </div>
-                <div class="bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800">
-                    <div id="statHours" class="text-2xl sm:text-3xl font-bold text-indigo-400 font-mono">0</div>
-                    <div class="text-xs text-slate-400 mt-0.5">Hodin zbývá</div>
-                </div>
-                <div class="bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800">
-                    <div id="statMinutes" class="text-2xl sm:text-3xl font-bold text-violet-400 font-mono">0</div>
-                    <div class="text-xs text-slate-400 mt-0.5">Minut zbývá</div>
-                </div>
-                <div class="bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800">
-                    <div id="statSeconds" class="text-2xl sm:text-3xl font-bold text-red-400 font-mono">0</div>
-                    <div class="text-xs text-slate-400 mt-0.5">Sekund zbývá</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Relatable Comparisons Grid -->
-        <section class="mb-10">
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-2">
-                <div>
-                    <h2 class="text-2xl font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-stopwatch text-amber-400"></i>
-                        Zbývající čas v přirovnáních
-                    </h2>
-                    <p class="text-slate-400 text-sm">Abys viděl/a, že už je to vlastně za pár chvil! 😉</p>
-                </div>
-                <div class="text-xs text-indigo-300 bg-indigo-950/60 border border-indigo-800/50 px-3 py-1.5 rounded-xl">
-                    ⚡ Aktualizuje se neustále
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="comparisonsContainer">
-                <!-- Dynamic cards will be injected here via JS -->
-            </div>
-        </section>
-
-        <!-- Custom Comparison Creator -->
-        <section class="glass-card rounded-3xl p-6 mb-10 border border-indigo-500/20">
-            <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
-                <i class="fa-solid fa-plus-circle text-indigo-400"></i>
-                Přidej své vlastní přirovnání
-            </h3>
-            <p class="text-slate-400 text-xs sm:text-sm mb-4">Máš něco konkrétního, na co měříš čas? Přidej si vlastní jednotku (např. "Školních hodin", "Cvičení ve fitku", "Tréninků").</p>
-            
-            <form id="customMetricForm" onsubmit="addCustomMetric(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                <input type="text" id="customName" placeholder="Název (např. Epizod zaklínače)" required class="sm:col-span-5 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
-                <input type="number" step="0.1" id="customHours" placeholder="Trvání jedné v hodinách (např. 1)" required class="sm:col-span-4 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
-                <button type="submit" class="sm:col-span-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm rounded-xl py-2.5 transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-plus"></i> Přidat karta
-                </button>
-            </form>
-
-            <div id="customMetricsList" class="mt-4 flex flex-wrap gap-2"></div>
-        </section>
-
-        <!-- Milestones & US Holidays Roadmap -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
-            
-            <!-- Percentage Milestones -->
-            <section class="glass-card rounded-3xl p-6">
-                <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
-                    <i class="fa-solid fa-flag-checkered text-emerald-400"></i>
-                    Milníky pobytu
-                </h3>
-                <div class="space-y-3" id="milestonesContainer">
-                    <!-- Dynamic Milestones -->
-                </div>
-            </section>
-
-            <!-- US Holidays Countdown -->
-            <section class="glass-card rounded-3xl p-6">
-                <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
-                    <i class="fa-solid fa-calendar-star text-amber-400"></i>
-                    Americké události & Svátky
-                </h3>
-                <div class="space-y-3" id="holidaysContainer">
-                    <!-- Dynamic Holidays -->
-                </div>
-            </section>
-
-        </div>
-
-        <!-- USA Exchange Bucket List -->
-        <section class="glass-card rounded-3xl p-6 sm:p-8 mb-10">
-            <div class="flex items-center justify-between mb-4">
-                <div>
-                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-clipboard-check text-red-400"></i>
-                        USA Exchange Bucket List
-                    </h3>
-                    <p class="text-slate-400 text-xs sm:text-sm">Věci, které musíš stihnout, než poletíš domů!</p>
-                </div>
-                <span id="bucketListScore" class="text-xs sm:text-sm font-bold px-3 py-1 bg-slate-800 text-indigo-300 rounded-full border border-slate-700">
-                    0 / 0 splněno
-                </span>
-            </div>
-
-            <!-- Dynamic Bucket Item Addition Form -->
-            <form id="addBucketForm" onsubmit="addBucketItem(event)" class="mb-4 flex gap-2">
-                <input type="text" id="newBucketText" placeholder="Přidej vlastní cíl (např. Navštívit Grand Canyon)..." required class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-red-500">
-                <button type="submit" class="px-4 py-2 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-semibold text-xs sm:text-sm rounded-xl transition flex items-center gap-1.5 shrink-0 shadow-lg">
-                    <i class="fa-solid fa-plus"></i> Přidat cíl
-                </button>
-            </form>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="bucketListContainer">
-                <!-- Dynamic Bucket Items -->
-            </div>
-        </section>
-
-        <!-- Daily Motivation Quote -->
-        <section class="glass-card rounded-3xl p-6 text-center relative overflow-hidden mb-10">
-            <div class="text-amber-400 text-3xl mb-2"><i class="fa-solid fa-quote-left"></i></div>
-            <p id="quoteText" class="text-slate-200 text-base sm:text-lg font-medium italic mb-3">
-                "Užívej si každý den v USA, i ty náročné. Až budeš doma v ČR, budeš na to vzpomínat celý život!"
-            </p>
-            <button onclick="nextQuote()" class="text-xs text-indigo-400 hover:text-indigo-300 font-semibold underline cursor-pointer">
-                Nová myšlenka 🔄
-            </button>
-        </section>
-
-        <!-- Footer -->
-        <footer class="text-center text-slate-500 text-xs py-4">
-            <p>Vytvořeno pro tvůj nezapomenutelný rok v Americe 🇺🇸 • Šťastný návrat domů! 🇨🇿</p>
-        </footer>
-
+    <div class="ringwrap">
+      <svg viewBox="0 0 200 200">
+        <defs>
+          <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4f8cff"/><stop offset=".5" stop-color="#7c6cff"/><stop offset="1" stop-color="#ff4d6d"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="100" cy="100" r="88" fill="none" stroke-width="14"/>
+        <circle id="ring" class="ring-fg" cx="100" cy="100" r="88" fill="none" stroke="url(#rg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="552.92" stroke-dashoffset="552.92"/>
+      </svg>
+      <div class="ring-center">
+        <div class="pctlab">Celkový progres</div>
+        <div class="pct" id="pct">0<small>.000000%</small></div>
+        <div class="daybadge chip amber" id="dayOf">Den – z –</div>
+      </div>
     </div>
 
-    <!-- Settings Modal -->
-    <div id="settingsModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden items-center justify-center p-4 z-50">
-        <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-md w-full border border-slate-700 shadow-2xl relative">
-            <button onclick="toggleSettingsModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2">
-                <i class="fa-solid fa-xmark text-xl"></i>
-            </button>
-            <h3 class="text-xl font-bold text-white mb-1">Upravit data pobytu</h3>
-            <p class="text-slate-400 text-xs mb-6">Nastav přesný datum začátku a příletu domů.</p>
+    <div class="bar"><i id="bar" style="width:0%"></i></div>
+    <div class="monthticks" id="monthTicks"></div>
+    <div class="dates"><span>🛬 <b id="dStart">–</b></span><span>🏠 <b id="dEnd">–</b></span></div>
 
-            <div class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Datum příjezdu do USA (Začátek)</label>
-                    <input type="date" id="inputStartDate" onchange="saveSettings()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-slate-100 text-sm focus:outline-none focus:border-indigo-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Datum odletu domů 🇨🇿 (Konec)</label>
-                    <input type="date" id="inputEndDate" onchange="saveSettings()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-slate-100 text-sm focus:outline-none focus:border-indigo-500">
-                </div>
-            </div>
-
-            <div class="mt-6 flex gap-3">
-                <button onclick="saveSettings()" class="flex-1 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold py-2.5 rounded-xl transition text-sm shadow-lg flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-check"></i> Uložit změny
-                </button>
-                <button onclick="resetDefaults()" class="px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-semibold py-2.5 rounded-xl transition text-xs border border-slate-700">
-                    Obnovit
-                </button>
-            </div>
-        </div>
+    <div class="countdown">
+      <div class="cd" id="cdD"><b>0</b><span>dní</span></div>
+      <div class="cd" id="cdH"><b>0</b><span>hodin</span></div>
+      <div class="cd" id="cdM"><b>0</b><span>minut</span></div>
+      <div class="cd" id="cdS"><b>0</b><span>sekund</span></div>
     </div>
 
-    <!-- Home Screen Install Instructions Modal -->
-    <div id="homeScreenModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden items-center justify-center p-4 z-50">
-        <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-md w-full border border-slate-700 shadow-2xl relative">
-            <button onclick="toggleHomeScreenModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2">
-                <i class="fa-solid fa-xmark text-xl"></i>
-            </button>
-            <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
-                <i class="fa-solid fa-mobile-screen-button text-emerald-400"></i>
-                Ulož si tracker na plochu
-            </h3>
-            <p class="text-slate-400 text-xs mb-6">Měj svůj odpočet a bucket list přístupný na jedno klepnutí přímo z domovské obrazovky jako aplikaci!</p>
-
-            <div class="space-y-4 text-xs sm:text-sm">
-                <!-- iOS Instructions -->
-                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800">
-                    <div class="font-bold text-indigo-400 mb-1 flex items-center gap-2">
-                        <i class="fa-brands fa-apple text-base"></i> iPhone / iPad (Safari)
-                    </div>
-                    <ol class="list-decimal list-inside text-slate-300 space-y-1">
-                        <li>Klepni na tlačítko <strong>Sdílet</strong> <i class="fa-solid fa-share-nodes text-blue-400"></i> dole v Safari.</li>
-                        <li>Projeď dolů a vyber <strong>"Přidat na plochu"</strong> <i class="fa-regular fa-square-plus text-emerald-400"></i>.</li>
-                        <li>Potvrď kliknutím na <strong>Přidat</strong> vpravo nahoře.</li>
-                    </ol>
-                </div>
-
-                <!-- Android Instructions -->
-                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800">
-                    <div class="font-bold text-amber-400 mb-1 flex items-center gap-2">
-                        <i class="fa-brands fa-android text-base"></i> Android (Chrome)
-                    </div>
-                    <ol class="list-decimal list-inside text-slate-300 space-y-1">
-                        <li>Klepni na <strong>3 tečky</strong> <i class="fa-solid fa-ellipsis-vertical text-amber-400"></i> vpravo nahoře v Chrome.</li>
-                        <li>Zvol <strong>"Přidat na plochu"</strong> nebo <strong>"Instalovat aplikaci"</strong>.</li>
-                        <li>Potvrď přidání ikony na plochu.</li>
-                    </ol>
-                </div>
-            </div>
-
-            <button onclick="toggleHomeScreenModal()" class="mt-6 w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 rounded-xl transition text-sm">
-                Rozumím 👍
-            </button>
-        </div>
+    <div class="actions">
+      <button class="btn amber" onclick="celebrate()">🎉 Oslavit</button>
+      <button class="btn" onclick="openModal('story');drawStory()">📸 Story obrázek</button>
+      <button class="btn" onclick="shareStatus()">🔗 Sdílet</button>
+      <button class="btn" onclick="openSettings()">⚙️ Nastavení</button>
     </div>
+  </section>
 
-    <script>
-        // Default Config: Start around end of Aug 2026, End on June 5, 2027
-        const DEFAULT_START = "2026-08-25";
-        const DEFAULT_END = "2027-06-05";
+  <!-- FLIGHT + CLOCKS -->
+  <section class="card flight mb">
+    <div class="row">
+      <div><h2 class="sec">🗺️ Cesta domů</h2><div class="sub">Letadlo letí podle toho, kolik máš za sebou.</div></div>
+      <span class="chip" id="flightChip">0 %</span>
+    </div>
+    <svg viewBox="0 0 360 150" aria-hidden="true">
+      <defs>
+        <linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#ff4d6d"/></linearGradient>
+      </defs>
+      <text x="180" y="128" text-anchor="middle" fill="#2c3866" font-size="11" font-weight="700" letter-spacing="6">~ ~ ATLANTIK ~ ~</text>
+      <path id="routeBg" d="M40 112 Q180 -10 320 104" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2" stroke-dasharray="4 6"/>
+      <path id="route" d="M40 112 Q180 -10 320 104" fill="none" stroke="url(#fg)" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="40" cy="112" r="6" fill="#4f8cff"/><circle cx="40" cy="112" r="12" fill="#4f8cff" opacity=".25"/>
+      <circle cx="320" cy="104" r="6" fill="#ff4d6d"/><circle cx="320" cy="104" r="12" fill="#ff4d6d" opacity=".25"/>
+      <text x="40" y="140" text-anchor="middle" font-size="12" fill="#c8d0ee" font-weight="800">🇺🇸 USA</text>
+      <text x="320" y="132" text-anchor="middle" font-size="12" fill="#c8d0ee" font-weight="800">🇨🇿 Doma</text>
+      <g id="plane"><path d="M-11 0 L11 0 M2 -9 L6 0 L2 9 M-9 -4 L-7 0 L-9 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </svg>
+    <div class="clocks">
+      <div class="clock"><div class="n">📍 Tady (USA)</div><div class="t" id="clkHere">--:--</div><div class="n" id="clkHereD">–</div></div>
+      <div class="clock"><div class="n">🇨🇿 Doma (Praha)</div><div class="t" id="clkHome">--:--</div><div class="n" id="clkHomeD">–</div></div>
+    </div>
+  </section>
 
-        let config = {
-            startDate: localStorage.getItem('usa_start_date') || DEFAULT_START,
-            endDate: localStorage.getItem('usa_end_date') || DEFAULT_END,
-            customMetrics: JSON.parse(localStorage.getItem('usa_custom_metrics') || '[]'),
-            bucketList: JSON.parse(localStorage.getItem('usa_bucket_list') || 'null')
-        };
+  <!-- STATS -->
+  <section class="grid stats mb" id="stats"></section>
 
-        // Default Bucket List Items
-        const DEFAULT_BUCKET_LIST = [
-            { id: 1, text: "Jít na středoškolský americký fotbal 🏈", done: false },
-            { id: 2, text: "Oslavit opravdový Thanksgiving (Díkůvzdání) 🦃", done: false },
-            { id: 3, text: "Ochutnat In-N-Out / Chipotle / Chick-fil-A 🍔", done: false },
-            { id: 4, text: "Zažít klasický Pep Rally ve škole 📣", done: false },
-            { id: 5, text: "Koupit si typický merch s logem školy 🏫", done: false },
-            { id: 6, text: "Vyrazit na Prom / Homecoming ples 💃🕺", done: false },
-            { id: 7, text: "Vyzkoušet S'mores u táboráku 🍫🔥", done: false },
-            { id: 8, text: "Koupit si pořádné americké sladkosti v Targetu 🛒", done: false }
-        ];
+  <!-- CALENDAR -->
+  <section class="card mb" id="cal">
+    <div class="row">
+      <div><h2 class="sec">📅 Celý rok na jedné obrazovce</h2><div class="sub">Klepni na den a zapiš si náladu a vzpomínku do deníku.</div></div>
+      <button class="btn sm" onclick="randomMemory()">🎲 Náhodná vzpomínka</button>
+    </div>
+    <div class="moodbar" id="moodStats"></div>
+    <div class="months" id="months"></div>
+    <div class="legend">
+      <span><i style="background:linear-gradient(135deg,#4f8cff,#7c6cff)"></i>za tebou</span>
+      <span><i style="background:var(--amber)"></i>dnes</span>
+      <span><i style="background:rgba(255,255,255,.08)"></i>čeká tě</span>
+      <span>😀 zápis v deníku</span>
+      <span><i style="background:var(--amber);border-radius:50%;width:6px;height:6px"></i> událost</span>
+    </div>
+  </section>
 
-        if (!config.bucketList) {
-            config.bucketList = DEFAULT_BUCKET_LIST;
-        }
+  <!-- COMPARISONS -->
+  <section class="card mb" id="cmpSec">
+    <div class="row">
+      <div><h2 class="sec">⏱️ Zbývající čas v přirovnáních</h2><div class="sub">Abys viděl, že je to vlastně za chvilku 😉</div></div>
+      <span class="chip green">⚡ živě</span>
+    </div>
+    <div class="grid cmp" id="cmp" style="margin-top:12px"></div>
+    <form class="form" onsubmit="addMetric(event)">
+      <input id="mName" placeholder="Vlastní jednotka (např. Tréninků kapely)" required maxlength="40">
+      <input id="mHours" type="number" step="0.01" min="0.01" placeholder="Délka v hodinách" required>
+      <button class="btn primary" type="submit">＋ Přidat</button>
+    </form>
+  </section>
 
-        // Base Comparison Items (Item name, icon, duration in hours, unit label, comment)
-        const BASE_COMPARISONS = [
-            { id: 'sleeps', icon: 'fa-bed', name: 'Spánků (nocí)', hours: 24, text: 'Ranních probuzení v USA', color: 'from-blue-500/20 to-indigo-500/20 border-blue-500/30' },
-            { id: 'weekends', icon: 'fa-sun', name: 'Víkendů', hours: 168, text: 'Sobot a nedělí', color: 'from-amber-500/20 to-orange-500/20 border-amber-500/30' },
-            { id: 'lotr', icon: 'fa-ring', name: 'Trilogií Pán Prstenů', hours: 11.4, text: 'Extended Cut (11.4 h)', color: 'from-emerald-500/20 to-teal-500/20 border-emerald-500/30' },
-            { id: 'pizzas', icon: 'fa-pizza-slice', name: 'Pizz k večeři', hours: 24, text: 'Standardních dnů', color: 'from-red-500/20 to-orange-500/20 border-red-500/30' },
-            { id: 'flights', icon: 'fa-plane', name: 'Letů NYC ➔ Praha', hours: 8.5, text: 'Přímých letů přes Atlantik (8.5 h)', color: 'from-sky-500/20 to-blue-500/20 border-sky-500/30' },
-            { id: 'friends', icon: 'fa-tv', name: 'Dílů seriálu Přátelé', hours: 0.36, text: 'Klasických 22minutových epizod', color: 'from-purple-500/20 to-pink-500/20 border-purple-500/30' },
-            { id: 'schoolWeeks', icon: 'fa-graduation-cap', name: 'Školních týdnů', hours: 168, text: 'Pětidenních výukových bloků', color: 'from-indigo-500/20 to-violet-500/20 border-indigo-500/30' },
-            { id: 'phoneCharges', icon: 'fa-battery-charging', name: 'Nabití telefonu', hours: 24, text: 'Denních cyklů baterie', color: 'from-green-500/20 to-emerald-500/20 border-green-500/30' },
-            { id: 'superbowl', icon: 'fa-football', name: 'Zápasů Super Bowlu', hours: 3.5, text: 'Včetně slavné Half-time show', color: 'from-amber-500/20 to-yellow-500/20 border-amber-500/30' }
-        ];
+  <div class="grid two mb">
+    <!-- MILESTONES -->
+    <section class="card" id="ms">
+      <h2 class="sec">🏁 Milníky</h2>
+      <div class="sub">Když nějaký dosáhneš, web to oslaví sám.</div>
+      <div id="milestones"></div>
+    </section>
 
-        // Motivational quotes array
-        const QUOTES = [
-            "Každý den v USA je nová kapitola tvého příběhu. Užívej si i obyčejné úterý!",
-            "Za pár měsíců ti tenhle americký život bude moc chybět. Nasávej atmosféru!",
-            "Domů se vrátíš silnější, samostatnější a s angličtinou, kterou ti každý bude závidět.",
-            "Nečti jen dny – dělej dny, které stojí za zapamatování!",
-            "Tvoje budoucí já ti poděkuje za všechno, co v USA zkusíš mimo komfortní zónu."
-        ];
-        let currentQuoteIndex = 0;
+    <!-- EVENTS -->
+    <section class="card" id="ev">
+      <div class="row">
+        <div><h2 class="sec">🎆 Události & svátky</h2><div class="sub">Americké svátky se počítají samy.</div></div>
+        <span class="chip amber" id="nextEvChip">–</span>
+      </div>
+      <div id="events"></div>
+      <form class="form" onsubmit="addEvent(event)" style="grid-template-columns:1fr 1fr auto">
+        <input id="evName" placeholder="Událost (např. Koncert)" required maxlength="40">
+        <input id="evDate" type="date" required>
+        <button class="btn primary" type="submit">＋</button>
+      </form>
+    </section>
+  </div>
 
-        // Key Holidays List
-        const HOLIDAYS = [
-            { name: "Halloween 🎃", date: "2026-10-31" },
-            { name: "Thanksgiving (Díkůvzdání) 🦃", date: "2026-11-26" },
-            { name: "Vánoce 🎄", date: "2026-12-25" },
-            { name: "Silvestr & Nový Rok 🎆", date: "2027-01-01" },
-            { name: "Super Bowl Sunday 🏈", date: "2027-02-14" },
-            { name: "Spring Break 🌴", date: "2027-03-20" },
-            { name: "Prom Night 💃", date: "2027-05-15" },
-            { name: "Přílet domů do ČR 🇨🇿✈️", date: "2027-06-05" }
-        ];
+  <!-- BUCKET -->
+  <section class="card mb" id="bucket">
+    <div class="row">
+      <div><h2 class="sec">✅ USA Bucket List</h2><div class="sub">Věci, které musíš stihnout, než poletíš domů.</div></div>
+      <span class="chip" id="bucketScore">0 / 0</span>
+    </div>
+    <div class="bar" style="margin-top:12px;height:10px"><i id="bucketBar" style="width:0%"></i></div>
+    <div class="sub" id="bucketHint" style="margin-top:6px"></div>
+    <form class="form" onsubmit="addBucket(event)" style="grid-template-columns:1fr auto">
+      <input id="bText" placeholder="Nový cíl (např. Vidět Grand Canyon)" required maxlength="80">
+      <button class="btn primary" type="submit">＋ Přidat</button>
+    </form>
+    <div class="tabs" id="bTabs">
+      <button class="tab on" data-f="all">Vše</button>
+      <button class="tab" data-f="todo">Zbývá</button>
+      <button class="tab" data-f="done">Hotovo</button>
+    </div>
+    <div id="bList"></div>
+  </section>
 
-        function updateTracker() {
-            const now = new Date();
-            const start = new Date(config.startDate);
-            const end = new Date(config.endDate);
+  <!-- QUOTE -->
+  <section class="card quote mb">
+    <div style="font-size:1.8rem">💬</div>
+    <p id="quote">…</p>
+    <button class="btn sm" onclick="nextQuote()">Nová myšlenka 🔄</button>
+  </section>
 
-            // Format displayed dates
-            document.getElementById('displayStartDate').textContent = formatDate(start);
-            document.getElementById('displayEndDate').textContent = formatDate(end);
+  <footer class="sub" style="text-align:center;padding:10px">Vytvořeno pro tvůj nezapomenutelný rok v Americe 🇺🇸 · Šťastný návrat domů 🇨🇿<br>Data jsou uložená jen v tomhle zařízení.</footer>
+</main>
 
-            const totalDuration = end.getTime() - start.getTime();
-            const elapsed = now.getTime() - start.getTime();
-            const remaining = end.getTime() - now.getTime();
+<nav class="nav" id="nav">
+  <a href="#home" class="on"><span>🏠</span>Domů</a>
+  <a href="#cal"><span>📅</span>Kalendář</a>
+  <a href="#cmpSec"><span>⏱️</span>Čas</a>
+  <a href="#ev"><span>🎆</span>Akce</a>
+  <a href="#bucket"><span>✅</span>Cíle</a>
+</nav>
 
-            // Prevent negative percentages if start is in future or past end
-            let percentage = (elapsed / totalDuration) * 100;
-            if (percentage < 0) percentage = 0;
-            if (percentage > 100) percentage = 100;
+<!-- SETTINGS -->
+<div class="modal" id="m-settings" onclick="bgClose(event)">
+  <div class="sheet">
+    <button class="x" onclick="closeModal()">✕</button>
+    <h3>⚙️ Nastavení</h3>
+    <div class="sub">Nastav přesný začátek a odlet domů.</div>
+    <div class="grid" style="margin-top:14px;gap:10px">
+      <div><label class="l">🛬 Příjezd do USA</label><input type="date" id="sStart"></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:8px">
+        <div><label class="l">🏠 Odlet domů</label><input type="date" id="sEnd"></div>
+        <div><label class="l">🕐 Čas odletu</label><input type="time" id="sEndTime"></div>
+      </div>
+      <div><label class="l">✍️ Tvoje jméno (pro Story obrázek)</label><input id="sName" maxlength="24" placeholder="např. Tonda"></div>
+    </div>
+    <div class="row" style="margin-top:16px;flex-wrap:nowrap">
+      <button class="btn primary" style="flex:1" onclick="saveSettings()">✓ Uložit</button>
+      <button class="btn" onclick="resetDates()">Obnovit</button>
+    </div>
+    <div class="box">
+      <b style="font-size:.85rem">💾 Záloha dat</b>
+      <div class="sub">Ulož si deník, cíle a nastavení do souboru, nebo je nahraj zpět (třeba na jiném mobilu).</div>
+      <div class="row" style="margin-top:10px;justify-content:flex-start">
+        <button class="btn sm" onclick="exportData()">⬇️ Stáhnout zálohu</button>
+        <button class="btn sm" onclick="document.getElementById('importFile').click()">⬆️ Nahrát zálohu</button>
+        <input type="file" id="importFile" accept="application/json" class="hidden" onchange="importData(event)">
+      </div>
+    </div>
+    <div class="box">
+      <b style="font-size:.85rem">📱 Appka na ploše</b>
+      <div class="sub">Funguje i bez internetu.</div>
+      <button class="btn sm" style="margin-top:10px" id="installBtn" onclick="installApp()">📲 Přidat na plochu</button>
+    </div>
+  </div>
+</div>
 
-            // Update Big Progress Bar
-            document.getElementById('progressBar').style.width = percentage.toFixed(4) + '%';
-            document.getElementById('percentText').textContent = percentage.toFixed(4) + '%';
+<!-- INSTALL HELP -->
+<div class="modal" id="m-install" onclick="bgClose(event)">
+  <div class="sheet">
+    <button class="x" onclick="closeModal()">✕</button>
+    <h3>📲 Ulož si tracker na plochu</h3>
+    <div class="sub">Pak se otevře jako normální appka – i offline.</div>
+    <div class="box"><b>🍎 iPhone / iPad (Safari)</b>
+      <ol class="steps"><li>Klepni na <b>Sdílet</b> ⬆️ dole.</li><li>Vyber <b>„Přidat na plochu“</b> ➕.</li><li>Potvrď <b>Přidat</b>.</li></ol></div>
+    <div class="box"><b>🤖 Android (Chrome)</b>
+      <ol class="steps"><li>Klepni na <b>⋮</b> vpravo nahoře.</li><li>Zvol <b>„Instalovat aplikaci“</b>.</li><li>Potvrď.</li></ol></div>
+    <button class="btn primary" style="width:100%;margin-top:14px" onclick="closeModal()">Rozumím 👍</button>
+  </div>
+</div>
 
-            // Remaining Time Calculation
-            if (remaining > 0) {
-                const totalSec = Math.floor(remaining / 1000);
-                const days = Math.floor(totalSec / (3600 * 24));
-                const hours = Math.floor((totalSec % (3600 * 24)) / 3600);
-                const minutes = Math.floor((totalSec % 3600) / 60);
-                const seconds = totalSec % 60;
+<!-- JOURNAL -->
+<div class="modal" id="m-journal" onclick="bgClose(event)">
+  <div class="sheet">
+    <button class="x" onclick="closeModal()">✕</button>
+    <h3 id="jTitle">Deník</h3>
+    <div class="sub" id="jSub"></div>
+    <div class="moods" id="jMoods"></div>
+    <textarea id="jNote" maxlength="1000" placeholder="Co se dnes stalo? Na co chceš za 10 let vzpomínat?"></textarea>
+    <div class="row" style="margin-top:12px;flex-wrap:nowrap">
+      <button class="btn primary" style="flex:1" onclick="saveJournal()">💾 Uložit</button>
+      <button class="btn" onclick="deleteJournal()">🗑️</button>
+    </div>
+  </div>
+</div>
 
-                document.getElementById('statDays').textContent = days;
-                document.getElementById('statHours').textContent = hours;
-                document.getElementById('statMinutes').textContent = minutes;
-                document.getElementById('statSeconds').textContent = seconds;
+<!-- STORY -->
+<div class="modal" id="m-story" onclick="bgClose(event)">
+  <div class="sheet">
+    <button class="x" onclick="closeModal()">✕</button>
+    <h3>📸 Story obrázek</h3>
+    <div class="sub">Hotový obrázek 1080×1920 na Instagram story.</div>
+    <canvas id="storyCanvas" width="1080" height="1920" class="hidden"></canvas>
+    <img id="storyPreview" alt="Náhled story">
+    <div class="row" style="margin-top:12px;flex-wrap:nowrap">
+      <button class="btn primary" style="flex:1" onclick="shareStory()">⬆️ Sdílet / Stáhnout</button>
+      <button class="btn" onclick="storyTheme=(storyTheme+1)%3;drawStory()">🎨 Barvy</button>
+    </div>
+  </div>
+</div>
 
-                document.getElementById('daysRemainingBadge').textContent = `Zbývá ${days} dní!`;
+<script>
+/* ================= STORAGE ================= */
+const S = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; } },
+  json(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+const KEYS = ['usa_start_date','usa_end_date','usa_end_time','usa_name','usa_custom_metrics','usa_bucket_list','usa_journal','usa_events','usa_celebrated'];
 
-                // Update Comparison Items
-                renderComparisons(remaining / (1000 * 3600));
-            } else {
-                document.getElementById('percentText').textContent = "100.00%";
-                document.getElementById('daysRemainingBadge').textContent = "JSI DOMA! 🎉";
-                document.getElementById('statDays').textContent = "0";
-                document.getElementById('statHours').textContent = "0";
-                document.getElementById('statMinutes').textContent = "0";
-                document.getElementById('statSeconds').textContent = "0";
-            }
+const DEFAULT_START = '2026-08-25', DEFAULT_END = '2027-06-05';
+const DEFAULT_BUCKET = [
+  "Jít na americký fotbal 🏈","Oslavit opravdový Thanksgiving 🦃","Ochutnat In-N-Out / Chipotle / Chick-fil-A 🍔",
+  "Zažít Pep Rally ve škole 📣","Koupit merch s logem školy 🏫","Jít na Prom / Homecoming 💃",
+  "Vyzkoušet S'mores u táboráku 🔥","Nakoupit americké sladkosti v Targetu 🛒","Zahrát s marching bandem na velkém zápase 🎺"
+].map((t,i)=>({id:i+1,text:t,done:false}));
+const DEFAULT_EVENTS = [{id:1,name:'Spring Break 🌴',date:'2027-03-20'},{id:2,name:'Prom Night 💃',date:'2027-05-15'}];
 
-            renderMilestones(percentage);
-            renderHolidays(now);
-        }
+let cfg = {
+  start: S.get('usa_start_date', DEFAULT_START),
+  end: S.get('usa_end_date', DEFAULT_END),
+  endTime: S.get('usa_end_time', '00:00'),
+  name: S.get('usa_name', ''),
+  metrics: S.json('usa_custom_metrics', []),
+  bucket: S.json('usa_bucket_list', null) || DEFAULT_BUCKET,
+  journal: S.json('usa_journal', {}),
+  events: S.json('usa_events', null) || DEFAULT_EVENTS,
+  celebrated: S.json('usa_celebrated', null)
+};
 
-        function renderComparisons(remainingHours) {
-            const container = document.getElementById('comparisonsContainer');
-            container.innerHTML = '';
+/* ================= HELPERS ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY = 864e5;
+function parseLocal(d, t='00:00'){ const [y,m,dd]=d.split('-').map(Number); const [h,mi]=t.split(':').map(Number); return new Date(y,m-1,dd,h||0,mi||0); }
+function ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function midnight(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function daysBetween(a,b){ return Math.round((midnight(b)-midnight(a))/DAY); }
+function pl(n, one, few, many){ n=Math.abs(n); return n===1?one:(n>=2&&n<=4?few:many); }
+const fmtNum = n => Math.round(n).toLocaleString('cs-CZ');
+const fmtDate = d => d.toLocaleDateString('cs-CZ',{day:'numeric',month:'numeric',year:'numeric'});
+const MONTHS = ['Leden','Únor','Březen','Duben','Květen','Červen','Červenec','Srpen','Září','Říjen','Listopad','Prosinec'];
+const MSHORT = ['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'];
+function startD(){ return parseLocal(cfg.start); }
+function endD(){ return parseLocal(cfg.end, cfg.endTime); }
+function daysLeft(now=new Date()){ return Math.max(0, Math.floor((endD()-now)/DAY)); }
+function progress(now=new Date()){ const s=startD(), e=endD(); const p=(now-s)/(e-s); return Math.min(1, Math.max(0, isFinite(p)?p:0)); }
 
-            // Combine base and custom metrics
-            const allMetrics = [
-                ...BASE_COMPARISONS,
-                ...config.customMetrics.map((m, idx) => ({
-                    id: 'custom_' + idx,
-                    icon: 'fa-star',
-                    name: m.name,
-                    hours: m.hours,
-                    text: 'Tvoje vlastní jednotka',
-                    color: 'from-indigo-500/20 to-purple-500/20 border-indigo-500/30'
-                }))
-            ];
+/* ================= TOAST & CONFETTI ================= */
+function toast(msg, ms=2600){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; $('toasts').appendChild(t); setTimeout(()=>{t.style.transition='opacity .4s';t.style.opacity=0;setTimeout(()=>t.remove(),400)}, ms); }
+const cc = $('confetti'), cx = cc.getContext('2d'); let parts=[], confRunning=false;
+function confetti(n=160){
+  cc.width=innerWidth*devicePixelRatio; cc.height=innerHeight*devicePixelRatio; cc.style.width='100%'; cc.style.height='100%';
+  const cols=['#4f8cff','#ff4d6d','#ffffff','#ffb547','#2ee59d','#7c6cff'];
+  for(let i=0;i<n;i++){ const fromLeft=i%2===0; parts.push({x:fromLeft?0:cc.width, y:cc.height*0.75, vx:(fromLeft?1:-1)*(Math.random()*14+6)*devicePixelRatio, vy:-(Math.random()*22+12)*devicePixelRatio, r:Math.random()*Math.PI, vr:(Math.random()-.5)*.4, w:(Math.random()*8+6)*devicePixelRatio, h:(Math.random()*5+4)*devicePixelRatio, c:cols[i%cols.length], life:1}); }
+  if(navigator.vibrate) try{navigator.vibrate([30,40,60])}catch(e){}
+  if(!confRunning){ confRunning=true; requestAnimationFrame(confLoop); }
+}
+function confLoop(){
+  cx.clearRect(0,0,cc.width,cc.height);
+  parts.forEach(p=>{ p.vy+=0.55*devicePixelRatio; p.vx*=0.985; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life-=0.006;
+    cx.save(); cx.globalAlpha=Math.max(0,p.life); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2))+1); cx.restore(); });
+  parts = parts.filter(p=>p.life>0 && p.y<cc.height+50);
+  if(parts.length) requestAnimationFrame(confLoop); else { confRunning=false; cx.clearRect(0,0,cc.width,cc.height); }
+}
+function celebrate(){ confetti(); const p=progress(); toast(p>=1?'🎉 JSI DOMA! 🇨🇿':`🎉 Máš za sebou ${(p*100).toFixed(2)} %!`); }
 
-            allMetrics.forEach(item => {
-                const count = Math.max(0, (remainingHours / item.hours)).toFixed(1);
-                const card = document.createElement('div');
-                card.className = `glass-card glass-card-hover rounded-2xl p-5 border bg-gradient-to-br ${item.color} relative overflow-hidden flex flex-col justify-between`;
-                
-                card.innerHTML = `
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">${item.name}</span>
-                            <div class="w-8 h-8 rounded-xl bg-slate-800/80 flex items-center justify-center text-indigo-400">
-                                <i class="fa-solid ${item.icon}"></i>
-                            </div>
-                        </div>
-                        <div class="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight mb-1">
-                            ${count}×
-                        </div>
-                    </div>
-                    <div class="text-xs text-slate-400 mt-2">
-                        ${item.text}
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
+/* ================= STARS BACKGROUND ================= */
+(function stars(){
+  const c=$('stars'), x=c.getContext('2d'); let st=[];
+  function rs(){ c.width=innerWidth; c.height=innerHeight; st=Array.from({length:Math.min(140,innerWidth/6)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.3+.2,s:Math.random()*.25+.05,t:Math.random()*6})); }
+  rs(); addEventListener('resize', rs);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function f(){ x.clearRect(0,0,c.width,c.height); st.forEach(s=>{ s.t+=.02; if(!still){ s.y-=s.s; if(s.y<0){s.y=c.height;s.x=Math.random()*c.width;} } x.globalAlpha=.35+.35*Math.sin(s.t); x.fillStyle='#fff'; x.beginPath(); x.arc(s.x,s.y,s.r,0,7); x.fill(); }); requestAnimationFrame(f); }
+  f();
+})();
 
-        function renderMilestones(currentPercent) {
-            const container = document.getElementById('milestonesContainer');
-            container.innerHTML = '';
+/* ================= LIVE (fast) ================= */
+const RING_LEN = 2*Math.PI*88;
+let lastDay = '', lastSec = {};
+const routePath = $('route'); const ROUTE_LEN = routePath.getTotalLength();
+routePath.style.strokeDasharray = ROUTE_LEN;
 
-            const milestones = [
-                { percent: 10, title: "10% – První adaptace v USA 🇺🇸" },
-                { percent: 25, title: "25% – Čtvrtina ročníku za tebou! 🎯" },
-                { percent: 50, title: "50% – PŮLKA POBYTU! 🎉" },
-                { percent: 75, title: "75% – Poslední rovinka 🏃‍♂️" },
-                { percent: 90, title: "90% – Balení kufru na obzoru 🧳" }
-            ];
+function setCD(id, v){ const el=$(id); const b=el.querySelector('b'); if(b.textContent!==String(v)){ b.textContent=v; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); } }
 
-            milestones.forEach(m => {
-                const reached = currentPercent >= m.percent;
-                const div = document.createElement('div');
-                div.className = `flex items-center justify-between p-3 rounded-xl border ${reached ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300' : 'bg-slate-900/40 border-slate-800 text-slate-400'}`;
-                
-                div.innerHTML = `
-                    <div class="flex items-center gap-3">
-                        <div class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${reached ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-500'}">
-                            ${reached ? '✓' : m.percent + '%'}
-                        </div>
-                        <span class="text-xs sm:text-sm font-medium ${reached ? 'text-emerald-200 line-through opacity-80' : 'text-slate-200'}">${m.title}</span>
-                    </div>
-                    <span class="text-xs font-mono font-bold">${m.percent}%</span>
-                `;
-                container.appendChild(div);
-            });
-        }
+function liveTick(){
+  const now = new Date(), p = progress(now), e = endD();
+  const pctStr = (p*100).toFixed(6); const [i, f] = pctStr.split('.');
+  $('pct').innerHTML = `${i}<small>.${f}%</small>`;
+  $('ring').style.strokeDashoffset = RING_LEN*(1-p);
+  $('bar').style.width = (p*100)+'%';
 
-        function renderHolidays(now) {
-            const container = document.getElementById('holidaysContainer');
-            container.innerHTML = '';
+  // plane on route
+  routePath.style.strokeDashoffset = ROUTE_LEN*(1-p);
+  const L = Math.max(0.5, Math.min(ROUTE_LEN-0.5, ROUTE_LEN*p));
+  const a = routePath.getPointAtLength(L), b = routePath.getPointAtLength(Math.min(ROUTE_LEN, L+1));
+  const ang = Math.atan2(b.y-a.y, b.x-a.x)*180/Math.PI;
+  $('plane').setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${ang})`);
+  $('flightChip').textContent = (p*100).toFixed(1)+' % cesty';
 
-            HOLIDAYS.forEach(h => {
-                const holidayDate = new Date(h.date);
-                const diffTime = holidayDate - now;
-                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                const passed = diffDays < 0;
+  const rem = Math.max(0, e-now);
+  const t = Math.floor(rem/1000);
+  setCD('cdD', Math.floor(t/86400)); setCD('cdH', Math.floor(t%86400/3600)); setCD('cdM', Math.floor(t%3600/60)); setCD('cdS', t%60);
 
-                const div = document.createElement('div');
-                div.className = `flex items-center justify-between p-3 rounded-xl border ${passed ? 'bg-slate-900/30 border-slate-800/50 opacity-50' : 'bg-slate-900/70 border-slate-700/60'}`;
-                
-                div.innerHTML = `
-                    <span class="text-xs sm:text-sm font-medium ${passed ? 'line-through text-slate-500' : 'text-slate-200'}">${h.name}</span>
-                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${passed ? 'bg-slate-800 text-slate-500' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}">
-                        ${passed ? 'Už bylo' : `za ${diffDays} dní`}
-                    </span>
-                `;
-                container.appendChild(div);
-            });
-        }
+  // clocks
+  const tf = {hour:'2-digit',minute:'2-digit',second:'2-digit'};
+  $('clkHere').textContent = now.toLocaleTimeString('cs-CZ', tf);
+  let home; try{ home = now.toLocaleTimeString('cs-CZ', {...tf, timeZone:'Europe/Prague'}); }catch(err){ home='--:--'; }
+  $('clkHome').textContent = home;
+  if(now.getSeconds()===0 || !$('clkHomeD').dataset.ok) updateClockInfo(now);
 
-        function renderBucketList() {
-            const container = document.getElementById('bucketListContainer');
-            container.innerHTML = '';
+  renderComparisons(rem/36e5);
 
-            let doneCount = 0;
-            config.bucketList.forEach(item => {
-                if (item.done) doneCount++;
+  const dk = ymd(now);
+  if(dk !== lastDay){ lastDay = dk; renderDaily(); }
+}
 
-                const div = document.createElement('div');
-                div.className = `p-3.5 rounded-xl border transition flex items-center justify-between gap-3 ${item.done ? 'bg-indigo-950/40 border-indigo-500/40 text-slate-300' : 'bg-slate-900/60 border-slate-800 hover:border-slate-700 text-slate-200'}`;
+function updateClockInfo(now){
+  let pragueH = 12, diff = 0;
+  try{
+    const parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Prague',hour:'2-digit',minute:'2-digit',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+    const g = t => +parts.find(x=>x.type===t).value;
+    const pragueAsLocal = new Date(g('year'), g('month')-1, g('day'), g('hour'), g('minute'));
+    diff = Math.round((pragueAsLocal - new Date(now.getFullYear(),now.getMonth(),now.getDate(),now.getHours(),now.getMinutes()))/36e5);
+    pragueH = g('hour');
+  }catch(e){}
+  const icon = h => h>=22||h<6 ? '😴 noc' : h<12 ? '🌅 ráno' : h<18 ? '☀️ den' : '🌆 večer';
+  $('clkHereD').textContent = icon(now.getHours());
+  $('clkHomeD').textContent = `${icon(pragueH)} · ${diff>=0?'+':''}${diff} h`;
+  $('clkHomeD').dataset.ok = 1;
+}
 
-                div.innerHTML = `
-                    <div class="flex items-center gap-3 flex-1 cursor-pointer overflow-hidden" onclick="toggleBucketItem(${item.id})">
-                        <div class="w-5 h-5 rounded-md border flex items-center justify-center text-xs shrink-0 ${item.done ? 'bg-indigo-500 border-indigo-400 text-slate-950 font-bold' : 'border-slate-600 bg-slate-800'}">
-                            ${item.done ? '✓' : ''}
-                        </div>
-                        <span class="text-xs sm:text-sm font-medium truncate ${item.done ? 'line-through text-slate-400' : ''}">${item.text}</span>
-                    </div>
-                    <button onclick="deleteBucketItem(${item.id})" class="text-slate-500 hover:text-red-400 p-1.5 text-xs transition rounded-lg hover:bg-slate-800" title="Smazat cíl">
-                        <i class="fa-solid fa-trash-can"></i>
-                    </button>
-                `;
-                container.appendChild(div);
-            });
+/* ================= DAILY (slow) ================= */
+function renderDaily(){
+  const now = new Date(), s = startD(), e = endD();
+  $('dStart').textContent = fmtDate(s); $('dEnd').textContent = fmtDate(e);
+  const total = Math.max(1, daysBetween(s,e)), done = Math.min(total, Math.max(0, daysBetween(s, now)+1));
+  const left = daysLeft(now);
+  const p = progress(now);
+  $('dayOf').textContent = now < s ? `Start za ${daysBetween(now,s)} ${pl(daysBetween(now,s),'den','dny','dní')}` : now >= e ? 'Jsi doma! 🏠' : `Den ${done} z ${total}`;
+  $('phaseChip').textContent = now < s ? '🧳 Brzy start' : now >= e ? '🇨🇿 Doma' : p < .25 ? '🌱 Začátek' : p < .5 ? '🚀 Rozjezd' : p < .75 ? '🔥 Druhá půlka' : p < .9 ? '🏃 Poslední rovinka' : '🧳 Balení kufrů';
+  $('tagline').textContent = now >= e ? 'Vítej doma! Byl to neuvěřitelný rok. 🇨🇿' : `Ještě ${left} ${pl(left,'den','dny','dní')} v USA – užij si je naplno!`;
 
-            document.getElementById('bucketListScore').textContent = `${doneCount} / ${config.bucketList.length} splněno`;
-        }
+  // month ticks
+  let ticks=''; const c = new Date(s.getFullYear(), s.getMonth()+1, 1);
+  while(c < e){ const pos=(c-s)/(e-s)*100; if(pos>3&&pos<97) ticks+=`<span style="left:${pos}%">${MSHORT[c.getMonth()]}</span>`; c.setMonth(c.getMonth()+1); }
+  $('monthTicks').innerHTML = ticks;
 
-        function toggleBucketItem(id) {
-            config.bucketList = config.bucketList.map(item => {
-                if (item.id === id) return { ...item, done: !item.done };
-                return item;
-            });
-            localStorage.setItem('usa_bucket_list', JSON.stringify(config.bucketList));
-            renderBucketList();
-        }
+  // stats
+  let weekends=0, schoolDays=0; const d = midnight(now); d.setDate(d.getDate()+1);
+  for(; d < e; d.setDate(d.getDate()+1)){ const w=d.getDay(); if(w===6) weekends++; if(w>0&&w<6) schoolDays++; }
+  const nights = Math.max(0, daysBetween(now, e));
+  const jCount = Object.keys(cfg.journal).length;
+  const bDone = cfg.bucket.filter(b=>b.done).length;
+  const stats = [
+    ['🗓️', Math.max(0,Math.min(total, daysBetween(s,now))), 'dní za tebou'],
+    ['⏳', left, pl(left,'den zbývá','dny zbývají','dní zbývá')],
+    ['🎒', schoolDays, 'všedních dní (škola)'],
+    ['🎉', weekends, pl(weekends,'víkend','víkendy','víkendů')+' zbývá'],
+    ['🌙', nights, pl(nights,'noc','noci','nocí')+' do odletu'],
+    ['📆', Math.max(0,Math.floor(left/7)), 'celých týdnů'],
+    ['📓', jCount, pl(jCount,'zápis','zápisy','zápisů')+' v deníku'],
+    ['✅', `${bDone}/${cfg.bucket.length}`, 'cílů splněno']
+  ];
+  $('stats').innerHTML = stats.map(([e,v,l])=>`<div class="stat"><span class="e">${e}</span><b>${v}</b><span>${l}</span></div>`).join('');
 
-        // Add custom bucket item
-        function addBucketItem(e) {
-            e.preventDefault();
-            const input = document.getElementById('newBucketText');
-            const text = input.value.trim();
+  renderCalendar(); renderMilestones(true); renderEvents(); renderBucket(); renderMoodStats(); setQuoteOfDay();
+}
 
-            if (text) {
-                const newItem = {
-                    id: Date.now(),
-                    text: text,
-                    done: false
-                };
-                config.bucketList.push(newItem);
-                localStorage.setItem('usa_bucket_list', JSON.stringify(config.bucketList));
-                input.value = '';
-                renderBucketList();
-            }
-        }
+/* ================= CALENDAR + JOURNAL ================= */
+const MOODS = ['🤩','😀','🙂','😐','😕','😢'];
+function eventDates(){ return new Set(allEvents().map(e=>e.date)); }
+function renderCalendar(){
+  const s = midnight(startD()), e = midnight(endD()), today = ymd(new Date()), evs = eventDates();
+  let html=''; const m = new Date(s.getFullYear(), s.getMonth(), 1);
+  while(m <= e){
+    const y=m.getFullYear(), mo=m.getMonth(), dim=new Date(y,mo+1,0).getDate();
+    const off=(new Date(y,mo,1).getDay()+6)%7;
+    let cells='', inRange=0, past=0;
+    ['Po','Út','St','Čt','Pá','So','Ne'].forEach(w=>cells+=`<div class="wd">${w}</div>`);
+    for(let i=0;i<off;i++) cells+='<div class="d out"></div>';
+    for(let dd=1; dd<=dim; dd++){
+      const dt=new Date(y,mo,dd), k=ymd(dt);
+      if(dt<s || dt>e){ cells+=`<div class="d out"></div>`; continue; }
+      inRange++;
+      const isPast = k < today, isToday = k===today, j = cfg.journal[k], wk = dt.getDay()===0||dt.getDay()===6;
+      if(isPast||isToday) past++;
+      let cls='d'+(isPast?' past':'')+(isToday?' today':'')+(wk?' wkend':'')+(j&&j.mood?' mood':'')+(evs.has(k)?' ev':'');
+      cells+=`<div class="${cls}" onclick="openJournal('${k}')" title="${fmtDate(dt)}">${j&&j.mood?j.mood:dd}</div>`;
+    }
+    html+=`<div class="month"><h4>${MONTHS[mo]} ${y} <em>${past}/${inRange}</em></h4><div class="days">${cells}</div></div>`;
+    m.setMonth(m.getMonth()+1);
+  }
+  $('months').innerHTML = html;
+}
+function renderMoodStats(){
+  const cnt={}; Object.values(cfg.journal).forEach(j=>{ if(j.mood) cnt[j.mood]=(cnt[j.mood]||0)+1; });
+  const tot = Object.values(cnt).reduce((a,b)=>a+b,0);
+  $('moodStats').innerHTML = tot ? MOODS.filter(m=>cnt[m]).map(m=>`<span class="chip">${m} ${cnt[m]}× · ${Math.round(cnt[m]/tot*100)} %</span>`).join('') : '<span class="sub">Zatím žádné zápisy – klepni na dnešní (žlutý) den 👇</span>';
+}
+let jKey=null, jMood=null;
+function openJournal(k){
+  jKey=k; const j=cfg.journal[k]||{}; jMood=j.mood||null;
+  const d=parseLocal(k); const n=daysBetween(startD(), d)+1;
+  $('jTitle').textContent = '📓 '+d.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long'});
+  const evs = allEvents().filter(e=>e.date===k).map(e=>e.name).join(', ');
+  $('jSub').textContent = `Den ${n} v USA`+(evs?` · ${evs}`:'');
+  $('jNote').value = j.note||'';
+  renderMoodPick(); openModal('journal');
+}
+function renderMoodPick(){ $('jMoods').innerHTML = MOODS.map(m=>`<button class="${m===jMood?'on':''}" onclick="jMood=jMood==='${m}'?null:'${m}';renderMoodPick()">${m}</button>`).join(''); }
+function saveJournal(){
+  const note=$('jNote').value.trim();
+  if(!note && !jMood){ delete cfg.journal[jKey]; } else cfg.journal[jKey]={mood:jMood, note};
+  S.set('usa_journal', cfg.journal); closeModal(); renderDaily(); toast('📓 Uloženo do deníku');
+}
+function deleteJournal(){ delete cfg.journal[jKey]; S.set('usa_journal', cfg.journal); closeModal(); renderDaily(); toast('🗑️ Zápis smazán'); }
+function randomMemory(){
+  const ks = Object.keys(cfg.journal).filter(k=>cfg.journal[k].note);
+  if(!ks.length) return toast('Zatím nemáš žádnou vzpomínku s textem ✍️');
+  openJournal(ks[Math.floor(Math.random()*ks.length)]);
+}
 
-        // Delete bucket item
-        function deleteBucketItem(id) {
-            config.bucketList = config.bucketList.filter(item => item.id !== id);
-            localStorage.setItem('usa_bucket_list', JSON.stringify(config.bucketList));
-            renderBucketList();
-        }
+/* ================= COMPARISONS ================= */
+const BASE_CMP = [
+  ['😴','Spánků',24,'Ranních probuzení v USA'],
+  ['🏈','Zápasů NFL',3.2,'Včetně reklam a přestávek'],
+  ['✈️','Letů do Prahy',10,'S přestupem (~10 h)'],
+  ['🎬','Trilogií Pán prstenů',11.4,'Extended verze'],
+  ['📺','Dílů Přátel',0.37,'22minutové epizody'],
+  ['🎺','Tréninků kapely',2.5,'Marching band zkouška'],
+  ['🍔','Fast food obědů',0.5,'Půlhodinka v drive-thru'],
+  ['🎵','Písniček',0.058,'Průměrná 3,5min písnička'],
+  ['💓','Úderů srdce',1/4320,'Při 72 tepech za minutu']
+];
+function renderComparisons(hours){
+  const all = [...BASE_CMP.map(c=>({e:c[0],n:c[1],h:c[2],t:c[3]})), ...cfg.metrics.map((m,i)=>({e:'⭐',n:m.name,h:m.hours,t:'Tvoje jednotka',i}))];
+  const el=$('cmp');
+  if(el.children.length !== all.length){
+    el.innerHTML = all.map((c,k)=>`<div class="cmpc">${c.i!==undefined?`<button class="x" onclick="delMetric(${c.i})" title="Smazat">✕</button>`:''}<div class="e">${c.e}</div><b data-k="${k}">0×</b><div class="nm">${esc(c.n)}</div><div class="tx">${esc(c.t)}</div></div>`).join('');
+  }
+  el.querySelectorAll('b[data-k]').forEach(b=>{ const c=all[+b.dataset.k]; const v=hours/c.h; b.textContent=(v>=1e6?(v/1e6).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' mil.':v>=1000?fmtNum(v):v.toLocaleString('cs-CZ',{minimumFractionDigits:1,maximumFractionDigits:1}))+'×'; });
+}
+function addMetric(ev){ ev.preventDefault(); const n=$('mName').value.trim(), h=parseFloat($('mHours').value); if(!n||!(h>0)) return; cfg.metrics.push({name:n,hours:h}); S.set('usa_custom_metrics',cfg.metrics); ev.target.reset(); $('cmp').innerHTML=''; liveTick(); toast('⭐ Přidáno'); }
+function delMetric(i){ cfg.metrics.splice(i,1); S.set('usa_custom_metrics',cfg.metrics); $('cmp').innerHTML=''; liveTick(); }
 
-        // Home Screen Modal Handler
-        function toggleHomeScreenModal() {
-            const modal = document.getElementById('homeScreenModal');
-            modal.classList.toggle('hidden');
-            modal.classList.toggle('flex');
-        }
+/* ================= MILESTONES ================= */
+function milestones(){
+  const s=startD(), e=endD(), tot=e-s, at=f=>new Date(s.getTime()+tot*f);
+  const daysIn=n=>new Date(s.getFullYear(),s.getMonth(),s.getDate()+n-1);
+  const daysOut=n=>new Date(e.getFullYear(),e.getMonth(),e.getDate()-n);
+  return [
+    {id:'d1', t:'První den v USA 🛬', d:s},
+    {id:'d30', t:'První měsíc za tebou 🗓️', d:daysIn(30)},
+    {id:'p10', t:'10 % – první adaptace 🇺🇸', d:at(.10)},
+    {id:'d100', t:'100 dní v Americe 💯', d:daysIn(100)},
+    {id:'p25', t:'25 % – čtvrtina roku 🎯', d:at(.25)},
+    {id:'p50', t:'50 % – PŮLKA POBYTU! 🎉', d:at(.50)},
+    {id:'o100', t:'Posledních 100 dní ⏳', d:daysOut(100)},
+    {id:'p75', t:'75 % – poslední rovinka 🏃', d:at(.75)},
+    {id:'o30', t:'Poslední měsíc 🧳', d:daysOut(30)},
+    {id:'p90', t:'90 % – balení kufrů 🎒', d:at(.90)},
+    {id:'o7', t:'Poslední týden 😢', d:daysOut(7)},
+    {id:'end', t:'Přílet domů 🇨🇿✈️', d:e}
+  ].sort((a,b)=>a.d-b.d);
+}
+function renderMilestones(checkNew){
+  const now=new Date(), ms=milestones();
+  const reached = ms.filter(m=>now>=m.d).map(m=>m.id);
+  if(checkNew){
+    if(cfg.celebrated===null){ cfg.celebrated=reached; S.set('usa_celebrated',reached); }
+    else { const fresh=ms.filter(m=>reached.includes(m.id)&&!cfg.celebrated.includes(m.id)); if(fresh.length){ cfg.celebrated=[...new Set([...cfg.celebrated,...reached])]; S.set('usa_celebrated',cfg.celebrated); setTimeout(()=>{confetti(220); toast('🏆 Nový milník: '+fresh[fresh.length-1].t, 4000);},600); } }
+  }
+  let nextShown=false;
+  $('milestones').innerHTML = ms.map(m=>{
+    const ok=now>=m.d, dd=daysBetween(now,m.d); let when;
+    if(ok) when=fmtDate(m.d); else when=dd===0?'dnes!':`za ${dd} ${pl(dd,'den','dny','dní')}`;
+    const isNext=!ok&&!nextShown; if(isNext) nextShown=true;
+    return `<div class="ms ${ok?'ok':''}" ${isNext?'style="border-color:rgba(255,181,71,.6)"':''}><div class="dot">${ok?'✓':isNext?'⭐':'•'}</div><div class="grow">${m.t}</div><div class="when">${when}</div></div>`;
+  }).join('');
+}
 
-        // Custom Metric Handler
-        function addCustomMetric(e) {
-            e.preventDefault();
-            const nameInput = document.getElementById('customName');
-            const hoursInput = document.getElementById('customHours');
+/* ================= EVENTS (auto US holidays) ================= */
+function nthWeekday(y,m,wd,n){ const d=new Date(y,m,1); const add=(wd-d.getDay()+7)%7; return new Date(y,m,1+add+(n-1)*7); }
+function lastWeekday(y,m,wd){ const d=new Date(y,m+1,0); return new Date(y,m,d.getDate()-((d.getDay()-wd+7)%7)); }
+function easter(y){ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h-7*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1; return new Date(y,mo-1,da); }
+function usHolidays(y){
+  return [
+    ['Labor Day 🛠️', nthWeekday(y,8,1,1)], ['Halloween 🎃', new Date(y,9,31)], ['Veterans Day 🎖️', new Date(y,10,11)],
+    ['Thanksgiving 🦃', nthWeekday(y,10,4,4)], ['Black Friday 🛍️', new Date(y,10,nthWeekday(y,10,4,4).getDate()+1)],
+    ['Vánoce 🎄', new Date(y,11,25)], ['Silvestr 🎆', new Date(y,11,31)], ['Martin Luther King Day ✊', nthWeekday(y,0,1,3)],
+    ['Super Bowl Sunday 🏈', nthWeekday(y,1,0,2)], ['Valentýn ❤️', new Date(y,1,14)], ["Presidents' Day 🇺🇸", nthWeekday(y,1,1,3)],
+    ["St. Patrick's Day ☘️", new Date(y,2,17)], ['Velikonoce 🐣', easter(y)], ["Mother's Day 💐", nthWeekday(y,4,0,2)],
+    ['Memorial Day 🇺🇸', lastWeekday(y,4,1)], ['4. července 🎇', new Date(y,6,4)]
+  ].map(([n,d])=>({name:n,date:ymd(d),auto:true}));
+}
+function allEvents(){
+  const s=midnight(startD()), e=midnight(endD()); let list=[];
+  for(let y=s.getFullYear(); y<=e.getFullYear(); y++) list=list.concat(usHolidays(y));
+  list = list.filter(x=>{ const d=parseLocal(x.date); return d>=s && d<=e; });
+  list = list.concat(cfg.events.map(x=>({...x, auto:false})));
+  list.push({name:'Přílet domů 🇨🇿✈️', date:cfg.end, auto:true, home:true});
+  return list.sort((a,b)=>a.date.localeCompare(b.date));
+}
+let showPast=false;
+function renderEvents(){
+  const today=ymd(new Date()), all=allEvents();
+  const pastN = all.filter(e=>e.date<today).length;
+  const list = showPast ? all : all.filter(e=>e.date>=today);
+  const next = all.find(e=>e.date>=today);
+  $('nextEvChip').textContent = next ? (next.date===today?'Dnes! 🎉':`další za ${daysBetween(new Date(),parseLocal(next.date))} d`) : '–';
+  $('events').innerHTML = (list.length ? list.map(e=>{
+    const d=parseLocal(e.date), past=e.date<today, dd=daysBetween(new Date(),d);
+    return `<div class="item ${past?'passed':''} ${next&&e===next?'next':''}"><div class="grow">${esc(e.name)}<div class="sub" style="margin:0">${d.toLocaleDateString('cs-CZ',{weekday:'short',day:'numeric',month:'numeric',year:'numeric'})}</div></div><span class="chip ${past?'':'amber'}">${past?'Už bylo':dd===0?'DNES':`za ${dd} ${pl(dd,'den','dny','dní')}`}</span>${e.auto?'':`<button class="del" onclick="delEvent(${e.id})">✕</button>`}</div>`;
+  }).join('') : '<div class="empty">Žádné další události</div>')
+  + (pastN?`<button class="btn sm" style="margin-top:10px" onclick="showPast=!showPast;renderEvents()">${showPast?'Skrýt proběhlé':`Ukázat proběhlé (${pastN})`}</button>`:'');
+}
+function addEvent(ev){ ev.preventDefault(); const n=$('evName').value.trim(), d=$('evDate').value; if(!n||!d) return; cfg.events.push({id:Date.now(),name:n,date:d}); S.set('usa_events',cfg.events); ev.target.reset(); renderEvents(); renderCalendar(); toast('📌 Událost přidána'); }
+function delEvent(id){ cfg.events=cfg.events.filter(e=>e.id!==id); S.set('usa_events',cfg.events); renderEvents(); renderCalendar(); }
 
-            const newMetric = {
-                name: nameInput.value.trim(),
-                hours: parseFloat(hoursInput.value)
-            };
+/* ================= BUCKET LIST ================= */
+let bFilter='all';
+$('bTabs').addEventListener('click', e=>{ const b=e.target.closest('.tab'); if(!b) return; bFilter=b.dataset.f; document.querySelectorAll('#bTabs .tab').forEach(t=>t.classList.toggle('on',t===b)); renderBucket(); });
+function renderBucket(){
+  const done=cfg.bucket.filter(b=>b.done).length, tot=cfg.bucket.length;
+  $('bucketScore').textContent=`${done} / ${tot} splněno`;
+  $('bucketBar').style.width = tot ? (done/tot*100)+'%' : '0%';
+  const left = Math.max(1, daysBetween(new Date(), endD())), todo=tot-done;
+  $('bucketHint').textContent = !tot ? '' : todo===0 ? '🏆 Všechno splněno! Jsi legenda.' : `Zbývá ${todo} ${pl(todo,'cíl','cíle','cílů')} → zhruba 1 každých ${Math.max(1,Math.floor(left/todo))} ${pl(Math.max(1,Math.floor(left/todo)),'den','dny','dní')}.`;
+  const list = cfg.bucket.filter(b=>bFilter==='all'||(bFilter==='done'?b.done:!b.done));
+  $('bList').innerHTML = list.length ? list.map(b=>`<div class="item ${b.done?'done':''}"><button class="check" onclick="toggleBucket(${b.id})" aria-label="Splnit">${b.done?'✓':''}</button><div class="grow" onclick="toggleBucket(${b.id})" style="cursor:pointer">${esc(b.text)}${b.doneAt?`<div class="sub" style="margin:0;text-decoration:none">splněno ${fmtDate(new Date(b.doneAt))}</div>`:''}</div><button class="del" onclick="delBucket(${b.id})">✕</button></div>`).join('') : '<div class="empty">Tady nic není 👀</div>';
+}
+function toggleBucket(id){
+  cfg.bucket=cfg.bucket.map(b=>b.id===id?{...b,done:!b.done,doneAt:!b.done?Date.now():undefined}:b);
+  S.set('usa_bucket_list',cfg.bucket);
+  const b=cfg.bucket.find(x=>x.id===id);
+  if(b.done){ confetti(90); toast('✅ Splněno: '+b.text); if(cfg.bucket.every(x=>x.done)) setTimeout(()=>{confetti(260);toast('🏆 CELÝ BUCKET LIST HOTOVÝ!',4000)},700); }
+  renderBucket(); renderDaily();
+}
+function addBucket(ev){ ev.preventDefault(); const t=$('bText').value.trim(); if(!t) return; cfg.bucket.push({id:Date.now(),text:t,done:false}); S.set('usa_bucket_list',cfg.bucket); ev.target.reset(); renderBucket(); }
+function delBucket(id){ cfg.bucket=cfg.bucket.filter(b=>b.id!==id); S.set('usa_bucket_list',cfg.bucket); renderBucket(); }
 
-            if (newMetric.name && newMetric.hours > 0) {
-                config.customMetrics.push(newMetric);
-                localStorage.setItem('usa_custom_metrics', JSON.stringify(config.customMetrics));
-                nameInput.value = '';
-                hoursInput.value = '';
-                renderCustomMetricsChips();
-                updateTracker();
-            }
-        }
+/* ================= QUOTES ================= */
+const QUOTES = [
+  "Každý den v USA je nová kapitola tvého příběhu. Užívej si i obyčejné úterý!",
+  "Za pár měsíců ti tenhle americký život bude chybět. Nasávej atmosféru!",
+  "Domů se vrátíš silnější, samostatnější a s angličtinou, kterou ti budou všichni závidět.",
+  "Nepočítej jen dny – dělej dny, které stojí za zapamatování.",
+  "Tvoje budoucí já ti poděkuje za všechno, co zkusíš mimo komfortní zónu.",
+  "Nejlepší fotky jsou ty, kde jsi s lidmi, ne jen s výhledem.",
+  "Řekni 'yes' i věcem, které tě trochu děsí. Právě ty si budeš pamatovat.",
+  "Stesk po domově znamená, že máš kam se vracet. To je štěstí.",
+  "Každá chyba v angličtině je důkaz, že to zkoušíš.",
+  "Tenhle rok se už nikdy nebude opakovat. Žij ho naplno."
+];
+let qi=0;
+function setQuoteOfDay(){ qi = Math.floor(midnight(new Date())/DAY) % QUOTES.length; $('quote').textContent='„'+QUOTES[qi]+'“'; }
+function nextQuote(){ qi=(qi+1)%QUOTES.length; $('quote').textContent='„'+QUOTES[qi]+'“'; }
 
-        function removeCustomMetric(index) {
-            config.customMetrics.splice(index, 1);
-            localStorage.setItem('usa_custom_metrics', JSON.stringify(config.customMetrics));
-            renderCustomMetricsChips();
-            updateTracker();
-        }
+/* ================= MODALS ================= */
+let openId=null;
+function openModal(id){ closeModal(); openId=id; $('m-'+id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(){ if(openId) $('m-'+openId).classList.remove('open'); openId=null; document.body.style.overflow=''; }
+function bgClose(e){ if(e.target.classList.contains('modal')) closeModal(); }
+addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
 
-        function renderCustomMetricsChips() {
-            const list = document.getElementById('customMetricsList');
-            list.innerHTML = '';
-            config.customMetrics.forEach((m, idx) => {
-                const chip = document.createElement('span');
-                chip.className = 'inline-flex items-center gap-2 px-3 py-1 bg-indigo-950 border border-indigo-700/60 text-indigo-300 text-xs rounded-lg';
-                chip.innerHTML = `${m.name} (${m.hours}h) <i class="fa-solid fa-xmark cursor-pointer hover:text-red-400" onclick="removeCustomMetric(${idx})"></i>`;
-                list.appendChild(chip);
-            });
-        }
+/* ================= SETTINGS / BACKUP ================= */
+function openSettings(){ $('sStart').value=cfg.start; $('sEnd').value=cfg.end; $('sEndTime').value=cfg.endTime; $('sName').value=cfg.name; openModal('settings'); }
+function saveSettings(){
+  const s=$('sStart').value, e=$('sEnd').value, t=$('sEndTime').value||'00:00';
+  if(!s||!e) return toast('Vyplň obě data 🙏');
+  if(parseLocal(e,t)<=parseLocal(s)) return toast('Odlet musí být po příjezdu 🙃');
+  Object.assign(cfg,{start:s,end:e,endTime:t,name:$('sName').value.trim()});
+  S.set('usa_start_date',s); S.set('usa_end_date',e); S.set('usa_end_time',t); S.set('usa_name',cfg.name);
+  cfg.celebrated=null; S.del('usa_celebrated');
+  closeModal(); lastDay=''; liveTick(); toast('✓ Uloženo');
+}
+function resetDates(){ $('sStart').value=DEFAULT_START; $('sEnd').value=DEFAULT_END; $('sEndTime').value='00:00'; }
+function exportData(){
+  const data={app:'usa-tracker',v:2,at:new Date().toISOString()}; KEYS.forEach(k=>{ const v=S.get(k,null); if(v!==null) data[k]=v; });
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=`usa-tracker-zaloha-${ymd(new Date())}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast('⬇️ Záloha stažena');
+}
+function importData(ev){
+  const f=ev.target.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(d.app!=='usa-tracker') throw 0; KEYS.forEach(k=>{ if(k in d) S.set(k,d[k]); }); toast('✓ Záloha nahrána'); setTimeout(()=>location.reload(),700); }catch(e){ toast('❌ Tohle není platná záloha'); } };
+  r.readAsText(f); ev.target.value='';
+}
 
-        // Modal and Settings Handler
-        function toggleSettingsModal() {
-            const modal = document.getElementById('settingsModal');
-            modal.classList.toggle('hidden');
-            modal.classList.toggle('flex');
+/* ================= SHARE ================= */
+function statusText(){
+  const now=new Date(), p=progress(now), left=daysLeft(now);
+  return p>=1 ? 'Můj výměnný rok v USA je za mnou! 🇺🇸➡️🇨🇿' : `🇺🇸 Můj výměnný rok v USA: ${(p*100).toFixed(2)} % hotovo! Ještě ${left} ${pl(left,'den','dny','dní')} a jsem doma 🇨🇿✈️`;
+}
+async function shareStatus(){
+  const txt=statusText();
+  try{ if(navigator.share){ await navigator.share({title:'USA Tracker', text:txt, url:location.href}); return; } }catch(e){ if(e.name==='AbortError') return; }
+  try{ await navigator.clipboard.writeText(txt+' '+location.href); toast('📋 Zkopírováno do schránky'); }catch(e){ toast(txt, 5000); }
+}
 
-            if (!modal.classList.contains('hidden')) {
-                document.getElementById('inputStartDate').value = config.startDate;
-                document.getElementById('inputEndDate').value = config.endDate;
-            }
-        }
+/* ================= STORY IMAGE ================= */
+let storyTheme=0;
+const THEMES=[['#0a0f2c','#2a1a6e','#5b0f2a'],['#001a33','#00476b','#0a2540'],['#1a0820','#5c1a4a','#b3264a']];
+function drawStory(){
+  const c=$('storyCanvas'), x=c.getContext('2d'), W=1080, H=1920, now=new Date(), p=progress(now), th=THEMES[storyTheme];
+  const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,th[0]); g.addColorStop(.55,th[1]); g.addColorStop(1,th[2]); x.fillStyle=g; x.fillRect(0,0,W,H);
+  for(let i=0;i<160;i++){ x.globalAlpha=Math.random()*.7+.1; x.fillStyle='#fff'; x.beginPath(); x.arc(Math.random()*W,Math.random()*H,Math.random()*2.4+.4,0,7); x.fill(); } x.globalAlpha=1;
+  const F='800 {s}px Inter, system-ui, -apple-system, sans-serif', f=(s,w)=>F.replace('{s}',s).replace('800',w||'800');
+  x.textAlign='center'; x.fillStyle='rgba(255,255,255,.75)'; x.font=f(44,'700'); x.fillText((cfg.name?cfg.name+' · ':'')+'EXCHANGE YEAR 🇺🇸✈️🇨🇿',W/2,230);
+  x.fillStyle='#fff'; x.font=f(92,'900'); x.fillText('Už jsem skoro doma!',W/2,350);
+  // ring
+  const cxr=W/2, cyr=860, R=330; x.lineWidth=56; x.lineCap='round';
+  x.strokeStyle='rgba(255,255,255,.12)'; x.beginPath(); x.arc(cxr,cyr,R,0,7); x.stroke();
+  const rg=x.createLinearGradient(cxr-R,cyr-R,cxr+R,cyr+R); rg.addColorStop(0,'#4f8cff'); rg.addColorStop(.5,'#8c7bff'); rg.addColorStop(1,'#ff4d6d');
+  x.strokeStyle=rg; x.shadowColor='#8c7bff'; x.shadowBlur=50; x.beginPath(); x.arc(cxr,cyr,R,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(.002,p)); x.stroke(); x.shadowBlur=0;
+  x.fillStyle='#fff'; x.font=f(170,'900'); x.fillText((p*100).toFixed(1)+'%',cxr,cyr+50);
+  x.fillStyle='rgba(255,255,255,.7)'; x.font=f(40,'700'); x.fillText('ROKU ZA MNOU',cxr,cyr+130);
+  // boxes
+  const left=daysLeft(now), s=startD(), total=Math.max(1,daysBetween(s,endD())), done=Math.max(0,Math.min(total,daysBetween(s,now)));
+  const bd=cfg.bucket.filter(b=>b.done).length;
+  const boxes=[[left,pl(left,'den zbývá','dny zbývají','dní zbývá')],[done,'dní za mnou'],[`${bd}/${cfg.bucket.length}`,'bucket list']];
+  boxes.forEach((b,i)=>{ const bx=90+i*310, by=1340; x.fillStyle='rgba(255,255,255,.09)'; rr(x,bx,by,280,220,40); x.fill(); x.strokeStyle='rgba(255,255,255,.18)'; x.lineWidth=3; x.stroke();
+    x.fillStyle='#fff'; x.font=f(84,'900'); x.fillText(b[0],bx+140,by+115); x.fillStyle='rgba(255,255,255,.7)'; x.font=f(32,'700'); x.fillText(b[1],bx+140,by+170); });
+  // bar
+  x.fillStyle='rgba(255,255,255,.12)'; rr(x,120,1660,840,34,17); x.fill(); const bg=x.createLinearGradient(120,0,960,0); bg.addColorStop(0,'#4f8cff'); bg.addColorStop(1,'#ff4d6d'); x.fillStyle=bg; rr(x,120,1660,Math.max(34,840*p),34,17); x.fill();
+  x.font=f(64,'400'); x.fillText('✈️',120+Math.max(34,840*p),1650);
+  x.fillStyle='rgba(255,255,255,.6)'; x.font=f(34,'700'); x.textAlign='left'; x.fillText('🇺🇸 '+fmtDate(s),120,1760); x.textAlign='right'; x.fillText(fmtDate(endD())+' 🇨🇿',960,1760);
+  $('storyPreview').src=c.toDataURL('image/png');
+}
+function rr(x,a,b,w,h,r){ x.beginPath(); x.moveTo(a+r,b); x.arcTo(a+w,b,a+w,b+h,r); x.arcTo(a+w,b+h,a,b+h,r); x.arcTo(a,b+h,a,b,r); x.arcTo(a,b,a+w,b,r); x.closePath(); }
+function shareStory(){
+  $('storyCanvas').toBlob(async blob=>{
+    const file=new File([blob],'usa-tracker-story.png',{type:'image/png'});
+    try{ if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:'USA Tracker'}); return; } }catch(e){ if(e.name==='AbortError') return; }
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='usa-tracker-story.png'; a.click(); toast('⬇️ Obrázek stažen');
+  },'image/png');
+}
 
-        function saveSettings() {
-            const newStart = document.getElementById('inputStartDate').value;
-            const newEnd = document.getElementById('inputEndDate').value;
+/* ================= INSTALL (PWA) ================= */
+let deferredPrompt=null;
+addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredPrompt=e; });
+async function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; } else { openModal('install'); } }
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
-            if (newStart && newEnd) {
-                config.startDate = newStart;
-                config.endDate = newEnd;
-                localStorage.setItem('usa_start_date', newStart);
-                localStorage.setItem('usa_end_date', newEnd);
-                toggleSettingsModal();
-                updateTracker();
-            }
-        }
+/* ================= NAV highlight ================= */
+const secs=['home','cal','cmpSec','ev','bucket'].map(id=>$(id));
+const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); } }); },{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>io.observe(s));
 
-        function resetDefaults() {
-            config.startDate = DEFAULT_START;
-            config.endDate = DEFAULT_END;
-            localStorage.removeItem('usa_start_date');
-            localStorage.removeItem('usa_end_date');
-            toggleSettingsModal();
-            updateTracker();
-        }
-
-        function nextQuote() {
-            currentQuoteIndex = (currentQuoteIndex + 1) % QUOTES.length;
-            document.getElementById('quoteText').textContent = `"${QUOTES[currentQuoteIndex]}"`;
-        }
-
-        function formatDate(d) {
-            return d.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
-        }
-
-        // Simple Canvas Confetti Trigger
-        function triggerConfetti() {
-            const canvas = document.createElement('canvas');
-            canvas.className = 'fixed inset-0 pointer-events-none z-50 w-full h-full';
-            document.body.appendChild(canvas);
-            const ctx = canvas.getContext('2d');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-
-            const particles = Array.from({ length: 80 }).map(() => ({
-                x: canvas.width / 2,
-                y: canvas.height / 2,
-                vx: (Math.random() - 0.5) * 12,
-                vy: (Math.random() - 0.7) * 14,
-                color: ['#ef4444', '#3b82f6', '#f59e0b', '#10b981', '#a855f7'][Math.floor(Math.random() * 5)],
-                size: Math.random() * 8 + 4,
-                alpha: 1
-            }));
-
-            let frame = 0;
-            function animate() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                particles.forEach(p => {
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    p.vy += 0.3; // gravity
-                    p.alpha -= 0.015;
-                    ctx.globalAlpha = Math.max(0, p.alpha);
-                    ctx.fillStyle = p.color;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                    ctx.fill();
-                });
-                frame++;
-                if (frame < 80) {
-                    requestAnimationFrame(animate);
-                } else {
-                    canvas.remove();
-                }
-            }
-            animate();
-        }
-
-        // Initialize application on load
-        window.onload = function() {
-            renderCustomMetricsChips();
-            renderBucketList();
-            updateTracker();
-            // Live update ticker every second
-            setInterval(updateTracker, 1000);
-        };
-    </script>
+/* ================= START ================= */
+S.set('usa_bucket_list', cfg.bucket);
+liveTick();
+setInterval(liveTick, 250);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ lastDay=''; liveTick(); } });
+</script>
 </body>
 </html>
