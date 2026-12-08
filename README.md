@@ -12,3 +12,12 @@ Odpočet výměnného roku v USA: https://antoninfeldek-bot.github.io/progress-b
 - Záloha / obnova dat (JSON), funguje offline jako appka (PWA)
 
 Všechna data jsou uložená jen v prohlížeči (localStorage).
+
+### Nové ve v3
+- 🕰️ Stroj času (jezdec: kdy budeš mít X %)
+- 🌦️ Počasí tady vs. Praha (°C i °F)
+- 🎯 Výzva dne a 🗣️ americké slovíčko dne
+- 🔥 Série zápisů a 📈 graf nálad
+- 💸 Kapesné ($ → Kč), 🧳 seznam na balení
+- 💌 Dopis budoucímu já (otevře se v den odletu)
+- 🏅 18 odznaků, 🎁 „Můj rok Wrapped“, 🎨 barevné motivy

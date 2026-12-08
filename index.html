@@ -160,7 +160,7 @@ label.l{display:block;font-size:.75rem;font-weight:700;color:var(--muted);margin
 
 /* NAV */
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--safe-bot));z-index:40;display:flex;gap:2px;padding:6px;border-radius:22px;background:rgba(10,14,32,.82);border:1px solid var(--line2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 15px 40px -10px #000}
-.nav a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 11px;border-radius:16px;font-size:.6rem;font-weight:700;color:var(--muted);text-decoration:none;min-width:54px}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 8px;border-radius:16px;font-size:.58rem;font-weight:700;color:var(--muted);text-decoration:none;min-width:50px}
 .nav a span{font-size:1.15rem}
 .nav a.on{background:rgba(124,108,255,.22);color:#fff}
 
@@ -187,6 +187,54 @@ textarea{min-height:110px;resize:vertical}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
 .empty{color:var(--dim);font-size:.82rem;text-align:center;padding:14px}
 .hidden{display:none!important}
+
+/* v3 */
+.wx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.wxc{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.wxc .ic{font-size:2.2rem;line-height:1.1}
+.wxc b{font-size:1.5rem;font-weight:900;display:block}
+.wxc .n{font-size:.72rem;color:var(--muted);font-weight:700}
+.word{font-size:1.5rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ex{font-size:.82rem;color:#cfd6f3;font-style:italic;margin-top:4px}
+.chal{font-size:1rem;font-weight:700;margin:8px 0 10px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+@media(min-width:620px){.badges{grid-template-columns:repeat(5,1fr)}}
+.badge{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center;transition:transform .2s}
+.badge .ic{font-size:1.8rem;filter:grayscale(1) brightness(.5)}
+.badge b{display:block;font-size:.72rem;margin-top:4px;color:var(--dim)}
+.badge span{font-size:.6rem;color:var(--dim)}
+.badge.on{border-color:rgba(255,181,71,.55);background:linear-gradient(160deg,rgba(255,181,71,.16),rgba(124,108,255,.1))}
+.badge.on .ic{filter:none}
+.badge.on b{color:#fff}
+.badge.on span{color:var(--muted)}
+.money-top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.money-top .stat{padding:10px}
+.money-top .stat b{font-size:1.15rem;white-space:nowrap}
+.mform{grid-template-columns:auto 1fr!important}
+.mform #mAmt{grid-column:1}
+@media(min-width:620px){.mform{grid-template-columns:auto 1fr 90px auto!important}.mform #mAmt{grid-column:auto}}
+.catbar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:10px;background:rgba(255,255,255,.06)}
+.catbar i{display:block;height:100%}
+.letter-lock{text-align:center;padding:18px;border-radius:18px;background:var(--card2);border:1px dashed var(--line2);margin-top:12px}
+.letter-lock .big{font-size:3rem}
+.letter-open{white-space:pre-wrap;background:#f6f0e1;color:#2a2116;border-radius:16px;padding:18px;margin-top:12px;font-family:Georgia,serif;font-size:.95rem;line-height:1.6}
+#moodChart{width:100%;height:120px;margin-top:10px;display:block}
+.slider{width:100%;accent-color:var(--indigo);margin-top:12px;padding:0;background:none;border:none}
+.tm{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;gap:10px;flex-wrap:wrap}
+.tm b{font-size:1.4rem;font-weight:900}
+.themes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.themes button{width:42px;height:42px;border-radius:14px;border:2px solid transparent}
+.themes button.on{border-color:#fff;transform:scale(1.08)}
+.wrapped{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:30px;background:radial-gradient(circle at 30% 20%,var(--blue),transparent 55%),radial-gradient(circle at 80% 90%,var(--red),transparent 55%),#0a0820;cursor:pointer;user-select:none}
+.wrapped.open{display:flex}
+.wrapped .prog{position:absolute;top:calc(14px + var(--safe-top));left:14px;right:14px;display:flex;gap:4px}
+.wrapped .prog i{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.25)}
+.wrapped .prog i.on{background:#fff}
+.wrapped .e{font-size:4rem;animation:pop .5s}
+.wrapped .big{font-size:clamp(3rem,16vw,6rem);font-weight:900;letter-spacing:-.04em;line-height:1;margin:10px 0;animation:pop .5s .1s both}
+.wrapped .t{font-size:1.15rem;font-weight:700;max-width:340px;animation:pop .5s .2s both}
+.wrapped .h{position:absolute;bottom:calc(24px + var(--safe-bot));font-size:.75rem;color:rgba(255,255,255,.6)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -237,6 +285,7 @@ textarea{min-height:110px;resize:vertical}
 
     <div class="actions">
       <button class="btn amber" onclick="celebrate()">🎉 Oslavit</button>
+      <button class="btn primary" onclick="openWrapped()">🎁 Můj rok Wrapped</button>
       <button class="btn" onclick="openModal('story');drawStory()">📸 Story obrázek</button>
       <button class="btn" onclick="shareStatus()">🔗 Sdílet</button>
       <button class="btn" onclick="openSettings()">⚙️ Nastavení</button>
@@ -271,6 +320,36 @@ textarea{min-height:110px;resize:vertical}
   <!-- STATS -->
   <section class="grid stats mb" id="stats"></section>
 
+  <!-- TIME MACHINE -->
+  <section class="card mb">
+    <h2 class="sec">🕰️ Stroj času</h2>
+    <div class="sub">Posuň jezdec a uvidíš, kdy budeš mít hotovo kolik procent.</div>
+    <input type="range" class="slider" id="tmRange" min="0" max="100" step="1" value="50" oninput="renderTimeMachine()">
+    <div class="tm"><b id="tmPct">50 %</b><span class="chip" id="tmDate">–</span></div>
+  </section>
+
+  <div class="grid two mb" id="daily">
+    <!-- WEATHER -->
+    <section class="card">
+      <div class="row">
+        <div><h2 class="sec">🌦️ Počasí</h2><div class="sub">Tady vs. doma, živě.</div></div>
+        <button class="btn sm" onclick="useMyLocation()">📍 Moje poloha</button>
+      </div>
+      <div class="wx" id="wx"><div class="empty">Načítám…</div></div>
+    </section>
+    <!-- DAILY -->
+    <section class="card">
+      <div class="row"><h2 class="sec">🎯 Výzva dne</h2><span class="chip green" id="chalCount">0 splněno</span></div>
+      <div class="chal" id="chalText">…</div>
+      <button class="btn sm" id="chalBtn" onclick="doChallenge()">✓ Splněno</button>
+      <div style="height:1px;background:var(--line);margin:16px 0"></div>
+      <div class="row"><h2 class="sec">🗣️ Slovíčko dne</h2><button class="btn sm" onclick="wordShift++;renderWord()">Další ➜</button></div>
+      <div class="word" id="wWord">…</div>
+      <div class="sub" id="wMean" style="font-size:.88rem;color:#cfd6f3"></div>
+      <div class="ex" id="wEx"></div>
+    </section>
+  </div>
+
   <!-- CALENDAR -->
   <section class="card mb" id="cal">
     <div class="row">
@@ -278,6 +357,8 @@ textarea{min-height:110px;resize:vertical}
       <button class="btn sm" onclick="randomMemory()">🎲 Náhodná vzpomínka</button>
     </div>
     <div class="moodbar" id="moodStats"></div>
+    <div class="row" style="margin-top:8px"><span class="chip amber" id="streakChip">🔥 série 0 dní</span><span class="sub" id="moodTrend"></span></div>
+    <svg id="moodChart" viewBox="0 0 300 120" preserveAspectRatio="none"></svg>
     <div class="months" id="months"></div>
     <div class="legend">
       <span><i style="background:linear-gradient(135deg,#4f8cff,#7c6cff)"></i>za tebou</span>
@@ -345,6 +426,51 @@ textarea{min-height:110px;resize:vertical}
     <div id="bList"></div>
   </section>
 
+  <div class="grid two mb">
+    <!-- MONEY -->
+    <section class="card" id="money">
+      <div class="row"><div><h2 class="sec">💸 Kapesné</h2><div class="sub">Kolik utrácíš (v $ i v Kč).</div></div>
+        <label class="chip" style="cursor:pointer">kurz <input id="rate" type="number" step="0.01" min="1" style="width:62px;padding:2px 6px;border-radius:8px;font-size:.75rem;margin-left:4px" onchange="setRate()"> Kč/$</label></div>
+      <div class="money-top">
+        <div class="stat"><b id="mUsd">$0</b><span>celkem</span></div>
+        <div class="stat"><b id="mCzk">0 Kč</b><span>v korunách</span></div>
+        <div class="stat"><b id="mDay">$0</b><span>za den</span></div>
+      </div>
+      <div class="catbar" id="mBar"></div>
+      <div class="legend" id="mLegend"></div>
+      <form class="form mform" onsubmit="addMoney(event)">
+        <select id="mCat" style="width:auto"><option>🍔</option><option>🛍️</option><option>🎟️</option><option>🚗</option><option>🎁</option><option>➕</option></select>
+        <input id="mDesc" placeholder="Za co (např. Chipotle)" required maxlength="40">
+        <input id="mAmt" type="number" step="0.01" min="0.01" placeholder="$" required>
+        <button class="btn primary" type="submit">＋</button>
+      </form>
+      <div id="mList"></div>
+    </section>
+    <!-- PACKING -->
+    <section class="card" id="pack">
+      <div class="row"><div><h2 class="sec">🧳 Balení domů</h2><div class="sub" id="packHint">Nic nezapomeň!</div></div><span class="chip" id="packScore">0/0</span></div>
+      <div class="bar" style="margin-top:12px;height:10px"><i id="packBar" style="width:0%"></i></div>
+      <form class="form" onsubmit="addPack(event)" style="grid-template-columns:1fr auto">
+        <input id="pText" placeholder="Co zabalit (např. Dárky pro rodinu)" required maxlength="60">
+        <button class="btn primary" type="submit">＋</button>
+      </form>
+      <div id="pList"></div>
+    </section>
+  </div>
+
+  <!-- LETTER -->
+  <section class="card mb" id="letter">
+    <h2 class="sec">💌 Dopis budoucímu já</h2>
+    <div class="sub">Napiš si dopis. Zamkne se a otevřít ho půjde až v den odletu domů.</div>
+    <div id="letterBox"></div>
+  </section>
+
+  <!-- BADGES -->
+  <section class="card mb" id="badgesSec">
+    <div class="row"><div><h2 class="sec">🏅 Odznaky</h2><div class="sub">Sbírej je za deník, cíle, výzvy a další.</div></div><span class="chip amber" id="badgeCount">0/0</span></div>
+    <div class="badges" id="badges"></div>
+  </section>
+
   <!-- QUOTE -->
   <section class="card quote mb">
     <div style="font-size:1.8rem">💬</div>
@@ -361,6 +487,7 @@ textarea{min-height:110px;resize:vertical}
   <a href="#cmpSec"><span>⏱️</span>Čas</a>
   <a href="#ev"><span>🎆</span>Akce</a>
   <a href="#bucket"><span>✅</span>Cíle</a>
+  <a href="#badgesSec"><span>🏅</span>Odznaky</a>
 </nav>
 
 <!-- SETTINGS -->
@@ -380,6 +507,10 @@ textarea{min-height:110px;resize:vertical}
     <div class="row" style="margin-top:16px;flex-wrap:nowrap">
       <button class="btn primary" style="flex:1" onclick="saveSettings()">✓ Uložit</button>
       <button class="btn" onclick="resetDates()">Obnovit</button>
+    </div>
+    <div class="box">
+      <b style="font-size:.85rem">🎨 Barevný motiv</b>
+      <div class="themes" id="themes"></div>
     </div>
     <div class="box">
       <b style="font-size:.85rem">💾 Záloha dat</b>
@@ -427,6 +558,14 @@ textarea{min-height:110px;resize:vertical}
   </div>
 </div>
 
+<!-- WRAPPED -->
+<div class="wrapped" id="wrapped" onclick="wrappedNext(event)">
+  <div class="prog" id="wProg"></div>
+  <div id="wSlide"></div>
+  <div class="h">Klepni pro další ➜ · ✕ vpravo nahoře zavře</div>
+  <button class="btn sm" style="position:absolute;top:calc(28px + var(--safe-top));right:14px" onclick="event.stopPropagation();closeWrapped()">✕</button>
+</div>
+
 <!-- STORY -->
 <div class="modal" id="m-story" onclick="bgClose(event)">
   <div class="sheet">
@@ -450,7 +589,7 @@ const S = {
   set(k, v){ try{ localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); }catch(e){} },
   del(k){ try{ localStorage.removeItem(k); }catch(e){} }
 };
-const KEYS = ['usa_start_date','usa_end_date','usa_end_time','usa_name','usa_custom_metrics','usa_bucket_list','usa_journal','usa_events','usa_celebrated'];
+const KEYS = ['usa_start_date','usa_end_date','usa_end_time','usa_name','usa_custom_metrics','usa_bucket_list','usa_journal','usa_events','usa_celebrated','usa_challenges','usa_letter','usa_money','usa_rate','usa_pack','usa_theme','usa_badges','usa_coords'];
 
 const DEFAULT_START = '2026-08-25', DEFAULT_END = '2027-06-05';
 const DEFAULT_BUCKET = [
@@ -609,6 +748,7 @@ function renderDaily(){
   $('stats').innerHTML = stats.map(([e,v,l])=>`<div class="stat"><span class="e">${e}</span><b>${v}</b><span>${l}</span></div>`).join('');
 
   renderCalendar(); renderMilestones(true); renderEvents(); renderBucket(); renderMoodStats(); setQuoteOfDay();
+  renderTimeMachine(); renderChallenge(); renderWord(); renderMoney(); renderPack(); renderLetter(); renderMoodChart(); checkBadges();
 }
 
 /* ================= CALENDAR + JOURNAL ================= */
@@ -806,7 +946,7 @@ let openId=null;
 function openModal(id){ closeModal(); openId=id; $('m-'+id).classList.add('open'); document.body.style.overflow='hidden'; }
 function closeModal(){ if(openId) $('m-'+openId).classList.remove('open'); openId=null; document.body.style.overflow=''; }
 function bgClose(e){ if(e.target.classList.contains('modal')) closeModal(); }
-addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeModal(); closeWrapped(); } });
 
 /* ================= SETTINGS / BACKUP ================= */
 function openSettings(){ $('sStart').value=cfg.start; $('sEnd').value=cfg.end; $('sEndTime').value=cfg.endTime; $('sName').value=cfg.name; openModal('settings'); }
@@ -870,7 +1010,7 @@ function drawStory(){
   x.fillStyle='rgba(255,255,255,.12)'; rr(x,120,1660,840,34,17); x.fill(); const bg=x.createLinearGradient(120,0,960,0); bg.addColorStop(0,'#4f8cff'); bg.addColorStop(1,'#ff4d6d'); x.fillStyle=bg; rr(x,120,1660,Math.max(34,840*p),34,17); x.fill();
   x.font=f(64,'400'); x.fillText('✈️',120+Math.max(34,840*p),1650);
   x.fillStyle='rgba(255,255,255,.6)'; x.font=f(34,'700'); x.textAlign='left'; x.fillText('🇺🇸 '+fmtDate(s),120,1760); x.textAlign='right'; x.fillText(fmtDate(endD())+' 🇨🇿',960,1760);
-  $('storyPreview').src=c.toDataURL('image/png');
+  $('storyPreview').src=c.toDataURL('image/png'); S.set('usa_story_done','1');
 }
 function rr(x,a,b,w,h,r){ x.beginPath(); x.moveTo(a+r,b); x.arcTo(a+w,b,a+w,b+h,r); x.arcTo(a+w,b+h,a,b+h,r); x.arcTo(a,b+h,a,b,r); x.arcTo(a,b,a+w,b,r); x.closePath(); }
 function shareStory(){
@@ -888,12 +1028,242 @@ async function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); await 
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* ================= NAV highlight ================= */
-const secs=['home','cal','cmpSec','ev','bucket'].map(id=>$(id));
+const secs=['home','cal','cmpSec','ev','bucket','badgesSec'].map(id=>$(id));
 const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); } }); },{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s=>io.observe(s));
 
+/* ================= V3 FEATURES ================= */
+Object.assign(cfg, {
+  challenges: S.json('usa_challenges', []),
+  letter: S.json('usa_letter', null),
+  money: S.json('usa_money', []),
+  rate: parseFloat(S.get('usa_rate','21.5')) || 21.5,
+  pack: S.json('usa_pack', null),
+  theme: S.get('usa_theme','usa'),
+  badges: S.json('usa_badges', null),
+  coords: S.json('usa_coords', null)
+});
+const dayIndex = () => Math.floor(midnight(new Date())/DAY);
+
+/* --- 1. Stroj času --- */
+function renderTimeMachine(){
+  const v=+$('tmRange').value, s=startD(), e=endD(), d=new Date(s.getTime()+(e-s)*v/100), now=new Date();
+  $('tmPct').textContent = v+' %';
+  const dd=daysBetween(now,d);
+  $('tmDate').textContent = d.toLocaleDateString('cs-CZ',{weekday:'short',day:'numeric',month:'long',year:'numeric'}) + (dd===0?' · dnes!':dd>0?` · za ${dd} ${pl(dd,'den','dny','dní')}`:` · před ${-dd} ${pl(dd,'dnem','dny','dny')}`);
+}
+
+/* --- 2. Počasí (Open-Meteo, bez klíče) --- */
+const WMO = c => c===0?['☀️','Jasno']:c<=2?['🌤️','Polojasno']:c===3?['☁️','Zataženo']:c<=48?['🌫️','Mlha']:c<=57?['🌦️','Mrholení']:c<=67?['🌧️','Déšť']:c<=77?['❄️','Sníh']:c<=82?['🌧️','Přeháňky']:c<=86?['🌨️','Sněhové přeháňky']:['⛈️','Bouřka'];
+async function fetchWx(lat, lon){
+  const key='wx_'+lat.toFixed(2)+'_'+lon.toFixed(2), c=S.json(key,null);
+  if(c && Date.now()-c.t < 30*60e3) return c.d;
+  const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`);
+  const d = await r.json(); S.set(key,{t:Date.now(),d}); return d;
+}
+function wxCard(name, d){
+  const t=d.current.temperature_2m, [ic,tx]=WMO(d.current.weather_code), f=Math.round(t*9/5+32);
+  const night = d.current.is_day===0 && d.current.weather_code<=2 ? '🌙' : ic;
+  return `<div class="wxc"><div class="n">${name}</div><div class="ic">${night}</div><b>${Math.round(t)}°C</b><div class="n">${f}°F · ${tx}</div><div class="n">↑${Math.round(d.daily.temperature_2m_max[0])}° ↓${Math.round(d.daily.temperature_2m_min[0])}°</div></div>`;
+}
+async function renderWeather(){
+  const box=$('wx');
+  try{
+    const home = await fetchWx(50.08, 14.42);
+    let here = '<div class="wxc"><div class="n">📍 Tady</div><div class="ic">❓</div><div class="n" style="margin-top:8px">Klepni na „Moje poloha“</div></div>';
+    if(cfg.coords){ try{ here = wxCard('📍 Tady (USA)', await fetchWx(cfg.coords[0], cfg.coords[1])); }catch(e){} }
+    box.innerHTML = here + wxCard('🇨🇿 Praha', home);
+  }catch(e){ box.innerHTML='<div class="empty" style="grid-column:1/-1">Počasí teď nejde načíst (jsi offline?) 📡</div>'; }
+}
+function useMyLocation(){
+  if(!navigator.geolocation) return toast('Tvůj prohlížeč neumí polohu');
+  navigator.geolocation.getCurrentPosition(p=>{ cfg.coords=[+p.coords.latitude.toFixed(2), +p.coords.longitude.toFixed(2)]; S.set('usa_coords',cfg.coords); renderWeather(); toast('📍 Poloha uložena'); }, ()=>toast('Polohu jsi nepovolil 🙃'), {timeout:10000});
+}
+
+/* --- 3. Výzva dne --- */
+const CHALLENGES = [
+ "Zeptej se někoho ze třídy na jeho oblíbené americké jídlo 🍔","Napiš 3 věci, za které jsi dnes vděčný 🙏","Vyfoť něco typicky amerického 📸",
+ "Řekni někomu kompliment v angličtině 💬","Zavolej nebo napiš rodině domů 📞","Zkus jídlo, které jsi ještě nikdy nejedl 🌮",
+ "Nauč kamaráda jedno české slovo 🇨🇿","Jdi se projít bez mobilu aspoň 20 minut 🚶","Pusť si americkou rádiovou stanici 📻",
+ "Zeptej se učitele na něco mimo látku 🧑‍🏫","Zahraj si s kapelou něco navíc 🎺","Napiš do deníku delší zápis než obvykle ✍️",
+ "Podívej se na americký film bez titulků 🎬","Pozdrav dnes 5 nových lidí 👋","Udělej něco hezkého pro host family 🏡",
+ "Zjisti jednu zajímavost o svém americkém státě 🗺️","Ulož si do mobilu 3 nová anglická slova 📚","Natoč 10 sekund videa ze svého dne 🎥",
+ "Zkus se dnes neozvat česky ani jednou 🤐","Pochval někoho z kapely za dobrý výkon 🥁","Navrhni kamarádům nějakou akci na víkend 🎉",
+ "Ochutnej nový druh americké sladkosti 🍬","Vysvětli někomu, jak vypadá Praha 🏰","Zapiš si jednu věc, kterou chceš doma zavést 💡",
+ "Zeptej se host family na nějakou rodinnou tradici 🦃","Zkus nový sport nebo hru ⚽","Usměj se na někoho, koho neznáš 😊",
+ "Napiš krátký pohled domů (klidně papírový) ✉️","Vyfoť západ slunce 🌅","Odpočiň si – dnes žádné výčitky 😌"
+];
+function renderChallenge(){
+  const k=ymd(new Date()), done=cfg.challenges.includes(k);
+  $('chalText').textContent = CHALLENGES[dayIndex()%CHALLENGES.length];
+  $('chalBtn').textContent = done ? '✅ Dnes splněno' : '✓ Splněno';
+  $('chalBtn').className = 'btn sm'+(done?'':' primary');
+  $('chalCount').textContent = `${cfg.challenges.length} ${pl(cfg.challenges.length,'splněná','splněné','splněných')}`;
+}
+function doChallenge(){
+  const k=ymd(new Date());
+  if(cfg.challenges.includes(k)) cfg.challenges=cfg.challenges.filter(x=>x!==k);
+  else { cfg.challenges.push(k); confetti(70); toast('🎯 Výzva splněna!'); }
+  S.set('usa_challenges',cfg.challenges); renderChallenge(); checkBadges();
+}
+
+/* --- 4. Slovíčko dne --- */
+const WORDS = [
+ ["No cap","Bez kecu, fakt","That pizza was the best, no cap."],["Lowkey","Tak trochu, potají","I lowkey miss Czech food."],
+ ["It slaps","Je to pecka","This song slaps!"],["Bet","Jasně, platí","“Movie at 7?” – “Bet.”"],
+ ["Hang out","Trávit čas spolu","Wanna hang out after practice?"],["I'm down","Jsem pro","Pizza tonight? I'm down."],
+ ["Spill the tea","Vyklop drby","Okay, spill the tea!"],["Hit me up","Ozvi se mi","Hit me up this weekend."],
+ ["Bummer","Škoda, smůla","The game got cancelled? Bummer."],["Awkward","Trapné","That silence was so awkward."],
+ ["Rain check","Někdy jindy","Can I take a rain check?"],["Piece of cake","Hračka","The test was a piece of cake."],
+ ["Break a leg","Zlom vaz","Break a leg at the show tonight!"],["Under the weather","Necítit se dobře","I'm a bit under the weather."],
+ ["Cram","Šprtat na poslední chvíli","I have to cram for the test."],["Shotgun!","Sedím vepředu!","Shotgun! I'm sitting in front."],
+ ["My bad","Moje chyba","Oops, my bad."],["Sketchy","Podezřelé","That place looks sketchy."],
+ ["Chill","V pohodě","Relax, it's chill."],["Salty","Naštvaný, uražený","He's salty he lost."],
+ ["Goat (G.O.A.T.)","Nejlepší všech dob","Messi is the GOAT."],["Hype","Nadšení","The hype for prom is crazy."],
+ ["Vibe","Atmosféra, nálada","This place has a good vibe."],["Ghost","Přestat odepisovat","She ghosted me."],
+ ["Slay","Zvládnout skvěle","You slayed that solo!"],["Touch grass","Jdi ven (moc jsi online)","Bro, go touch grass."],
+ ["Y'all","Vy všichni (jih USA)","Y'all coming tonight?"],["Senioritis","Lenost posledního ročníku","Senioritis is hitting hard."],
+ ["Pep rally","Školní povzbuzovací akce","The pep rally was so loud!"],["Bucket list","Seznam věcí, co chceš zažít","Grand Canyon is on my bucket list."]
+];
+let wordShift=0;
+function renderWord(){ const w=WORDS[(dayIndex()+wordShift)%WORDS.length]; $('wWord').textContent=w[0]; $('wMean').textContent='= '+w[1]; $('wEx').textContent='„'+w[2]+'“'; }
+
+/* --- 5. Kapesné --- */
+const CATS={'🍔':['Jídlo','#ffb547'],'🛍️':['Nákupy','#ff7ad9'],'🎟️':['Zážitky','#7c6cff'],'🚗':['Doprava','#4f8cff'],'🎁':['Dárky','#2ee59d'],'➕':['Jiné','#93a0c4']};
+function renderMoney(){
+  $('rate').value=cfg.rate;
+  const tot=cfg.money.reduce((a,m)=>a+m.usd,0), days=Math.max(1,daysBetween(startD(),new Date())+1);
+  $('mUsd').textContent='$'+tot.toLocaleString('en-US',{maximumFractionDigits:0});
+  $('mCzk').textContent=fmtNum(tot*cfg.rate)+' Kč';
+  $('mDay').textContent='$'+(tot/days).toFixed(1);
+  const by={}; cfg.money.forEach(m=>by[m.cat]=(by[m.cat]||0)+m.usd);
+  const cats=Object.keys(by).sort((a,b)=>by[b]-by[a]);
+  $('mBar').innerHTML=tot?cats.map(c=>`<i style="width:${by[c]/tot*100}%;background:${(CATS[c]||CATS['➕'])[1]}"></i>`).join(''):'';
+  $('mLegend').innerHTML=cats.map(c=>`<span>${c} ${(CATS[c]||CATS['➕'])[0]} $${Math.round(by[c])}</span>`).join('');
+  const last=[...cfg.money].sort((a,b)=>b.id-a.id).slice(0,6);
+  $('mList').innerHTML=last.length?last.map(m=>`<div class="item"><span>${m.cat}</span><div class="grow">${esc(m.desc)}<div class="sub" style="margin:0">${fmtDate(new Date(m.id))}</div></div><b>$${m.usd.toFixed(2)}</b><button class="del" onclick="delMoney(${m.id})">✕</button></div>`).join('')+(cfg.money.length>6?`<div class="sub" style="text-align:center;margin-top:8px">…a dalších ${cfg.money.length-6}</div>`:''):'<div class="empty">Zatím žádné výdaje 💰</div>';
+}
+function addMoney(ev){ ev.preventDefault(); const usd=parseFloat($('mAmt').value), desc=$('mDesc').value.trim(); if(!(usd>0)||!desc) return; cfg.money.push({id:Date.now(),cat:$('mCat').value,desc,usd}); S.set('usa_money',cfg.money); $('mDesc').value=''; $('mAmt').value=''; renderMoney(); checkBadges(); toast(`💸 $${usd.toFixed(2)} = ${fmtNum(usd*cfg.rate)} Kč`); }
+function delMoney(id){ cfg.money=cfg.money.filter(m=>m.id!==id); S.set('usa_money',cfg.money); renderMoney(); }
+function setRate(){ const r=parseFloat($('rate').value); if(r>0){ cfg.rate=r; S.set('usa_rate',String(r)); renderMoney(); } }
+
+/* --- 6. Balení --- */
+const DEFAULT_PACK=["Pas a letenky ✈️","Nabíječky a adaptéry 🔌","Dárky pro rodinu 🎁","Merch ze školy 🏫","Yearbook s podpisy 📖","Uniforma / věci z kapely 🎺","Americké sladkosti pro kamarády 🍬","Fotky a suvenýry 📸","Léky a hygiena 🧴","Rozloučit se se všemi 🤗"].map((t,i)=>({id:i+1,text:t,done:false}));
+if(!cfg.pack) cfg.pack=DEFAULT_PACK;
+function renderPack(){
+  const d=cfg.pack.filter(p=>p.done).length, t=cfg.pack.length, left=daysLeft();
+  $('packScore').textContent=`${d}/${t}`; $('packBar').style.width=t?(d/t*100)+'%':'0%';
+  $('packHint').textContent = left>30 ? `Balit začni zhruba za ${left-30} ${pl(left-30,'den','dny','dní')} 😉` : left>0 ? `Už je čas balit! Zbývá ${left} ${pl(left,'den','dny','dní')} 🧳` : 'Hotovo, jsi doma 🏠';
+  $('pList').innerHTML=cfg.pack.map(p=>`<div class="item ${p.done?'done':''}"><button class="check" onclick="togglePack(${p.id})">${p.done?'✓':''}</button><div class="grow" onclick="togglePack(${p.id})" style="cursor:pointer">${esc(p.text)}</div><button class="del" onclick="delPack(${p.id})">✕</button></div>`).join('');
+}
+function togglePack(id){ cfg.pack=cfg.pack.map(p=>p.id===id?{...p,done:!p.done}:p); S.set('usa_pack',cfg.pack); renderPack(); checkBadges(); }
+function addPack(ev){ ev.preventDefault(); const t=$('pText').value.trim(); if(!t) return; cfg.pack.push({id:Date.now(),text:t,done:false}); S.set('usa_pack',cfg.pack); ev.target.reset(); renderPack(); }
+function delPack(id){ cfg.pack=cfg.pack.filter(p=>p.id!==id); S.set('usa_pack',cfg.pack); renderPack(); }
+
+/* --- 7. Dopis budoucímu já --- */
+let peekArm=false;
+function renderLetter(){
+  const L=cfg.letter, box=$('letterBox'), open=new Date()>=endD();
+  if(!L){ box.innerHTML=`<textarea id="letterText" maxlength="5000" placeholder="Ahoj budoucí já… Jaký byl ten rok? Co ti chybí? Na co nesmíš zapomenout?" style="margin-top:12px"></textarea><button class="btn primary" style="margin-top:10px;width:100%" onclick="lockLetter()">🔒 Zamknout do dne odletu</button>`; return; }
+  if(open || L.peek){ box.innerHTML=`<div class="letter-open">${esc(L.text)}</div><div class="sub" style="margin-top:8px">Napsáno ${fmtDate(new Date(L.at))}</div><button class="btn sm" style="margin-top:10px" onclick="resetLetter()">✏️ Napsat nový</button>`; return; }
+  const d=daysLeft();
+  box.innerHTML=`<div class="letter-lock"><div class="big">🔒💌</div><b>Dopis je zamčený</b><div class="sub">Napsáno ${fmtDate(new Date(L.at))} · otevře se za ${d} ${pl(d,'den','dny','dní')}</div><button class="btn sm" style="margin-top:12px" onclick="peekLetter()">${peekArm?'Fakt? Klepni znovu 😬':'👀 Otevřít dřív (podvod)'}</button></div>`;
+}
+function lockLetter(){ const t=$('letterText').value.trim(); if(t.length<5) return toast('Napiš toho trochu víc ✍️'); cfg.letter={text:t,at:Date.now()}; S.set('usa_letter',cfg.letter); renderLetter(); checkBadges(); confetti(60); toast('🔒 Dopis zamčen do odletu'); }
+function peekLetter(){ if(!peekArm){ peekArm=true; renderLetter(); setTimeout(()=>{peekArm=false;renderLetter()},4000); return; } cfg.letter.peek=true; S.set('usa_letter',cfg.letter); renderLetter(); }
+function resetLetter(){ cfg.letter=null; S.del('usa_letter'); renderLetter(); }
+
+/* --- 8. Série + graf nálad --- */
+function streak(){ let n=0; const d=midnight(new Date()); if(!cfg.journal[ymd(d)]) d.setDate(d.getDate()-1); while(cfg.journal[ymd(d)]){ n++; d.setDate(d.getDate()-1); } return n; }
+function renderMoodChart(){
+  const st=streak(); $('streakChip').textContent=`🔥 série ${st} ${pl(st,'den','dny','dní')}`;
+  const pts=Object.keys(cfg.journal).filter(k=>cfg.journal[k].mood).sort().slice(-40).map(k=>({k,v:5-MOODS.indexOf(cfg.journal[k].mood)}));
+  const svg=$('moodChart');
+  if(pts.length<2){ svg.innerHTML='<text x="150" y="65" text-anchor="middle" fill="#5b678c" font-size="10">Graf nálad se ukáže po 2 zápisech s emoji</text>'; $('moodTrend').textContent=''; return; }
+  const X=i=>8+i*(284/(pts.length-1)), Y=v=>108-v*19;
+  const line=pts.map((p,i)=>`${X(i)},${Y(p.v)}`).join(' ');
+  svg.innerHTML=`<defs><linearGradient id="mg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7c6cff" stop-opacity=".5"/><stop offset="1" stop-color="#7c6cff" stop-opacity="0"/></linearGradient><linearGradient id="ml" x1="0" x2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#ff4d6d"/></linearGradient></defs>`+
+    [0,1,2,3,4,5].map(v=>`<line x1="0" x2="300" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.05)"/>`).join('')+
+    `<polygon points="8,108 ${line} ${X(pts.length-1)},108" fill="url(#mg)"/><polyline points="${line}" fill="none" stroke="url(#ml)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`+
+    pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="3" fill="#fff"/>`).join('');
+  const avg=a=>a.reduce((s,p)=>s+p.v,0)/a.length, h=Math.floor(pts.length/2), diff=avg(pts.slice(h))-avg(pts.slice(0,h));
+  $('moodTrend').textContent = diff>0.3?'📈 Nálada se zlepšuje!':diff<-0.3?'📉 Poslední dobou hůř – drž se 💙':'➡️ Nálada je stabilní';
+}
+
+/* --- 9. Odznaky --- */
+function badgeDefs(){
+  const j=Object.keys(cfg.journal).length, bd=cfg.bucket.filter(b=>b.done).length, p=progress(), st=streak(), dIn=daysBetween(startD(),new Date());
+  return [
+    ['📓','První zápis','1 zápis v deníku',j>=1],['✍️','Spisovatel','30 zápisů',j>=30],['📚','Kronikář','100 zápisů',j>=100],
+    ['🔥','Série 7','7 dní v řadě',st>=7],['☄️','Série 30','30 dní v řadě',st>=30],
+    ['✅','První cíl','1 cíl z bucket listu',bd>=1],['🏆','Půlka cílů','50 % bucket listu',cfg.bucket.length>0&&bd>=cfg.bucket.length/2],['👑','Legenda','celý bucket list',cfg.bucket.length>0&&bd===cfg.bucket.length],
+    ['🎯','Výzvy 10','10 výzev dne',cfg.challenges.length>=10],['💪','Výzvy 50','50 výzev dne',cfg.challenges.length>=50],
+    ['💯','100 dní','100 dní v USA',dIn>=100],['🌗','Půlka','50 % pobytu',p>=.5],['🏁','Finále','90 % pobytu',p>=.9],
+    ['💌','Pisatel','zamčený dopis',!!cfg.letter],['💸','Účetní','10 výdajů',cfg.money.length>=10],['🧳','Sbaleno','vše zabaleno',cfg.pack.length>0&&cfg.pack.every(x=>x.done)],
+    ['📸','Influencer','story obrázek',S.get('usa_story_done','')==='1'],['🎁','Wrapped','pustil sis Wrapped',S.get('usa_wrapped_done','')==='1']
+  ].map(([ic,n,d,ok])=>({id:n,ic,n,d,ok}));
+}
+function checkBadges(){
+  const defs=badgeDefs(), got=defs.filter(b=>b.ok).map(b=>b.id);
+  if(cfg.badges===null){ cfg.badges=got; S.set('usa_badges',got); }
+  else { const fresh=defs.filter(b=>b.ok&&!cfg.badges.includes(b.id)); if(fresh.length){ cfg.badges=[...new Set([...cfg.badges,...got])]; S.set('usa_badges',cfg.badges); setTimeout(()=>{confetti(160); toast(`🏅 Nový odznak: ${fresh[0].ic} ${fresh[0].n}`,4000);},400); } }
+  $('badgeCount').textContent=`${got.length}/${defs.length}`;
+  $('badges').innerHTML=defs.map(b=>`<div class="badge ${b.ok?'on':''}"><div class="ic">${b.ic}</div><b>${b.n}</b><span>${b.d}</span></div>`).join('');
+}
+
+/* --- 10. Wrapped --- */
+let wSlides=[], wI=0;
+function openWrapped(){
+  const now=new Date(), s=startD(), p=progress(now), dIn=Math.max(0,daysBetween(s,now)), jk=Object.keys(cfg.journal);
+  const cnt={}; jk.forEach(k=>{const m=cfg.journal[k].mood; if(m) cnt[m]=(cnt[m]||0)+1;}); const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+  const money=cfg.money.reduce((a,m)=>a+m.usd,0), bd=cfg.bucket.filter(b=>b.done).length;
+  const hrs=Math.max(0,(now-s)/36e5);
+  wSlides=[
+    ['🇺🇸','Můj rok','v Americe'+(cfg.name?' – '+esc(cfg.name):'')+'. Pojďme se podívat, co se zatím stalo…'],
+    ['🗓️',dIn,`${pl(dIn,'den','dny','dní')} v USA. To je ${fmtNum(hrs)} hodin!`],
+    ['😴',fmtNum(hrs/24),'nocí jsi spal/a na druhé straně světa'],
+    ['📓',jk.length,`${pl(jk.length,'zápis','zápisy','zápisů')} v deníku`+(top?` · nejčastější nálada ${top}`:'')],
+    ['✅',`${bd}/${cfg.bucket.length}`,'cílů z bucket listu splněno'],
+    ['🎯',cfg.challenges.length,'splněných výzev dne'],
+    ['💸','$'+Math.round(money),`utraceno (${fmtNum(money*cfg.rate)} Kč)`],
+    ['🏅',`${(cfg.badges||[]).length}`,'získaných odznaků'],
+    ['✈️',(p*100).toFixed(1)+'%',p>=1?'Jsi doma. Byl to neuvěřitelný rok! 🇨🇿':`roku za tebou. Ještě ${daysLeft()} ${pl(daysLeft(),'den','dny','dní')} – užij si je! 💙`]
+  ];
+  wI=0; $('wrapped').classList.add('open'); document.body.style.overflow='hidden'; showSlide();
+  S.set('usa_wrapped_done','1'); checkBadges();
+}
+function showSlide(){
+  const [e,b,t]=wSlides[wI];
+  $('wProg').innerHTML=wSlides.map((_,i)=>`<i class="${i<=wI?'on':''}"></i>`).join('');
+  $('wSlide').innerHTML=`<div class="e">${e}</div><div class="big">${b}</div><div class="t">${t}</div>`;
+  if(wI===wSlides.length-1) confetti(200);
+}
+function wrappedNext(){ if(wI<wSlides.length-1){ wI++; showSlide(); } else closeWrapped(); }
+function closeWrapped(){ $('wrapped').classList.remove('open'); document.body.style.overflow=''; }
+
+/* --- BONUS: barevné motivy --- */
+const THEMESET={
+  usa:['#4f8cff','#7c6cff','#ff4d6d','#2c4bff','#ff2d55'],
+  sunset:['#ff9f43','#ff6b81','#c44dff','#ff6a00','#c41dff'],
+  ocean:['#00c2ff','#00e0b8','#4f8cff','#0077ff','#00c9a7'],
+  forest:['#2ee59d','#a3e635','#14b8a6','#15803d','#0d9488'],
+  candy:['#ff7ad9','#a78bfa','#60a5fa','#ff3fb4','#7c3aed']
+};
+function applyTheme(t){
+  const c=THEMESET[t]||THEMESET.usa, r=document.documentElement.style;
+  r.setProperty('--blue',c[0]); r.setProperty('--indigo',c[1]); r.setProperty('--red',c[2]);
+  r.setProperty('--grad',`linear-gradient(90deg,${c[0]},${c[1]} 50%,${c[2]})`);
+  document.querySelector('.glow.a').style.background=c[3]; document.querySelector('.glow.b').style.background=c[4];
+  document.querySelectorAll('#rg stop').forEach((s,i)=>s.setAttribute('stop-color',c[i]));
+  document.querySelectorAll('#fg stop').forEach((s,i)=>s.setAttribute('stop-color',i?c[2]:c[0]));
+  $('themes').innerHTML=Object.keys(THEMESET).map(k=>`<button class="${k===t?'on':''}" title="${k}" style="background:linear-gradient(135deg,${THEMESET[k][0]},${THEMESET[k][2]})" onclick="setTheme('${k}')"></button>`).join('');
+}
+function setTheme(t){ cfg.theme=t; S.set('usa_theme',t); applyTheme(t); toast('🎨 Motiv změněn'); }
+applyTheme(cfg.theme);
+renderWeather();
+
 /* ================= START ================= */
-S.set('usa_bucket_list', cfg.bucket);
+S.set('usa_bucket_list', cfg.bucket); S.set('usa_pack', cfg.pack);
 liveTick();
 setInterval(liveTick, 250);
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ lastDay=''; liveTick(); } });
