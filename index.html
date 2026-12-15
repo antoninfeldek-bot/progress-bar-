@@ -376,17 +376,21 @@ textarea{min-height:110px;resize:vertical}
   <!-- TIME MACHINE -->
   <section class="card mb">
     <h2 class="sec">🕰️ Stroj času</h2>
-    <div class="sub">Posuň jezdec na jakýkoli den a uvidíš fotky z toho dne (nebo z nejbližšího).</div>
+    <div class="sub">Jezdi až rok zpátky. Uvidíš fotky z toho dne, nebo z nejbližšího.</div>
     <input type="range" class="slider" id="tmRange" min="0" max="100" step="1" value="0" oninput="renderTimeMachine()">
     <div class="tm"><b id="tmPct">–</b><span class="chip" id="tmDate">–</span></div>
     <div class="row" style="margin-top:14px">
       <b style="font-size:.85rem" id="tmPhLabel">📷 Fotky</b>
       <div class="row" style="gap:6px">
-        <button class="btn sm" id="tmPlay" onclick="tmToggle()">▶️ Přehrát rok</button>
-        <button class="btn sm primary" onclick="$('galFile').click()">📥 Fotky z galerie</button>
+        <button class="btn sm" onclick="tmYearAgo()">⏪ Před rokem</button>
+        <button class="btn sm" onclick="tmToday()">📍 Dnes</button>
+        <button class="btn sm" id="tmPlay" onclick="tmToggle()">▶️ Přehrát</button>
       </div>
     </div>
     <div class="strip" id="tmPhotos"></div>
+    <div style="height:1px;background:var(--line);margin:16px 0 12px"></div>
+    <div class="row"><b style="font-size:.85rem" id="yaLabel">📅 Na tento den před rokem</b><button class="btn sm primary" onclick="askPhotos()">📥 Přidat fotky</button></div>
+    <div class="strip" id="yaPhotos"></div>
     <input type="file" id="galFile" accept="image/*" multiple class="hidden" onchange="importGallery(event)">
   </section>
 
@@ -712,6 +716,21 @@ textarea{min-height:110px;resize:vertical}
     <button class="btn sm" style="margin-top:12px" onclick="exportJournalTxt()">⬇️ Stáhnout deník jako text</button>
   </div>
 </div>
+<!-- PHOTO ACCESS -->
+<div class="modal" id="m-access" onclick="bgClose(event)">
+  <div class="sheet" style="text-align:center">
+    <div style="font-size:3.2rem;margin-top:6px">📸</div>
+    <h3>USA Tracker chce přístup k tvým fotkám</h3>
+    <div class="sub" style="margin-top:6px">Fotky se seřadí podle data a ukážou se ve stroji času a v „Na tento den před rokem“. Zůstanou jen v tvém mobilu, nikam se neposílají.</div>
+    <div class="box" style="text-align:left;font-size:.82rem;color:#cfd6f3">
+      <b>Jak na to:</b> po klepnutí na „Povolit“ se otevřou tvoje Fotky. Vyber fotky z posledního roku.<br>
+      🍎 <b>iPhone:</b> klepni na první fotku a táhni prstem dolů. Vybere se jich hodně najednou.<br>
+      🤖 <b>Android:</b> podrž první fotku a pak klepej na další.
+    </div>
+    <button class="btn primary" style="width:100%;margin-top:14px" onclick="closeModal();$('galFile').click()">✅ Povolit a vybrat fotky</button>
+    <button class="btn" style="width:100%;margin-top:8px" onclick="closeModal()">Teď ne</button>
+  </div>
+</div>
 <!-- PHOTO -->
 <div class="modal" id="m-photo" onclick="bgClose(event)">
   <div class="sheet">
@@ -731,7 +750,7 @@ textarea{min-height:110px;resize:vertical}
     <button class="x" onclick="closeModal()">✕</button>
     <h3>🖼️ Fotky roku</h3>
     <div class="sub">Fotky z galerie a z deníku (žlutý rámeček). Klepni pro detail.</div>
-    <button class="btn sm primary" style="margin-top:10px" onclick="$('galFile').click()">📥 Přidat fotky z galerie</button>
+    <button class="btn sm primary" style="margin-top:10px" onclick="askPhotos()">📥 Přidat fotky z galerie</button>
     <div class="gallery" id="gallery"></div>
   </div>
 </div>
@@ -1755,7 +1774,7 @@ async function importGallery(ev){
   let msg=`✅ Přidáno ${ok} ${pl(ok,'fotka','fotky','fotek')}`; if(dup) msg+=` · ${dup} už tam bylo`; if(bad) msg+=` · ${bad} nejde otevřít`;
   toast(msg,4000); if(noDate) setTimeout(()=>toast(`ℹ️ ${noDate} ${pl(noDate,'fotka nemá','fotky nemají','fotek nemá')} datum – dá se opravit po klepnutí na fotku`,4500),800);
   if(ok) confetti(80);
-  renderCalendar(); jumpToLatestPhoto(); renderTimeMachine(); checkBadges();
+  renderCalendar(); renderTimeMachine(); checkBadges();
   if(openId==='gallery') openGallery();
 }
 
@@ -1780,7 +1799,7 @@ function renderTimeMachine(){
 }
 async function tmPhotos(target){
   const req=++tmReq, all=allPhotos(), box=$('tmPhotos');
-  if(!all.length){ $('tmPhLabel').textContent='📷 Fotky'; box.innerHTML='<div class="empty">Zatím tu nejsou fotky. Klepni na „📥 Fotky z galerie“ a vyber fotky z mobilu (klidně všechny najednou). Seřadí se podle data, kdy byly vyfocené.</div>'; return; }
+  if(!all.length){ $('tmPhLabel').textContent='📷 Fotky'; box.innerHTML='<div class="empty">Zatím tu nejsou fotky. Klepni dole na „📥 Přidat fotky“ a povol přístup.</div>'; return; }
   const t=parseLocal(target);
   let best=null, bestDiff=Infinity;
   [...new Set(all.map(p=>p.d))].forEach(d=>{ const diff=Math.abs(daysBetween(t,parseLocal(d))); if(diff<bestDiff||(diff===bestDiff&&d<best)){ bestDiff=diff; best=d; } });
@@ -1824,6 +1843,42 @@ async function openGallery(){
   box.innerHTML=html;
   const io2=new IntersectionObserver(es=>es.forEach(async en=>{ if(!en.isIntersecting) return; io2.unobserve(en.target); try{ en.target.src=await photoSrc(all[+en.target.dataset.n]); }catch(e){} }),{root:box.closest('.sheet'),rootMargin:'200px'});
   box.querySelectorAll('img').forEach(im=>io2.observe(im));
+}
+
+/* ================= V6: ROK ZPÁTKY ================= */
+function askPhotos(){ openModal('access'); }
+const tmBase = () => { const s=startD(); return new Date(s.getFullYear()-1, s.getMonth(), s.getDate()); };
+function tmDateOf(v){ const b=tmBase(); return new Date(b.getFullYear(), b.getMonth(), b.getDate()+v); }
+function tmSet(d){ const r=$('tmRange'); r.value=Math.max(0,Math.min(+r.max,daysBetween(tmBase(),d))); renderTimeMachine(); }
+function tmToday(){ tmSet(new Date()); }
+function tmYearAgo(){ const t=new Date(); tmSet(new Date(t.getFullYear()-1,t.getMonth(),t.getDate())); }
+function renderTimeMachine(){
+  const s=startD(), e=endD(), b=tmBase(), total=Math.max(1,daysBetween(b,e)), r=$('tmRange');
+  if(+r.max!==total) r.max=total;
+  if(!tmInit){ tmInit=true; r.value=daysBetween(b,new Date()); }
+  const d=tmDateOf(+r.value), now=new Date(), dd=daysBetween(now,d), di=daysBetween(s,d);
+  $('tmPct').textContent = di<0 ? `🇨🇿 ${-di} ${pl(-di,'den','dny','dní')} před USA` : `🇺🇸 Den ${di+1} · ${Math.min(100,di/Math.max(1,daysBetween(s,e))*100).toFixed(1)} %`;
+  $('tmDate').textContent=d.toLocaleDateString('cs-CZ',{weekday:'short',day:'numeric',month:'long',year:'numeric'})+(dd===0?' · dnes!':dd>0?` · za ${dd} ${pl(dd,'den','dny','dní')}`:` · před ${-dd} ${pl(-dd,'dnem','dny','dny')}`);
+  tmPhotos(ymd(d));
+  yearAgo();
+}
+function jumpToLatestPhoto(){}
+function tmToggle(){
+  if(tmTimer){ clearInterval(tmTimer); tmTimer=null; $('tmPlay').textContent='▶️ Přehrát'; return; }
+  const r=$('tmRange'), last=daysBetween(tmBase(),new Date()); if(+r.value>=last) r.value=0;
+  $('tmPlay').textContent='⏸️ Pauza';
+  tmTimer=setInterval(()=>{ if(+r.value>=last){ tmToggle(); return; } r.value=+r.value+1; renderTimeMachine(); },350);
+}
+let yaReq=0;
+async function yearAgo(){
+  const req=++yaReq, t=new Date(), target=new Date(t.getFullYear()-1,t.getMonth(),t.getDate()), box=$('yaPhotos'), all=allPhotos();
+  const near=all.map(p=>({p,diff:Math.abs(daysBetween(target,parseLocal(p.d)))})).filter(x=>x.diff<=7).sort((a,b)=>a.diff-b.diff);
+  if(!all.length){ $('yaLabel').textContent='📅 Na tento den před rokem'; box.innerHTML='<div class="empty">Povol přístup k fotkám a tady uvidíš, co jsi dělal přesně před rokem 🇨🇿</div>'; return; }
+  if(!near.length){ $('yaLabel').textContent='📅 Na tento den před rokem'; box.innerHTML=`<div class="empty">Z ${target.toLocaleDateString('cs-CZ',{day:'numeric',month:'long',year:'numeric'})} (± týden) tu nemáš fotky. Přidej fotky z minulého roku 📥</div>`; return; }
+  const exact=near.filter(x=>x.diff===0), list=(exact.length?exact:near).slice(0,20).map(x=>x.p);
+  $('yaLabel').textContent = exact.length ? `📅 Přesně před rokem (${target.toLocaleDateString('cs-CZ',{day:'numeric',month:'long',year:'numeric'})})` : `📅 Kolem tohoto dne před rokem`;
+  box.innerHTML=list.map((p,i)=>`<img data-n="${i}" alt="" onclick="openLightbox('${p.kind}','${p.id.replace(/'/g,"\\'")}')">`).join('');
+  for(let i=0;i<list.length;i++){ let src; try{ src=await photoSrc(list[i]); }catch(e){} if(req!==yaReq) return; const img=box.querySelector(`img[data-n="${i}"]`); if(img&&src) img.src=src; }
 }
 
 /* ================= START ================= */

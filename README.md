@@ -31,5 +31,6 @@ Všechna data jsou uložená jen v prohlížeči (localStorage).
 
 ### Nové ve v5
 - 📥 Import fotek z galerie mobilu (víc najednou, datum se čte z EXIF)
-- 🕰️ Stroj času po dnech: ukáže fotky z vybraného dne nebo z nejbližšího, ▶️ přehrání celého roku
+- 🕰️ Stroj času po dnech až rok zpátky (i před USA), fotky z vybraného nebo nejbližšího dne, ▶️ přehrání
+- 📅 „Na tento den před rokem“ + okno s povolením přístupu k fotkám
 - 🖼️ Galerie podle měsíců, detail fotky s opravou data a mazáním, tečky u dnů s fotkou v kalendáři
