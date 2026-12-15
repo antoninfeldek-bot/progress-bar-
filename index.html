@@ -287,6 +287,11 @@ textarea{min-height:110px;resize:vertical}
 .gmonth{grid-column:1/-1;font-size:.8rem;font-weight:800;color:#c8d0ee;margin-top:8px}
 .gallery img.j{outline:2px solid var(--amber);outline-offset:-2px}
 #lbImg{width:100%;max-height:60vh;object-fit:contain;border-radius:16px;background:#000;margin-top:10px}
+
+/* v7 import */
+#impBox{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + var(--safe-bot));z-index:55;width:92%;max-width:440px;background:rgba(15,21,51,.97);border:1px solid var(--line2);border-radius:20px;padding:14px 16px;box-shadow:0 20px 50px -10px #000;display:none}
+#impBox.on{display:block;animation:up .3s}
+#impBox .bar{margin:10px 0 6px;height:10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -295,6 +300,11 @@ textarea{min-height:110px;resize:vertical}
 <div class="glow a"></div><div class="glow b"></div>
 <canvas id="confetti"></canvas>
 <div id="toasts"></div>
+<div id="impBox">
+  <div class="row" style="flex-wrap:nowrap"><b id="impTitle" style="font-size:.9rem">📥 Importuji fotky…</b><button class="btn sm" id="impStop" onclick="impCancel=true">⏹️ Zastavit</button></div>
+  <div class="bar"><i id="impBar" style="width:0%"></i></div>
+  <div class="sub" id="impInfo">–</div>
+</div>
 
 <main class="wrap">
 
@@ -391,7 +401,7 @@ textarea{min-height:110px;resize:vertical}
     <div style="height:1px;background:var(--line);margin:16px 0 12px"></div>
     <div class="row"><b style="font-size:.85rem" id="yaLabel">📅 Na tento den před rokem</b><button class="btn sm primary" onclick="askPhotos()">📥 Přidat fotky</button></div>
     <div class="strip" id="yaPhotos"></div>
-    <input type="file" id="galFile" accept="image/*" multiple class="hidden" onchange="importGallery(event)">
+    <input type="file" id="galFile" accept="image/*" multiple class="hidden" onchange="importGallery(event)" oncancel="pickerDone()">
   </section>
 
   <div class="grid two mb" id="daily">
@@ -725,9 +735,10 @@ textarea{min-height:110px;resize:vertical}
     <div class="box" style="text-align:left;font-size:.82rem;color:#cfd6f3">
       <b>Jak na to:</b> po klepnutí na „Povolit“ se otevřou tvoje Fotky. Vyber fotky z posledního roku.<br>
       🍎 <b>iPhone:</b> klepni na první fotku a táhni prstem dolů. Vybere se jich hodně najednou.<br>
-      🤖 <b>Android:</b> podrž první fotku a pak klepej na další.
+      🤖 <b>Android:</b> podrž první fotku a pak klepej na další.<br>
+      ⚡ <b>Tip:</b> klidně vyber tisíce fotek. Telefon je ale nejdřív musí připravit, což může trvat i pár minut. Rychlejší je přidávat je po měsících. Starší fotky než rok před USA se přeskočí.
     </div>
-    <button class="btn primary" style="width:100%;margin-top:14px" onclick="closeModal();$('galFile').click()">✅ Povolit a vybrat fotky</button>
+    <button class="btn primary" style="width:100%;margin-top:14px" onclick="closeModal();openPicker()">✅ Povolit a vybrat fotky</button>
     <button class="btn" style="width:100%;margin-top:8px" onclick="closeModal()">Teď ne</button>
   </div>
 </div>
@@ -1161,7 +1172,9 @@ function saveSettings(){
 function resetDates(){ $('sStart').value=DEFAULT_START; $('sEnd').value=DEFAULT_END; $('sEndTime').value='00:00'; }
 async function exportData(){
   const data={app:'usa-tracker',v:4,at:new Date().toISOString()}; KEYS.forEach(k=>{ const v=S.get(k,null); if(v!==null) data[k]=v; });
-  try{ data.photos = await DB.all(); data.gallery = await DB.all('gallery'); }catch(e){}
+  try{ data.photos = await DB.all(); }catch(e){}
+  if(cfg.gal.length<=400){ try{ const g=await DB.all('gallery'), out={}; for(const [k,v] of Object.entries(g)) out[k]= v instanceof Blob ? await new Promise(r=>{ const fr=new FileReader(); fr.onload=()=>r(fr.result); fr.readAsDataURL(v); }) : v; data.gallery=out; }catch(e){} }
+  else toast('ℹ️ Fotky z galerie se nezálohují (je jich moc). Originály máš v mobilu.',4000);
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); const a=document.createElement('a');
   a.href=URL.createObjectURL(blob); a.download=`usa-tracker-zaloha-${ymd(new Date())}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   toast('⬇️ Záloha stažena');
@@ -1725,8 +1738,9 @@ quizIntro(); cvInit(); tipCalc();
 
 /* ================= V5: GALERIE + STROJ ČASU S FOTKAMI ================= */
 cfg.gal = S.json('usa_gallery_meta', []); // [{i:id, d:'YYYY-MM-DD'}]
-const galDates = () => new Set(cfg.gal.map(g=>g.d));
-function saveGalMeta(){ S.set('usa_gallery_meta', cfg.gal); }
+let _galDates=null;
+const galDates = () => _galDates || (_galDates = new Set(cfg.gal.map(g=>g.d)));
+function saveGalMeta(){ _galDates=null; S.set('usa_gallery_meta', cfg.gal); }
 
 // čtení data pořízení z EXIF (JPEG)
 async function exifDate(file){
@@ -1784,7 +1798,7 @@ function allPhotos(){
   return j.concat(cfg.gal.map(g=>({kind:'g',id:g.i,d:g.d})));
 }
 const thumbCache=new Map();
-async function photoSrc(p){ const key=p.kind+p.id; if(thumbCache.has(key)) return thumbCache.get(key); const src=await DB.get(p.id, p.kind==='g'?'gallery':'photos'); if(thumbCache.size>150) thumbCache.clear(); thumbCache.set(key,src); return src; }
+async function photoSrc(p){ const key=p.kind+p.id; if(thumbCache.has(key)) return thumbCache.get(key); let src=await DB.get(p.id, p.kind==='g'?'gallery':'photos'); if(src instanceof Blob) src=URL.createObjectURL(src); if(thumbCache.size>300){ const [k0,v0]=thumbCache.entries().next().value; if(String(v0).startsWith('blob:')) URL.revokeObjectURL(v0); thumbCache.delete(k0); } thumbCache.set(key,src); return src; }
 
 // stroj času – po dnech
 let tmTimer=null, tmReq=0, tmInit=false;
@@ -1879,6 +1893,75 @@ async function yearAgo(){
   $('yaLabel').textContent = exact.length ? `📅 Přesně před rokem (${target.toLocaleDateString('cs-CZ',{day:'numeric',month:'long',year:'numeric'})})` : `📅 Kolem tohoto dne před rokem`;
   box.innerHTML=list.map((p,i)=>`<img data-n="${i}" alt="" onclick="openLightbox('${p.kind}','${p.id.replace(/'/g,"\\'")}')">`).join('');
   for(let i=0;i<list.length;i++){ let src; try{ src=await photoSrc(list[i]); }catch(e){} if(req!==yaReq) return; const img=box.querySelector(`img[data-n="${i}"]`); if(img&&src) img.src=src; }
+}
+
+/* ================= V7: RYCHLÝ IMPORT TISÍCŮ FOTEK ================= */
+let impCancel=false, impRunning=false, pickerWaiting=false, wakeLock=null;
+const impCanvas=document.createElement('canvas'), impCtx=impCanvas.getContext('2d');
+function showImp(title, pct, info, stoppable=true){ $('impBox').classList.add('on'); $('impTitle').textContent=title; $('impBar').style.width=pct+'%'; $('impInfo').textContent=info; $('impStop').classList.toggle('hidden',!stoppable); }
+function hideImp(){ $('impBox').classList.remove('on'); }
+function openPicker(){ if(impRunning) return toast('Import už běží ⏳'); pickerWaiting=true; $('galFile').click(); }
+function pickerDone(){ pickerWaiting=false; if(!impRunning) hideImp(); }
+// iPhone po zavření výběru ještě chvíli fotky připravuje – ukážeme, že se něco děje
+addEventListener('focus', ()=>{ if(pickerWaiting && !impRunning) setTimeout(()=>{ if(pickerWaiting && !impRunning) showImp('📱 Telefon připravuje fotky…',3,'U tisíců fotek to může trvat i několik minut. Nech mobil zapnutý.',false); },600); });
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && pickerWaiting && !impRunning) setTimeout(()=>{ if(pickerWaiting && !impRunning) showImp('📱 Telefon připravuje fotky…',3,'U tisíců fotek to může trvat i několik minut. Nech mobil zapnutý.',false); },600); });
+
+async function makeThumb(file, M=560){
+  let src=null, w, h;
+  try{ src=await createImageBitmap(file); w=src.width; h=src.height; }
+  catch(e){ src=await new Promise((res,rej)=>{ const u=URL.createObjectURL(file), im=new Image(); im.onload=()=>{ URL.revokeObjectURL(u); res(im); }; im.onerror=()=>{ URL.revokeObjectURL(u); rej(); }; im.src=u; }); w=src.naturalWidth; h=src.naturalHeight; }
+  const sc=Math.min(1,M/Math.max(w,h)); impCanvas.width=Math.max(1,Math.round(w*sc)); impCanvas.height=Math.max(1,Math.round(h*sc));
+  impCtx.drawImage(src,0,0,impCanvas.width,impCanvas.height); if(src.close) src.close();
+  return await new Promise((res,rej)=>impCanvas.toBlob(b=>b?res(b):rej(),'image/jpeg',.72));
+}
+async function importGallery(ev){
+  const files=[...ev.target.files]; ev.target.value=''; pickerWaiting=false;
+  if(!files.length){ hideImp(); return; }
+  if(impRunning) return;
+  impRunning=true; impCancel=false;
+  try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+  try{ if('wakeLock' in navigator) wakeLock=await navigator.wakeLock.request('screen'); }catch(e){}
+  const have=new Set(cfg.gal.map(g=>g.i)), minD=ymd(tmBase()), maxD=ymd(endD());
+  let done=0, ok=0, dup=0, old=0, bad=0, noDate=0, next=0; const t0=Date.now(), N=files.length;
+  const upd=()=>{ const el=(Date.now()-t0)/1000, rate=done/Math.max(el,.1), eta=Math.round((N-done)/Math.max(rate,.01));
+    showImp(`📥 Importuji fotky… ${done}/${N}`, done/N*100, `✅ přidáno ${ok} · ⏭️ přeskočeno ${dup+old}${bad?` · ❌ ${bad}`:''} · zbývá ~${eta>90?Math.round(eta/60)+' min':eta+' s'}`); };
+  upd();
+  const worker=async()=>{
+    while(!impCancel){
+      const n=next++; if(n>=N) return; const f=files[n], id=`g_${f.name}_${f.size}`;
+      try{
+        if(have.has(id)){ dup++; }
+        else{
+          let d=await exifDate(f); if(!d){ d=ymd(new Date(f.lastModified||Date.now())); noDate++; }
+          if(d<minD||d>maxD){ old++; }
+          else{ const blob=await makeThumb(f); await DB.set(id,blob,'gallery'); cfg.gal.push({i:id,d}); have.add(id); ok++; }
+        }
+      }catch(e){ bad++; }
+      done++;
+      if(done%5===0) upd();
+      if(done%40===0){ saveGalMeta(); await new Promise(r=>setTimeout(r,0)); }
+    }
+  };
+  await Promise.all([worker(),worker()]);
+  saveGalMeta(); impRunning=false; try{ wakeLock&&wakeLock.release(); }catch(e){} wakeLock=null;
+  showImp(impCancel?'⏹️ Import zastaven':'✅ Hotovo!',100,`Přidáno ${ok} ${pl(ok,'fotka','fotky','fotek')}`+(dup?` · ${dup} už tam bylo`:'')+(old?` · ${old} starších než rok před USA`:'')+(bad?` · ${bad} nejde otevřít`:''),false);
+  setTimeout(hideImp,6000);
+  if(noDate) setTimeout(()=>toast(`ℹ️ ${noDate} ${pl(noDate,'fotka nemá','fotky nemají','fotek nemá')} datum – oprav ho klepnutím na fotku`,4500),800);
+  if(ok) confetti(100);
+  renderCalendar(); renderTimeMachine(); checkBadges();
+  if(openId==='gallery') openGallery();
+}
+// stroj času: max 40 fotek na den, ať to nezamrzne
+async function tmPhotos(target){
+  const req=++tmReq, all=allPhotos(), box=$('tmPhotos');
+  if(!all.length){ $('tmPhLabel').textContent='📷 Fotky'; box.innerHTML='<div class="empty">Zatím tu nejsou fotky. Klepni dole na „📥 Přidat fotky“ a povol přístup.</div>'; return; }
+  const t=parseLocal(target); let best=null, bestDiff=Infinity;
+  galDates().forEach(d=>chk(d)); Object.keys(cfg.journal).forEach(k=>{ if(cfg.journal[k].photo) chk(k); });
+  function chk(d){ const diff=Math.abs(daysBetween(t,parseLocal(d))); if(diff<bestDiff||(diff===bestDiff&&d<best)){ bestDiff=diff; best=d; } }
+  const full=all.filter(p=>p.d===best), list=full.slice(0,40), bd=parseLocal(best), sign=daysBetween(t,bd);
+  $('tmPhLabel').textContent = (bestDiff===0 ? `📷 Fotky z tohoto dne (${full.length})` : `📷 Nejbližší: ${bd.toLocaleDateString('cs-CZ',{day:'numeric',month:'long'})} (o ${bestDiff} ${pl(bestDiff,'den','dny','dní')} ${sign<0?'dřív':'později'}) · ${full.length}`);
+  box.innerHTML=list.map((p,i)=>`<img data-n="${i}" alt="" onclick="openLightbox('${p.kind}','${p.id.replace(/'/g,"\\'")}')">`).join('')+(full.length>40?`<div class="empty" style="min-width:120px;align-self:center">+${full.length-40} dalších v Galerii</div>`:'');
+  for(let i=0;i<list.length;i++){ let src; try{ src=await photoSrc(list[i]); }catch(e){} if(req!==tmReq) return; const img=box.querySelector(`img[data-n="${i}"]`); if(img&&src) img.src=src; }
 }
 
 /* ================= START ================= */
