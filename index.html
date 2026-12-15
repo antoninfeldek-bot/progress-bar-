@@ -279,6 +279,14 @@ textarea{min-height:110px;resize:vertical}
 .jitem{padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card2);margin-top:8px;cursor:pointer;font-size:.84rem}
 .jitem b{display:block;font-size:.75rem;color:var(--muted)}
 .jitem mark{background:var(--amber);color:#1a0f00;border-radius:3px}
+
+/* v5 */
+.strip{display:flex;gap:8px;overflow-x:auto;margin-top:8px;padding-bottom:4px;scroll-snap-type:x mandatory}
+.strip img{height:150px;width:150px;object-fit:cover;border-radius:16px;flex-shrink:0;cursor:pointer;scroll-snap-align:start;background:var(--card2);animation:fade .3s}
+.strip .empty{width:100%}
+.gmonth{grid-column:1/-1;font-size:.8rem;font-weight:800;color:#c8d0ee;margin-top:8px}
+.gallery img.j{outline:2px solid var(--amber);outline-offset:-2px}
+#lbImg{width:100%;max-height:60vh;object-fit:contain;border-radius:16px;background:#000;margin-top:10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -368,9 +376,18 @@ textarea{min-height:110px;resize:vertical}
   <!-- TIME MACHINE -->
   <section class="card mb">
     <h2 class="sec">🕰️ Stroj času</h2>
-    <div class="sub">Posuň jezdec a uvidíš, kdy budeš mít hotovo kolik procent.</div>
-    <input type="range" class="slider" id="tmRange" min="0" max="100" step="1" value="50" oninput="renderTimeMachine()">
-    <div class="tm"><b id="tmPct">50 %</b><span class="chip" id="tmDate">–</span></div>
+    <div class="sub">Posuň jezdec na jakýkoli den a uvidíš fotky z toho dne (nebo z nejbližšího).</div>
+    <input type="range" class="slider" id="tmRange" min="0" max="100" step="1" value="0" oninput="renderTimeMachine()">
+    <div class="tm"><b id="tmPct">–</b><span class="chip" id="tmDate">–</span></div>
+    <div class="row" style="margin-top:14px">
+      <b style="font-size:.85rem" id="tmPhLabel">📷 Fotky</b>
+      <div class="row" style="gap:6px">
+        <button class="btn sm" id="tmPlay" onclick="tmToggle()">▶️ Přehrát rok</button>
+        <button class="btn sm primary" onclick="$('galFile').click()">📥 Fotky z galerie</button>
+      </div>
+    </div>
+    <div class="strip" id="tmPhotos"></div>
+    <input type="file" id="galFile" accept="image/*" multiple class="hidden" onchange="importGallery(event)">
   </section>
 
   <div class="grid two mb" id="daily">
@@ -695,12 +712,26 @@ textarea{min-height:110px;resize:vertical}
     <button class="btn sm" style="margin-top:12px" onclick="exportJournalTxt()">⬇️ Stáhnout deník jako text</button>
   </div>
 </div>
+<!-- PHOTO -->
+<div class="modal" id="m-photo" onclick="bgClose(event)">
+  <div class="sheet">
+    <button class="x" onclick="closeModal()">✕</button>
+    <h3 id="lbTitle">📷 Fotka</h3>
+    <img id="lbImg" alt="">
+    <div id="lbDateBox" style="margin-top:10px"><label class="l">📅 Datum fotky (můžeš opravit)</label><input type="date" id="lbDate" onchange="lbSetDate()"></div>
+    <div class="row" style="margin-top:12px;flex-wrap:nowrap">
+      <button class="btn" style="flex:1" onclick="lbOpenDay()">📓 Otevřít den v deníku</button>
+      <button class="btn" onclick="lbDelete()">🗑️</button>
+    </div>
+  </div>
+</div>
 <!-- GALLERY -->
 <div class="modal" id="m-gallery" onclick="bgClose(event)">
   <div class="sheet">
     <button class="x" onclick="closeModal()">✕</button>
     <h3>🖼️ Fotky roku</h3>
-    <div class="sub">Fotky z deníku. Klepni a otevře se den.</div>
+    <div class="sub">Fotky z galerie a z deníku (žlutý rámeček). Klepni pro detail.</div>
+    <button class="btn sm primary" style="margin-top:10px" onclick="$('galFile').click()">📥 Přidat fotky z galerie</button>
     <div class="gallery" id="gallery"></div>
   </div>
 </div>
@@ -736,7 +767,7 @@ const S = {
   set(k, v){ try{ localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); }catch(e){} },
   del(k){ try{ localStorage.removeItem(k); }catch(e){} }
 };
-const KEYS = ['usa_start_date','usa_end_date','usa_end_time','usa_name','usa_custom_metrics','usa_bucket_list','usa_journal','usa_events','usa_celebrated','usa_challenges','usa_letter','usa_money','usa_rate','usa_pack','usa_theme','usa_badges','usa_coords','usa_states','usa_friends','usa_bingo','usa_quiz_best','usa_habits','usa_habit_log','usa_sound','usa_story_done','usa_wrapped_done'];
+const KEYS = ['usa_start_date','usa_end_date','usa_end_time','usa_name','usa_custom_metrics','usa_bucket_list','usa_journal','usa_events','usa_celebrated','usa_challenges','usa_letter','usa_money','usa_rate','usa_pack','usa_theme','usa_badges','usa_coords','usa_states','usa_friends','usa_bingo','usa_quiz_best','usa_habits','usa_habit_log','usa_sound','usa_story_done','usa_wrapped_done','usa_gallery_meta'];
 
 const DEFAULT_START = '2026-08-25', DEFAULT_END = '2027-06-05';
 const DEFAULT_BUCKET = [
@@ -1111,14 +1142,14 @@ function saveSettings(){
 function resetDates(){ $('sStart').value=DEFAULT_START; $('sEnd').value=DEFAULT_END; $('sEndTime').value='00:00'; }
 async function exportData(){
   const data={app:'usa-tracker',v:4,at:new Date().toISOString()}; KEYS.forEach(k=>{ const v=S.get(k,null); if(v!==null) data[k]=v; });
-  try{ data.photos = await DB.all(); }catch(e){}
+  try{ data.photos = await DB.all(); data.gallery = await DB.all('gallery'); }catch(e){}
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); const a=document.createElement('a');
   a.href=URL.createObjectURL(blob); a.download=`usa-tracker-zaloha-${ymd(new Date())}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   toast('⬇️ Záloha stažena');
 }
 function importData(ev){
   const f=ev.target.files[0]; if(!f) return; const r=new FileReader();
-  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(d.app!=='usa-tracker') throw 0; KEYS.forEach(k=>{ if(k in d) S.set(k,d[k]); }); if(d.photos) Object.entries(d.photos).forEach(([k,v])=>DB.set(k,v).catch(()=>{})); toast('✓ Záloha nahrána'); setTimeout(()=>location.reload(),700); }catch(e){ toast('❌ Tohle není platná záloha'); } };
+  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(d.app!=='usa-tracker') throw 0; KEYS.forEach(k=>{ if(k in d) S.set(k,d[k]); }); if(d.photos) Object.entries(d.photos).forEach(([k,v])=>DB.set(k,v).catch(()=>{})); if(d.gallery) Object.entries(d.gallery).forEach(([k,v])=>DB.set(k,v,'gallery').catch(()=>{})); toast('✓ Záloha nahrána'); setTimeout(()=>location.reload(),700); }catch(e){ toast('❌ Tohle není platná záloha'); } };
   r.readAsText(f); ev.target.value='';
 }
 
@@ -1433,14 +1464,14 @@ Object.assign(cfg,{
 /* --- IndexedDB pro fotky --- */
 const DB = {
   p:null,
-  open(){ return this.p || (this.p = new Promise((res,rej)=>{ const r=indexedDB.open('usa-tracker',1); r.onupgradeneeded=()=>r.result.createObjectStore('photos'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); })); },
-  async tx(mode, fn){ const db=await this.open(); return new Promise((res,rej)=>{ const t=db.transaction('photos',mode), st=t.objectStore('photos'), r=fn(st); t.oncomplete=()=>res(r&&r.result); t.onerror=()=>rej(t.error); }); },
-  get(k){ return this.tx('readonly', st=>st.get(k)); },
-  set(k,v){ return this.tx('readwrite', st=>st.put(v,k)); },
-  del(k){ return this.tx('readwrite', st=>st.delete(k)); },
-  async all(){ const db=await this.open(); return new Promise((res,rej)=>{ const out={}, r=db.transaction('photos').objectStore('photos').openCursor(); r.onsuccess=()=>{ const c=r.result; if(c){ out[c.key]=c.value; c.continue(); } else res(out); }; r.onerror=()=>rej(r.error); }); }
+  open(){ return this.p || (this.p = new Promise((res,rej)=>{ const r=indexedDB.open('usa-tracker',2); r.onupgradeneeded=()=>{ const db=r.result; ['photos','gallery'].forEach(n=>{ if(!db.objectStoreNames.contains(n)) db.createObjectStore(n); }); }; r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); })); },
+  async tx(mode, fn, store='photos'){ const db=await this.open(); return new Promise((res,rej)=>{ const t=db.transaction(store,mode), st=t.objectStore(store), r=fn(st); t.oncomplete=()=>res(r&&r.result); t.onerror=()=>rej(t.error); }); },
+  get(k,store){ return this.tx('readonly', st=>st.get(k), store); },
+  set(k,v,store){ return this.tx('readwrite', st=>st.put(v,k), store); },
+  del(k,store){ return this.tx('readwrite', st=>st.delete(k), store); },
+  async all(store='photos'){ const db=await this.open(); return new Promise((res,rej)=>{ const out={}, r=db.transaction(store).objectStore(store).openCursor(); r.onsuccess=()=>{ const c=r.result; if(c){ out[c.key]=c.value; c.continue(); } else res(out); }; r.onerror=()=>rej(r.error); }); }
 };
-const photoCount = () => Object.values(cfg.journal).filter(j=>j.photo).length;
+const photoCount = () => Object.values(cfg.journal).filter(j=>j.photo).length + (cfg.gal?cfg.gal.length:0);
 
 /* --- 1+2. Deník: fotky + otázka dne (přepisuje původní funkce) --- */
 const PROMPTS = ["Co tě dnes nejvíc překvapilo?","Co bys řekl sobě před odletem do USA?","Za co jsi dnes vděčný?","Jaký byl nejvtipnější moment dne?","Co ti dnes chybělo z domova?","S kým jsi dnes mluvil nejvíc?","Co nového ses dnes naučil?","Jakou písničku si budeš s tímhle dnem pamatovat?","Co bys chtěl zítra udělat jinak?","Jaká věc v USA je lepší než doma?","Jaká věc je doma lepší než v USA?","Na co se těšíš tento týden?","Co tě dnes rozesmálo?","Jaké jídlo jsi dnes jedl a jaké bylo?","Co by tě před rokem šokovalo?","Komu bys dnes chtěl poděkovat?","Jaký moment bys chtěl zažít znovu?","Co nového jsi dnes zkusil?","Jaká věta v angličtině ti dnes utkvěla?","Jak se dnes cítíš a proč?"];
@@ -1468,13 +1499,14 @@ async function saveJournal(){
   const note=$('jNote').value.trim(), prev=cfg.journal[jKey]||{};
   let hasPhoto=!!prev.photo;
   try{ if(typeof jPhoto==='string'){ await DB.set(jKey,jPhoto); hasPhoto=true; } else if(jPhoto===null){ await DB.del(jKey); hasPhoto=false; } }catch(e){ toast('❌ Fotku se nepodařilo uložit'); }
+  try{ thumbCache.delete('j'+jKey); }catch(e){}
   if(!note && !jMood && !hasPhoto) delete cfg.journal[jKey]; else cfg.journal[jKey]={mood:jMood, note, photo:hasPhoto||undefined};
   S.set('usa_journal', cfg.journal); closeModal(); renderDaily(); toast('📓 Uloženo do deníku');
 }
 function deleteJournal(){ DB.del(jKey).catch(()=>{}); delete cfg.journal[jKey]; S.set('usa_journal', cfg.journal); closeModal(); renderDaily(); toast('🗑️ Zápis smazán'); }
 // fotky v kalendáři – přidá tečku
 const _renderCalendar = renderCalendar;
-renderCalendar = function(){ _renderCalendar(); document.querySelectorAll('#months .d[onclick]').forEach(el=>{ const k=el.getAttribute('onclick').match(/'(.+)'/)[1]; if(cfg.journal[k]&&cfg.journal[k].photo) el.classList.add('ph'); }); };
+renderCalendar = function(){ _renderCalendar(); document.querySelectorAll('#months .d[onclick]').forEach(el=>{ const k=el.getAttribute('onclick').match(/'(.+)'/)[1]; if((cfg.journal[k]&&cfg.journal[k].photo)||galDates().has(k)) el.classList.add('ph'); }); };
 
 /* --- 3. Všechny zápisy + hledání + export --- */
 function openEntries(){ $('jSearch').value=''; renderEntries(); openModal('entries'); }
@@ -1671,6 +1703,128 @@ function fireworks(){
 }
 
 quizIntro(); cvInit(); tipCalc();
+
+/* ================= V5: GALERIE + STROJ ČASU S FOTKAMI ================= */
+cfg.gal = S.json('usa_gallery_meta', []); // [{i:id, d:'YYYY-MM-DD'}]
+const galDates = () => new Set(cfg.gal.map(g=>g.d));
+function saveGalMeta(){ S.set('usa_gallery_meta', cfg.gal); }
+
+// čtení data pořízení z EXIF (JPEG)
+async function exifDate(file){
+  try{
+    const buf=await file.slice(0,262144).arrayBuffer(), v=new DataView(buf);
+    if(v.getUint16(0)!==0xFFD8) return null;
+    let o=2;
+    while(o<v.byteLength-4){
+      const m=v.getUint16(o);
+      if(m===0xFFE1 && v.getUint32(o+4)===0x45786966){
+        const t=o+10, le=v.getUint16(t)===0x4949, u16=p=>v.getUint16(p,le), u32=p=>v.getUint32(p,le);
+        const ifd=off=>{ const n=u16(t+off), tags={}; for(let i=0;i<n;i++){ const e=t+off+2+i*12; tags[u16(e)]={c:u32(e+4),p:e+8}; } return tags; };
+        const str=tg=>{ if(!tg) return null; const p=tg.c>4?t+u32(tg.p):tg.p; let x=''; for(let i=0;i<tg.c-1;i++) x+=String.fromCharCode(v.getUint8(p+i)); return x; };
+        const i0=ifd(u32(t+4)); let d=null;
+        if(i0[0x8769]){ const ex=ifd(u32(i0[0x8769].p)); d=str(ex[0x9003])||str(ex[0x9004]); }
+        d=d||str(i0[0x0132]);
+        const mm=d&&d.match(/(\d{4}):(\d\d):(\d\d)/); return mm?`${mm[1]}-${mm[2]}-${mm[3]}`:null;
+      }
+      if((m&0xFF00)!==0xFF00) break;
+      o+=2+v.getUint16(o+2);
+    }
+  }catch(e){}
+  return null;
+}
+function makeThumb(file, M=1000){
+  return new Promise((res,rej)=>{ const url=URL.createObjectURL(file), img=new Image();
+    img.onload=()=>{ const sc=Math.min(1,M/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',.8)); };
+    img.onerror=()=>{ URL.revokeObjectURL(url); rej(); }; img.src=url; });
+}
+async function importGallery(ev){
+  const files=[...ev.target.files]; ev.target.value=''; if(!files.length) return;
+  let ok=0, dup=0, bad=0, noDate=0; const have=new Set(cfg.gal.map(g=>g.i));
+  toast(`📥 Načítám ${files.length} ${pl(files.length,'fotku','fotky','fotek')}…`);
+  for(let n=0;n<files.length;n++){
+    const f=files[n], id=`g_${f.name}_${f.size}`;
+    if(have.has(id)){ dup++; continue; }
+    try{
+      let d=await exifDate(f); if(!d){ d=ymd(new Date(f.lastModified||Date.now())); noDate++; }
+      const src=await makeThumb(f); await DB.set(id,src,'gallery');
+      cfg.gal.push({i:id,d}); have.add(id); ok++;
+      if(n%10===9){ saveGalMeta(); toast(`📥 ${n+1}/${files.length}…`,1200); }
+    }catch(e){ bad++; }
+  }
+  saveGalMeta(); thumbCache.clear();
+  let msg=`✅ Přidáno ${ok} ${pl(ok,'fotka','fotky','fotek')}`; if(dup) msg+=` · ${dup} už tam bylo`; if(bad) msg+=` · ${bad} nejde otevřít`;
+  toast(msg,4000); if(noDate) setTimeout(()=>toast(`ℹ️ ${noDate} ${pl(noDate,'fotka nemá','fotky nemají','fotek nemá')} datum – dá se opravit po klepnutí na fotku`,4500),800);
+  if(ok) confetti(80);
+  renderCalendar(); jumpToLatestPhoto(); renderTimeMachine(); checkBadges();
+  if(openId==='gallery') openGallery();
+}
+
+// všechny fotky (galerie + deník) jako [{kind,id,d}]
+function allPhotos(){
+  const j=Object.keys(cfg.journal).filter(k=>cfg.journal[k].photo).map(k=>({kind:'j',id:k,d:k}));
+  return j.concat(cfg.gal.map(g=>({kind:'g',id:g.i,d:g.d})));
+}
+const thumbCache=new Map();
+async function photoSrc(p){ const key=p.kind+p.id; if(thumbCache.has(key)) return thumbCache.get(key); const src=await DB.get(p.id, p.kind==='g'?'gallery':'photos'); if(thumbCache.size>150) thumbCache.clear(); thumbCache.set(key,src); return src; }
+
+// stroj času – po dnech
+let tmTimer=null, tmReq=0, tmInit=false;
+function renderTimeMachine(){
+  const s=startD(), e=endD(), total=Math.max(1,daysBetween(s,e)), r=$('tmRange');
+  if(+r.max!==total){ r.max=total; }
+  if(!tmInit){ tmInit=true; r.value=Math.max(0,Math.min(total,daysBetween(s,new Date()))); }
+  const v=+r.value, d=new Date(s.getFullYear(),s.getMonth(),s.getDate()+v), now=new Date(), dd=daysBetween(now,d);
+  $('tmPct').textContent=`Den ${v+1} · ${Math.min(100,v/total*100).toFixed(1)} %`;
+  $('tmDate').textContent=d.toLocaleDateString('cs-CZ',{weekday:'short',day:'numeric',month:'long',year:'numeric'})+(dd===0?' · dnes!':dd>0?` · za ${dd} ${pl(dd,'den','dny','dní')}`:` · před ${-dd} ${pl(-dd,'dnem','dny','dny')}`);
+  tmPhotos(ymd(d));
+}
+async function tmPhotos(target){
+  const req=++tmReq, all=allPhotos(), box=$('tmPhotos');
+  if(!all.length){ $('tmPhLabel').textContent='📷 Fotky'; box.innerHTML='<div class="empty">Zatím tu nejsou fotky. Klepni na „📥 Fotky z galerie“ a vyber fotky z mobilu (klidně všechny najednou). Seřadí se podle data, kdy byly vyfocené.</div>'; return; }
+  const t=parseLocal(target);
+  let best=null, bestDiff=Infinity;
+  [...new Set(all.map(p=>p.d))].forEach(d=>{ const diff=Math.abs(daysBetween(t,parseLocal(d))); if(diff<bestDiff||(diff===bestDiff&&d<best)){ bestDiff=diff; best=d; } });
+  const list=all.filter(p=>p.d===best), bd=parseLocal(best), sign=daysBetween(t,bd);
+  $('tmPhLabel').textContent = bestDiff===0 ? `📷 Fotky z tohoto dne (${list.length})` : `📷 Nejbližší: ${bd.toLocaleDateString('cs-CZ',{day:'numeric',month:'long'})} (o ${bestDiff} ${pl(bestDiff,'den','dny','dní')} ${sign<0?'dřív':'později'})`;
+  box.innerHTML=list.map((p,i)=>`<img data-n="${i}" alt="" onclick="openLightbox('${p.kind}','${p.id.replace(/'/g,"\\'")}')">`).join('');
+  for(let i=0;i<list.length;i++){ let src; try{ src=await photoSrc(list[i]); }catch(e){} if(req!==tmReq) return; const img=box.querySelector(`img[data-n="${i}"]`); if(img&&src) img.src=src; }
+}
+function jumpToLatestPhoto(){ const s=startD(); const ds=allPhotos().map(p=>p.d).filter(d=>d>=ymd(s)).sort(); if(ds.length){ $('tmRange').value=Math.min(+$('tmRange').max,daysBetween(s,parseLocal(ds[ds.length-1]))); } }
+function tmToggle(){
+  if(tmTimer){ clearInterval(tmTimer); tmTimer=null; $('tmPlay').textContent='▶️ Přehrát rok'; return; }
+  const r=$('tmRange'); if(+r.value>=+r.max) r.value=0;
+  $('tmPlay').textContent='⏸️ Pauza';
+  tmTimer=setInterval(()=>{ if(+r.value>=Math.min(+r.max,daysBetween(startD(),new Date()))){ tmToggle(); return; } r.value=+r.value+1; renderTimeMachine(); },450);
+}
+
+// detail fotky
+let lb=null;
+async function openLightbox(kind,id){
+  lb={kind,id}; const p=kind==='g'?cfg.gal.find(g=>g.i===id):null, d=kind==='g'?(p&&p.d):id;
+  $('lbImg').src=''; $('lbTitle').textContent='📷 '+parseLocal(d).toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('lbDateBox').classList.toggle('hidden',kind!=='g'); $('lbDate').value=d; lb.d=d;
+  openModal('photo');
+  try{ $('lbImg').src=await photoSrc({kind,id}); }catch(e){}
+}
+function lbSetDate(){ const v=$('lbDate').value; if(!v||!lb) return; const g=cfg.gal.find(x=>x.i===lb.id); if(g){ g.d=v; lb.d=v; saveGalMeta(); $('lbTitle').textContent='📷 '+parseLocal(v).toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); renderCalendar(); renderTimeMachine(); toast('📅 Datum upraveno'); } }
+function lbOpenDay(){ const d=lb.d; closeModal(); openJournal(d); }
+async function lbDelete(){
+  if(!lb) return;
+  if(lb.kind==='g'){ await DB.del(lb.id,'gallery').catch(()=>{}); cfg.gal=cfg.gal.filter(g=>g.i!==lb.id); saveGalMeta(); }
+  else { await DB.del(lb.id).catch(()=>{}); if(cfg.journal[lb.id]){ delete cfg.journal[lb.id].photo; S.set('usa_journal',cfg.journal); } }
+  thumbCache.delete(lb.kind+lb.id); closeModal(); toast('🗑️ Fotka smazána'); renderCalendar(); renderTimeMachine();
+}
+
+// galerie – všechno podle měsíců
+async function openGallery(){
+  openModal('gallery'); const box=$('gallery'); const all=allPhotos().sort((a,b)=>b.d.localeCompare(a.d));
+  if(!all.length){ box.innerHTML='<div class="empty" style="grid-column:1/-1">Zatím žádné fotky 📷</div>'; return; }
+  let html='', lastM='';
+  all.forEach((p,i)=>{ const dt=parseLocal(p.d), m=MONTHS[dt.getMonth()]+' '+dt.getFullYear(); if(m!==lastM){ html+=`<div class="gmonth">${m}</div>`; lastM=m; } html+=`<img data-n="${i}" class="${p.kind==='j'?'j':''}" alt="" title="${fmtDate(dt)}" onclick="openLightbox('${p.kind}','${p.id.replace(/'/g,"\\'")}')">`; });
+  box.innerHTML=html;
+  const io2=new IntersectionObserver(es=>es.forEach(async en=>{ if(!en.isIntersecting) return; io2.unobserve(en.target); try{ en.target.src=await photoSrc(all[+en.target.dataset.n]); }catch(e){} }),{root:box.closest('.sheet'),rootMargin:'200px'});
+  box.querySelectorAll('img').forEach(im=>io2.observe(im));
+}
 
 /* ================= START ================= */
 S.set('usa_bucket_list', cfg.bucket); S.set('usa_pack', cfg.pack);

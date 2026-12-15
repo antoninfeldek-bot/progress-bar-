@@ -28,3 +28,8 @@ Všechna data jsou uložená jen v prohlížeči (localStorage).
 - 🎲 USA Bingo, 🧠 kvíz o USA (30 otázek), 📏 převodník jednotek, 💵 kalkulačka spropitného
 - 🔊 výslovnost slovíčka, 🔈 zvuky, 🎉 odpočet do víkendu, 25 odznaků
 - 🎆 tajný ohňostroj (klepni 5× na nadpis)
+
+### Nové ve v5
+- 📥 Import fotek z galerie mobilu (víc najednou, datum se čte z EXIF)
+- 🕰️ Stroj času po dnech: ukáže fotky z vybraného dne nebo z nejbližšího, ▶️ přehrání celého roku
+- 🖼️ Galerie podle měsíců, detail fotky s opravou data a mazáním, tečky u dnů s fotkou v kalendáři
