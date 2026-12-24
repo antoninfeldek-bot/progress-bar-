@@ -292,6 +292,16 @@ textarea{min-height:110px;resize:vertical}
 #impBox{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + var(--safe-bot));z-index:55;width:92%;max-width:440px;background:rgba(15,21,51,.97);border:1px solid var(--line2);border-radius:20px;padding:14px 16px;box-shadow:0 20px 50px -10px #000;display:none}
 #impBox.on{display:block;animation:up .3s}
 #impBox .bar{margin:10px 0 6px;height:10px}
+
+/* v8 */
+.toolsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+@media(min-width:620px){.toolsgrid{grid-template-columns:repeat(5,1fr)}}
+.tool{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 6px;font-size:.7rem;font-weight:700;color:#c8d0ee;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;line-height:1.2;transition:transform .12s}
+.tool span{font-size:1.6rem}
+.tool:active{transform:scale(.94)}
+body.lite *{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.lite .glow{display:none}
+@media print{body{background:#fff;color:#000}#stars,.glow,.nav,.modal,#toasts,#impBox,.actions,form,button{display:none!important}.card,.stat,.cmpc,.month,.item,.ms{background:#fff!important;border:1px solid #ccc!important;color:#000;box-shadow:none;backdrop-filter:none}.hero h1,.word{-webkit-text-fill-color:#000;color:#000}.sub,.dates,.cd span{color:#444!important}.wrap{padding:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -338,7 +348,7 @@ textarea{min-height:110px;resize:vertical}
     <div class="monthticks" id="monthTicks"></div>
     <div class="dates"><span>🛬 <b id="dStart">–</b></span><span>🏠 <b id="dEnd">–</b></span></div>
 
-    <div class="chip green wkchip" id="wkChip">🎉 Do víkendu…</div>
+    <div class="chip green wkchip" id="wkChip">🎉 Do víkendu…</div> <div class="chip amber wkchip hidden" id="pinChip" onclick="openTool('prefs')" style="cursor:pointer"></div>
     <div class="countdown">
       <div class="cd" id="cdD"><b>0</b><span>dní</span></div>
       <div class="cd" id="cdH"><b>0</b><span>hodin</span></div>
@@ -613,6 +623,14 @@ textarea{min-height:110px;resize:vertical}
     </section>
   </div>
 
+  <!-- TOOLS HUB -->
+  <section class="card mb" id="tools2">
+    <div class="row"><div><h2 class="sec">🧰 Nástroje & seznamy</h2><div class="sub">Všechno další na jednom místě. Klepni na dlaždici.</div></div><span class="chip" id="toolsCount">–</span></div>
+    <input id="gsIn" placeholder="🔍 Hledat v celé appce (deník, cíle, akce, seznamy…)" style="margin-top:12px" oninput="globalSearch(this.value)">
+    <div id="gsRes"></div>
+    <div class="toolsgrid" id="toolsGrid"></div>
+  </section>
+
   <!-- BADGES -->
   <section class="card mb" id="badgesSec">
     <div class="row"><div><h2 class="sec">🏅 Odznaky</h2><div class="sub">Sbírej je za deník, cíle, výzvy a další.</div></div><span class="chip amber" id="badgeCount">0/0</span></div>
@@ -634,7 +652,7 @@ textarea{min-height:110px;resize:vertical}
   <a href="#cal"><span>📅</span>Kalendář</a>
   <a href="#ev"><span>🎆</span>Akce</a>
   <a href="#bucket"><span>✅</span>Cíle</a>
-  <a href="#statesSec"><span>🗺️</span>Státy</a>
+  <a href="#tools2"><span>🧰</span>Nástroje</a>
   <a href="#fun"><span>🎲</span>Zábava</a>
   <a href="#badgesSec"><span>🏅</span>Odznaky</a>
 </nav>
@@ -724,6 +742,14 @@ textarea{min-height:110px;resize:vertical}
     <input id="jSearch" placeholder="🔍 Hledat v deníku…" style="margin-top:10px" oninput="renderEntries()">
     <div id="entries"></div>
     <button class="btn sm" style="margin-top:12px" onclick="exportJournalTxt()">⬇️ Stáhnout deník jako text</button>
+  </div>
+</div>
+<!-- TOOL -->
+<div class="modal" id="m-tool" onclick="bgClose(event)">
+  <div class="sheet">
+    <button class="x" onclick="closeModal()">✕</button>
+    <h3 id="toolTitle">Nástroj</h3>
+    <div id="toolBody"></div>
   </div>
 </div>
 <!-- PHOTO ACCESS -->
@@ -863,7 +889,7 @@ function celebrate(){ confetti(); const p=progress(); toast(p>=1?'🎉 JSI DOMA!
   function rs(){ c.width=innerWidth; c.height=innerHeight; st=Array.from({length:Math.min(140,innerWidth/6)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.3+.2,s:Math.random()*.25+.05,t:Math.random()*6})); }
   rs(); addEventListener('resize', rs);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function f(){ x.clearRect(0,0,c.width,c.height); st.forEach(s=>{ s.t+=.02; if(!still){ s.y-=s.s; if(s.y<0){s.y=c.height;s.x=Math.random()*c.width;} } x.globalAlpha=.35+.35*Math.sin(s.t); x.fillStyle='#fff'; x.beginPath(); x.arc(s.x,s.y,s.r,0,7); x.fill(); }); requestAnimationFrame(f); }
+  function f(){ if(window.LITE){ setTimeout(()=>requestAnimationFrame(f),500); return; } x.clearRect(0,0,c.width,c.height); st.forEach(s=>{ s.t+=.02; if(!still){ s.y-=s.s; if(s.y<0){s.y=c.height;s.x=Math.random()*c.width;} } x.globalAlpha=.35+.35*Math.sin(s.t); x.fillStyle='#fff'; x.beginPath(); x.arc(s.x,s.y,s.r,0,7); x.fill(); }); requestAnimationFrame(f); }
   f();
 })();
 
@@ -1171,7 +1197,7 @@ function saveSettings(){
 }
 function resetDates(){ $('sStart').value=DEFAULT_START; $('sEnd').value=DEFAULT_END; $('sEndTime').value='00:00'; }
 async function exportData(){
-  const data={app:'usa-tracker',v:4,at:new Date().toISOString()}; KEYS.forEach(k=>{ const v=S.get(k,null); if(v!==null) data[k]=v; });
+  const data={app:'usa-tracker',v:4,at:new Date().toISOString()}; KEYS.forEach(k=>{ const v=S.get(k,null); if(v!==null) data[k]=v; }); try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k.startsWith('usa_')&&!(k in data)) data[k]=localStorage.getItem(k); } }catch(e){}
   try{ data.photos = await DB.all(); }catch(e){}
   if(cfg.gal.length<=400){ try{ const g=await DB.all('gallery'), out={}; for(const [k,v] of Object.entries(g)) out[k]= v instanceof Blob ? await new Promise(r=>{ const fr=new FileReader(); fr.onload=()=>r(fr.result); fr.readAsDataURL(v); }) : v; data.gallery=out; }catch(e){} }
   else toast('ℹ️ Fotky z galerie se nezálohují (je jich moc). Originály máš v mobilu.',4000);
@@ -1181,7 +1207,7 @@ async function exportData(){
 }
 function importData(ev){
   const f=ev.target.files[0]; if(!f) return; const r=new FileReader();
-  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(d.app!=='usa-tracker') throw 0; KEYS.forEach(k=>{ if(k in d) S.set(k,d[k]); }); if(d.photos) Object.entries(d.photos).forEach(([k,v])=>DB.set(k,v).catch(()=>{})); if(d.gallery) Object.entries(d.gallery).forEach(([k,v])=>DB.set(k,v,'gallery').catch(()=>{})); toast('✓ Záloha nahrána'); setTimeout(()=>location.reload(),700); }catch(e){ toast('❌ Tohle není platná záloha'); } };
+  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(d.app!=='usa-tracker') throw 0; Object.keys(d).forEach(k=>{ if(k.startsWith('usa_')) S.set(k,d[k]); }); if(d.photos) Object.entries(d.photos).forEach(([k,v])=>DB.set(k,v).catch(()=>{})); if(d.gallery) Object.entries(d.gallery).forEach(([k,v])=>DB.set(k,v,'gallery').catch(()=>{})); toast('✓ Záloha nahrána'); setTimeout(()=>location.reload(),700); }catch(e){ toast('❌ Tohle není platná záloha'); } };
   r.readAsText(f); ev.target.value='';
 }
 
@@ -1241,7 +1267,7 @@ async function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); await 
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* ================= NAV highlight ================= */
-const secs=['home','cal','ev','bucket','statesSec','fun','badgesSec'].map(id=>$(id));
+const secs=['home','cal','ev','bucket','tools2','fun','badgesSec'].map(id=>$(id));
 const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); } }); },{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s=>io.observe(s));
 
@@ -1417,7 +1443,8 @@ function badgeDefs(){
     ['🚗','Cestovatel','5 států',statesVisited()>=5],['🛣️','Road trip','15 států',statesVisited()>=15],
     ['📷','Fotograf','10 fotek v deníku',photoCount()>=10],['🤝','Parta','5 kamarádů',cfg.friends.length>=5],
     ['🎲','BINGO!','první bingo',bingoLines().length>=1],['🧠','Kvízový mistr','10/10 v kvízu',(+S.get('usa_quiz_best','0'))>=10],
-    ['📆','Disciplína','50× návyk splněn',habitTotal()>=50]
+    ['📆','Disciplína','50× návyk splněn',habitTotal()>=50],
+    ['🧰','Kutil','10 různých nástrojů',S.json('usa_x_used',[]).length>=10]
   ].map(([ic,n,d,ok])=>({id:n,ic,n,d,ok}));
 }
 function checkBadges(){
@@ -1963,6 +1990,260 @@ async function tmPhotos(target){
   box.innerHTML=list.map((p,i)=>`<img data-n="${i}" alt="" onclick="openLightbox('${p.kind}','${p.id.replace(/'/g,"\\'")}')">`).join('')+(full.length>40?`<div class="empty" style="min-width:120px;align-self:center">+${full.length-40} dalších v Galerii</div>`:'');
   for(let i=0;i<list.length;i++){ let src; try{ src=await photoSrc(list[i]); }catch(e){} if(req!==tmReq) return; const img=box.querySelector(`img[data-n="${i}"]`); if(img&&src) img.src=src; }
 }
+
+/* ================= V8: 50 NOVÝCH VĚCÍ (rozcestník 🧰) ================= */
+const LS = { get:(k,d)=>S.json('usa_x_'+k,d), set:(k,v)=>S.set('usa_x_'+k,JSON.stringify(v)) };
+let toolTimer=null, curTool=null;
+const _closeModal = closeModal;
+closeModal = function(){ clearInterval(toolTimer); toolTimer=null; curTool=null; _closeModal(); };
+const todayK = () => ymd(new Date());
+const num = v => { const n=parseFloat(String(v).replace(',','.')); return isNaN(n)?0:n; };
+
+/* ---------- 1–14: seznamy (jeden společný engine) ---------- */
+const LISTS = {
+  trips:   {ic:'🗺️', t:'Plánovač výletů', f:[['name','Kam'],['date','Kdy','date'],['note','Poznámka']], check:'Byl jsem tam', sort:'date'},
+  gifts:   {ic:'🎁', t:'Dárky domů', f:[['who','Pro koho'],['what','Co'],['price','Cena $','number']], check:'Koupeno', sum:'price'},
+  watch:   {ic:'🎬', t:'Filmy & seriály', f:[['name','Název'],['rate','Hodnocení','stars']], check:'Viděno'},
+  foods:   {ic:'🍔', t:'Jídla k ochutnání', f:[['name','Jídlo'],['rate','Jak chutnalo','stars']], check:'Ochutnáno'},
+  songs:   {ic:'🎵', t:'Písničky roku', f:[['name','Písnička'],['artist','Interpret'],['why','Proč / kdy']]},
+  quotes:  {ic:'💬', t:'Hlášky kamarádů', f:[['text','Hláška'],['who','Kdo to řekl']]},
+  hw:      {ic:'📚', t:'Úkoly do školy', f:[['name','Úkol'],['subj','Předmět'],['date','Do kdy','date']], check:'Hotovo', sort:'date', due:true},
+  grades:  {ic:'🅰️', t:'Známky', f:[['subj','Předmět'],['grade','Body / %','number'],['note','Za co']], avg:'grade'},
+  after:   {ic:'🏠', t:'Po návratu chci', f:[['name','Co chci udělat']], check:'Splněno'},
+  miss:    {ic:'🥟', t:'Co mi chybí z domova', f:[['name','Co mi chybí']]},
+  learned: {ic:'💡', t:'Co jsem se naučil', f:[['name','Poznatek'],['date','Kdy','date']], sort:'date'},
+  vocab:   {ic:'🔤', t:'Moje slovíčka', f:[['word','Anglicky'],['mean','Česky']]},
+  iou:     {ic:'🤝', t:'Kdo komu dluží', f:[['who','Kdo'],['amt','Kolik $ (+ dluží mně, − dlužím já)','number'],['why','Za co']], check:'Vyrovnáno', iou:true},
+  contacts:{ic:'📞', t:'Důležité kontakty', f:[['name','Jméno'],['phone','Telefon','tel'],['note','Poznámka']], seed:[{id:1,name:'Tísňová linka (USA)',phone:'911',note:'Policie, hasiči, záchranka'}]},
+};
+function listData(id){ const L=LISTS[id]; return LS.get('list_'+id, L.seed?L.seed.slice():[]); }
+function listSave(id,d){ LS.set('list_'+id,d); }
+function stars(n){ return '★'.repeat(n||0)+'☆'.repeat(5-(n||0)); }
+function renderList(id){
+  const L=LISTS[id]; let d=listData(id);
+  if(L.sort) d=[...d].sort((a,b)=>(a.done?1:0)-(b.done?1:0)||String(a[L.sort]||'9').localeCompare(String(b[L.sort]||'9')));
+  const inputs=L.f.map(([k,lab,ty])=> ty==='stars' ? `<select id="lf_${k}"><option value="0">${esc(lab)}</option>${[5,4,3,2,1].map(n=>`<option value="${n}">${stars(n)}</option>`).join('')}</select>` : `<input id="lf_${k}" placeholder="${esc(lab)}" ${ty==='date'?'type="date"':ty==='number'?'type="number" step="any" inputmode="decimal"':ty==='tel'?'type="tel"':''} maxlength="120">`).join('');
+  let summary='';
+  if(L.sum){ const tot=d.reduce((a,x)=>a+num(x[L.sum]),0), b=d.filter(x=>x.done).length; summary=`${b}/${d.length} koupeno · celkem $${tot.toFixed(2)} (${fmtNum(tot*cfg.rate)} Kč)`; }
+  else if(L.avg){ const v=d.map(x=>num(x[L.avg])).filter(x=>x>0); summary=v.length?`Průměr: ${(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1)} · ${v.length} ${pl(v.length,'známka','známky','známek')}`:'Zatím žádné známky'; }
+  else if(L.iou){ const open=d.filter(x=>!x.done), me=open.filter(x=>num(x.amt)>0).reduce((a,x)=>a+num(x.amt),0), my=open.filter(x=>num(x.amt)<0).reduce((a,x)=>a-num(x.amt),0); summary=`Dluží mně $${me.toFixed(2)} · dlužím já $${my.toFixed(2)}`; }
+  else if(L.check){ const b=d.filter(x=>x.done).length; summary=`${b}/${d.length} ${L.check.toLowerCase()}`; }
+  else summary=`${d.length} ${pl(d.length,'položka','položky','položek')}`;
+  const tk=todayK();
+  const row=x=>{
+    const main=L.f.map(([k,lab,ty],i)=>{ const v=x[k]; if(v===undefined||v===''||v===0&&ty==='stars') return ''; if(ty==='stars') return `<span style="color:var(--amber)">${stars(+v)}</span>`; if(ty==='date') return `<span class="chip ${L.due&&!x.done&&v<tk?'red':''}">${fmtDate(parseLocal(v))}</span>`; if(ty==='tel') return `<a href="tel:${esc(String(v).replace(/[^\d+]/g,''))}" style="color:#9fd0ff">📞 ${esc(v)}</a>`; if(ty==='number'&&L.sum) return `$${num(v).toFixed(2)}`; if(L.iou&&k==='amt') return `<b style="color:${num(v)>=0?'var(--green)':'var(--red)'}">${num(v)>=0?'+':''}$${num(v).toFixed(2)}</b>`; return i===0?`<b>${esc(v)}</b>`:`<span class="sub" style="margin:0">${esc(v)}</span>`; }).filter(Boolean).join(' · ');
+    return `<div class="item ${x.done?'done':''}">${L.check?`<button class="check" onclick="listToggle('${id}',${x.id})" aria-label="${esc(L.check)}">${x.done?'✓':''}</button>`:''}<div class="grow" style="text-decoration:none">${main}</div><button class="del" onclick="listDel('${id}',${x.id})">✕</button></div>`;
+  };
+  return `<div class="sub">${summary}</div><form class="form" onsubmit="listAdd(event,'${id}')" style="grid-template-columns:1fr">${inputs}<button class="btn primary" type="submit">＋ Přidat</button></form>${d.length?d.map(row).join(''):'<div class="empty">Zatím prázdné ✨</div>'}`;
+}
+function listAdd(ev,id){ ev.preventDefault(); const L=LISTS[id], it={id:Date.now()}; L.f.forEach(([k,,ty])=>{ const v=$('lf_'+k).value.trim(); if(v) it[k]= ty==='stars'?+v:v; }); if(!it[L.f[0][0]]) return toast('Vyplň aspoň první políčko ✍️'); const d=listData(id); d.push(it); listSave(id,d); refreshTool(); sfx('pop'); }
+function listToggle(id,x){ const d=listData(id).map(i=>i.id===x?{...i,done:!i.done}:i); listSave(id,d); if(d.find(i=>i.id===x).done) confetti(50); refreshTool(); }
+function listDel(id,x){ listSave(id,listData(id).filter(i=>i.id!==x)); refreshTool(); }
+
+/* ---------- 15–19: denní záznamy ---------- */
+const LOGS = {
+  practice:{ic:'🎺', t:'Trénink na nástroj', unit:'min', steps:[5,15,30], goal:30},
+  sleep:   {ic:'😴', t:'Spánek', unit:'h', steps:[0.5,1], goal:8, set:true},
+  water:   {ic:'💧', t:'Voda', unit:'skl.', steps:[1], goal:8},
+  sport:   {ic:'🏃', t:'Sport', unit:'min', steps:[10,30], goal:30},
+  steps:   {ic:'👟', t:'Kroky', unit:'kroků', steps:[1000,5000], goal:8000, set:true},
+};
+function logData(id){ return LS.get('log_'+id,{}); }
+function renderLog(id){
+  const L=LOGS[id], d=logData(id), tk=todayK(), v=d[tk]||0, days=[];
+  for(let i=6;i>=0;i--){ const dt=new Date(); dt.setDate(dt.getDate()-i); days.push([dt,d[ymd(dt)]||0]); }
+  const max=Math.max(L.goal,...days.map(x=>x[1])), vals=Object.values(d).filter(x=>x>0), avg=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;
+  return `<div style="text-align:center;margin-top:10px"><div class="pct">${v.toLocaleString('cs-CZ')}<small> ${L.unit}</small></div><div class="sub">dnes · cíl ${L.goal.toLocaleString('cs-CZ')} ${L.unit}</div></div>
+  <div class="bar" style="margin-top:10px"><i style="width:${Math.min(100,v/L.goal*100)}%"></i></div>
+  <div class="row" style="justify-content:center;margin-top:12px;gap:6px">${L.steps.map(s=>`<button class="btn sm" onclick="logAdd('${id}',${-s})">−${s}</button>`).join('')}${L.steps.map(s=>`<button class="btn sm primary" onclick="logAdd('${id}',${s})">+${s}</button>`).join('')}</div>
+  ${L.set?`<form class="form" onsubmit="logSet(event,'${id}')" style="grid-template-columns:1fr auto"><input id="logVal" type="number" step="any" inputmode="decimal" placeholder="Zadat přesně (${L.unit})"><button class="btn" type="submit">Uložit</button></form>`:''}
+  <div style="display:flex;gap:6px;align-items:flex-end;height:110px;margin-top:16px">${days.map(([dt,x])=>`<div style="flex:1;text-align:center"><div style="height:${Math.max(4,x/max*80)}px;border-radius:8px;background:${x>=L.goal?'var(--green)':x>0?'var(--indigo)':'rgba(255,255,255,.1)'}"></div><div class="sub" style="font-size:.62rem">${['Ne','Po','Út','St','Čt','Pá','So'][dt.getDay()]}</div></div>`).join('')}</div>
+  <div class="sub" style="text-align:center">Průměr: ${avg.toLocaleString('cs-CZ',{maximumFractionDigits:1})} ${L.unit} · splněný cíl ${vals.filter(x=>x>=L.goal).length}×</div>`;
+}
+function logAdd(id,s){ const d=logData(id), k=todayK(); const before=d[k]||0; d[k]=Math.max(0,Math.round((before+s)*100)/100); LS.set('log_'+id,d); if(before<LOGS[id].goal&&d[k]>=LOGS[id].goal){ confetti(90); toast('🎯 Denní cíl splněn!'); } else sfx('tick'); refreshTool(); }
+function logSet(ev,id){ ev.preventDefault(); const v=num($('logVal').value); const d=logData(id); d[todayK()]=Math.max(0,v); LS.set('log_'+id,d); refreshTool(); }
+
+/* ---------- 20: vděčnost ---------- */
+function renderGrat(){ const d=LS.get('grat',{}), t=d[todayK()]||['','',''];
+  const past=Object.keys(d).filter(k=>k!==todayK()).sort().reverse().slice(0,5);
+  return `<div class="sub">3 věci, za které jsem dnes vděčný:</div>${[0,1,2].map(i=>`<input id="gr${i}" value="${esc(t[i]||'')}" placeholder="${i+1}." style="margin-top:8px" oninput="saveGrat()">`).join('')}
+  ${past.map(k=>`<div class="jitem"><b>${fmtDate(parseLocal(k))}</b>${d[k].filter(Boolean).map(esc).join(' · ')}</div>`).join('')}`; }
+function saveGrat(){ const d=LS.get('grat',{}); const v=[0,1,2].map(i=>$('gr'+i).value.trim()); if(v.some(Boolean)) d[todayK()]=v; else delete d[todayK()]; LS.set('grat',d); }
+
+/* ---------- 21: rozvrh hodin ---------- */
+function renderTT(){ const tt=LS.get('tt',Array.from({length:8},()=>({s:'',r:'',t:''}))), now=new Date(), mins=now.getHours()*60+now.getMinutes();
+  const cur=tt.findIndex(p=>{ const m=p.t.match(/(\d{1,2}):(\d\d)\s*[-–]\s*(\d{1,2}):(\d\d)/); return m && mins>=+m[1]*60+ +m[2] && mins<+m[3]*60+ +m[4]; });
+  return `<div class="sub">${cur>=0?`🔔 Teď: <b>${esc(tt[cur].s||(cur+1)+'. hodina')}</b>${tt[cur].r?' · '+esc(tt[cur].r):''}`:'Čas piš jako 8:00-8:50'}</div>`+tt.map((p,i)=>`<div class="grid" style="grid-template-columns:28px 1.4fr 1fr 1.2fr;gap:6px;margin-top:6px;align-items:center${i===cur?';outline:2px solid var(--amber);border-radius:12px':''}"><b>${i+1}.</b><input value="${esc(p.s)}" placeholder="Předmět" oninput="ttSet(${i},'s',this.value)"><input value="${esc(p.r)}" placeholder="Učebna" oninput="ttSet(${i},'r',this.value)"><input value="${esc(p.t)}" placeholder="8:00-8:50" oninput="ttSet(${i},'t',this.value)"></div>`).join(''); }
+function ttSet(i,k,v){ const tt=LS.get('tt',Array.from({length:8},()=>({s:'',r:'',t:''}))); tt[i][k]=v; LS.set('tt',tt); }
+
+/* ---------- 22: kartičky z mých slovíček, 23: kvíz slangu ---------- */
+let fc={i:0,show:false};
+function renderFlash(){ const d=listData('vocab'); if(!d.length) return `<div class="empty">Nejdřív si přidej slovíčka v „🔤 Moje slovíčka“.</div><button class="btn primary" style="width:100%" onclick="openTool('vocab')">Otevřít slovíčka</button>`;
+  const w=d[fc.i%d.length]; return `<div class="sub">Kartička ${fc.i%d.length+1}/${d.length}</div><div onclick="fc.show=!fc.show;refreshTool()" style="cursor:pointer;margin-top:12px;min-height:160px;border-radius:20px;background:var(--grad);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px"><div style="font-size:1.8rem;font-weight:900">${esc(w.word)}</div><div style="margin-top:8px;font-size:1.1rem;${fc.show?'':'opacity:.0'}">${esc(w.mean||'')}</div><div class="sub" style="color:#fff;margin-top:10px">${fc.show?'':'klepni pro překlad'}</div></div><div class="row" style="margin-top:12px"><button class="btn" onclick="fc.i=Math.floor(Math.random()*1e6);fc.show=false;refreshTool()">🔀 Náhodně</button><button class="btn primary" onclick="fc.i++;fc.show=false;refreshTool()">Další ➜</button></div>`; }
+let sq=null;
+function renderSlang(){ if(!sq){ const idx=[...WORDS.keys()].sort(()=>Math.random()-.5).slice(0,4); sq={idx,ok:idx[0],score:sq?sq.score:0,n:sq?sq.n:0,ans:null}; sq.idx.sort(()=>Math.random()-.5); }
+  return `<div class="sub">Skóre ${sq.score}/${sq.n}</div><div class="chal">Co znamená: „${esc(WORDS[sq.ok][1])}“?</div>`+sq.idx.map(i=>`<button class="qopt ${sq.ans!==null?(i===sq.ok?'ok':i===sq.ans?'bad':''):''}" onclick="slangAns(${i})">${esc(WORDS[i][0])}</button>`).join('')+(sq.ans!==null?`<div class="ex" style="margin-top:10px">„${esc(WORDS[sq.ok][2])}“</div><button class="btn primary" style="width:100%;margin-top:10px" onclick="slangNext()">Další ➜</button>`:''); }
+function slangAns(i){ if(sq.ans!==null) return; sq.ans=i; sq.n++; if(i===sq.ok){ sq.score++; sfx('pop'); } else sfx('bad'); refreshTool(); }
+function slangNext(){ const s=sq.score,n=sq.n; sq=null; renderSlang(); sq.score=s; sq.n=n; refreshTool(); }
+
+/* ---------- 24–26: hádanka, fakt, vtip dne ---------- */
+const RIDDLES=[["Čím víc z ní bereš, tím je větší. Co je to?","Díra"],["Má zuby, ale nekouše.","Hřeben"],["Co je vždycky před tebou, ale nikdy to nevidíš?","Budoucnost"],["Má krk, ale nemá hlavu.","Láhev"],["Co se láme, i když na to nesáhneš?","Slib"],["Čím víc schne, tím je mokřejší.","Ručník"],["Má klíče, ale neotevře žádné dveře.","Klavír"],["Co patří tobě, ale ostatní to používají víc než ty?","Tvoje jméno"],["Má oko, ale nevidí.","Jehla"],["Co jde nahoru i dolů, ale nehne se z místa?","Schody"],["Čím víc jich je, tím méně vidíš.","Tma"],["Má ruce, ale netleská.","Hodiny"]];
+const FACTS=["USA má 50 států a hlavní město je Washington, D.C.","Aljašku koupily USA od Ruska v roce 1867.","Nejvyšší hora USA je Denali na Aljašce (asi 6 190 m).","Texas byl v letech 1836–1845 samostatnou republikou.","Yellowstone (1872) je považovaný za první národní park na světě.","Havaj se stala 50. státem v roce 1959.","13 pruhů na vlajce připomíná 13 původních kolonií.","Golden Gate Bridge v San Franciscu byl otevřen v roce 1937.","Grand Canyon je místy hluboký zhruba 1,8 km.","Na Mount Rushmore jsou vytesané tváře 4 prezidentů.","Den díkůvzdání se slaví 4. čtvrtek v listopadu.","Socha svobody byla dárkem od Francie a odhalena byla v roce 1886.","Ve Spojených státech je 6 časových pásem (včetně Aljašky a Havaje).","Řeky Mississippi a Missouri tvoří jeden z nejdelších říčních systémů světa."];
+const JOKES=["Proč si počítač vzal svetr? Protože měl otevřená okna. 🪟","Jak se říká medvědovi bez zubů? Gumový medvídek. 🐻","Proč nehrají ryby basketbal? Bojí se sítě. 🐟","Co dělá kostlivec na večírku? Nic, nemá s kým (no body). 💀","Proč šel rajče na zápas pozdě? Muselo se nejdřív zčervenat. 🍅","Jak se jmenuje dinosaurus, co pořád spí? Dino-chrápus. 🦕","Proč učitel nosí sluneční brýle? Protože má tak chytré žáky. 😎","Co řekl oceán pláži? Nic, jen zamával. 🌊","Proč je kalendář vždycky ve stresu? Má sečtené dny. 📅","Jak poznáš, že je slon v ledničce? Podle stop v másle. 🐘"];
+let rShow=false;
+function renderDaily3(kind){ const i=dayIndex(); if(kind==='riddle'){ const r=RIDDLES[i%RIDDLES.length]; return `<div class="chal">${esc(r[0])}</div><button class="btn primary" onclick="rShow=!rShow;refreshTool()">${rShow?'Skrýt':'👀 Ukázat odpověď'}</button>${rShow?`<div class="word" style="margin-top:12px">${esc(r[1])}</div>`:''}`; }
+  const arr=kind==='fact'?FACTS:JOKES, off=LS.get('shift_'+kind,0); return `<div class="chal" style="font-size:1.1rem">${esc(arr[(i+off)%arr.length])}</div><button class="btn" onclick="LS.set('shift_${kind}',${off+1});refreshTool()">Další ➜</button>`; }
+
+/* ---------- 27: vlastní odpočty (živě) ---------- */
+function renderCD(){ const d=LS.get('cds',[]).sort((a,b)=>a.at-b.at), now=Date.now();
+  const f=ms=>{ if(ms<=0) return '🎉 Už je to tady!'; const s=Math.floor(ms/1000); return `${Math.floor(s/86400)} d ${String(Math.floor(s%86400/3600)).padStart(2,'0')}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; };
+  return `<form class="form" onsubmit="cdAdd(event)" style="grid-template-columns:1fr 1fr"><input id="cdxName" placeholder="Na co čekám" required maxlength="40" style="grid-column:1/-1"><input id="cdxDate" type="date" required><input id="cdxTime" type="time" value="00:00"><button class="btn primary" type="submit" style="grid-column:1/-1">＋ Přidat odpočet</button></form>`+(d.length?d.map(c=>`<div class="item"><div class="grow"><b>${esc(c.n)}</b><div class="pct" style="font-size:1.4rem">${f(c.at-now)}</div></div><button class="del" onclick="cdDel(${c.id})">✕</button></div>`).join(''):'<div class="empty">Přidej si odpočet třeba na Prom nebo koncert ⏳</div>'); }
+function cdAdd(ev){ ev.preventDefault(); const d=LS.get('cds',[]); d.push({id:Date.now(),n:$('cdxName').value.trim(),at:parseLocal($('cdxDate').value,$('cdxTime').value||'00:00').getTime()}); LS.set('cds',d); refreshTool(); }
+function cdDel(id){ LS.set('cds',LS.get('cds',[]).filter(c=>c.id!==id)); refreshTool(); }
+
+/* ---------- 28: světové hodiny ---------- */
+const ZONES=[['Europe/Prague','🇨🇿 Praha'],['America/New_York','🗽 New York'],['America/Chicago','🌾 Chicago / Texas'],['America/Denver','⛰️ Denver'],['America/Los_Angeles','🌴 Los Angeles'],['America/Anchorage','🏔️ Aljaška'],['Pacific/Honolulu','🌺 Havaj'],['Europe/London','🇬🇧 Londýn'],['Asia/Tokyo','🇯🇵 Tokio'],['Australia/Sydney','🇦🇺 Sydney']];
+function renderWC(){ const sel=LS.get('wc',['Europe/Prague','America/New_York','America/Los_Angeles']), now=new Date();
+  return sel.map(z=>{ let t='--:--'; try{ t=now.toLocaleTimeString('cs-CZ',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit'}); }catch(e){} const n=(ZONES.find(x=>x[0]===z)||[z,z])[1]; return `<div class="item"><div class="grow">${n}</div><b class="pct" style="font-size:1.3rem">${t}</b><button class="del" onclick="wcDel('${z}')">✕</button></div>`; }).join('')+`<select style="margin-top:10px" onchange="wcAdd(this.value)"><option value="">＋ Přidat město…</option>${ZONES.filter(z=>!sel.includes(z[0])).map(z=>`<option value="${z[0]}">${z[1]}</option>`).join('')}</select>`; }
+function wcAdd(z){ if(!z) return; const s=LS.get('wc',['Europe/Prague','America/New_York','America/Los_Angeles']); s.push(z); LS.set('wc',s); refreshTool(); }
+function wcDel(z){ LS.set('wc',LS.get('wc',['Europe/Prague','America/New_York','America/Los_Angeles']).filter(x=>x!==z)); refreshTool(); }
+
+/* ---------- 29–31: datum, daň, velikosti ---------- */
+function renderDate(){ return `<div class="sub">V USA se píše nejdřív měsíc: 03/04 = 4. března!</div><label class="l" style="margin-top:12px">🇺🇸 Americké datum (MM/DD/YYYY)</label><input id="usD" placeholder="03/04/2027" oninput="dateConv('us')"><label class="l" style="margin-top:10px">🇨🇿 České datum (D. M. RRRR)</label><input id="czD" placeholder="4. 3. 2027" oninput="dateConv('cz')"><div class="word" id="dRes" style="margin-top:12px"></div>`; }
+function dateConv(from){ const v=$(from==='us'?'usD':'czD').value, m=from==='us'?v.match(/^(\d{1,2})\/(\d{1,2})\/?(\d{2,4})?$/):v.match(/^(\d{1,2})\.\s*(\d{1,2})\.?\s*(\d{2,4})?$/); if(!m){ $('dRes').textContent=''; return; }
+  const mo=from==='us'?+m[1]:+m[2], da=from==='us'?+m[2]:+m[1], y=m[3]?(m[3].length===2?2000+ +m[3]:+m[3]):new Date().getFullYear(); const d=new Date(y,mo-1,da); if(d.getMonth()!==mo-1){ $('dRes').textContent='Takové datum neexistuje'; return; }
+  if(from==='us') $('czD').value=`${da}. ${mo}. ${y}`; else $('usD').value=`${String(mo).padStart(2,'0')}/${String(da).padStart(2,'0')}/${y}`;
+  $('dRes').textContent=d.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }
+function renderTax(){ return `<div class="sub">V USA se daň připočítává až u pokladny. Sazba se liší podle státu a města.</div><div class="grid" style="grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><div><label class="l">Cena na cedulce ($)</label><input id="txP" type="number" step="0.01" inputmode="decimal" placeholder="19.99" oninput="taxCalc()"></div><div><label class="l">Daň (%)</label><input id="txR" type="number" step="0.01" value="${LS.get('taxr',8.25)}" inputmode="decimal" oninput="LS.set('taxr',num(this.value));taxCalc()"></div></div><div class="tipres"><div class="stat"><b id="txT">$0</b><span>daň</span></div><div class="stat"><b id="txS">$0</b><span>zaplatíš</span></div><div class="stat"><b id="txK">0 Kč</b><span>v korunách</span></div></div>`; }
+function taxCalc(){ const p=num($('txP').value), r=num($('txR').value), t=p*r/100; $('txT').textContent='$'+t.toFixed(2); $('txS').textContent='$'+(p+t).toFixed(2); $('txK').textContent=fmtNum((p+t)*cfg.rate)+' Kč'; }
+function renderSizes(){ return `<div class="sub">Přibližné převody – vždy si to zkus!</div><label class="l" style="margin-top:10px">👟 Boty US</label><div class="grid" style="grid-template-columns:1fr 1fr;gap:8px"><input id="shU" type="number" step="0.5" placeholder="9" oninput="sizeCalc()"><select id="shG" onchange="sizeCalc()"><option value="m">pánské</option><option value="w">dámské</option></select></div><label class="l" style="margin-top:10px">👖 Pas kalhot (palce)</label><input id="waU" type="number" placeholder="32" oninput="sizeCalc()"><label class="l" style="margin-top:10px">📏 Výška (stopy a palce)</label><div class="grid" style="grid-template-columns:1fr 1fr;gap:8px"><input id="hfU" type="number" placeholder="5 ft" oninput="sizeCalc()"><input id="hiU" type="number" placeholder="10 in" oninput="sizeCalc()"></div><div class="box" id="szRes">Zadej čísla ⬆️</div>`; }
+function sizeCalc(){ const out=[], s=num($('shU').value), w=num($('waU').value), hf=num($('hfU').value), hi=num($('hiU').value);
+  if(s) out.push(`👟 EU ${($('shG').value==='m'?s+33:s+30.5).toLocaleString('cs-CZ')} (přibližně)`); if(w) out.push(`👖 pas ${Math.round(w*2.54)} cm`); if(hf||hi) out.push(`📏 ${Math.round((hf*12+hi)*2.54)} cm`);
+  $('szRes').innerHTML=out.length?out.join('<br>'):'Zadej čísla ⬆️'; }
+
+/* ---------- 32: náhodná aktivita, 50: nápady do bucket listu ---------- */
+const ACTS=["Upeč s host family americké cookies 🍪","Zajdi na místní high school zápas 🏈","Udělej si piknik v parku 🧺","Zahraj si s kamarády bowling 🎳","Prozkoumej nejbližší thrift store 👕","Natoč krátké video o svém týdnu 🎥","Zkus nový fast food, kde jsi ještě nebyl 🌮","Jdi na východ slunce 🌅","Uspořádej filmový večer s popcornem 🍿","Zajdi do knihovny a vyber si anglickou knihu 📚","Zahraj si deskovku s host family 🎲","Projdi se po downtownu a fotografuj 📸","Navštiv místní muzeum 🏛️","Zajdi na farmers market 🥕","Uvař host family české jídlo 🥟","Zkus jízdu na kolečkových bruslích ⛸️","Zahraj si minigolf ⛳","Napiš dopis domů ✉️","Zajdi do kostela nebo na komunitní akci s host family ⛪","Udělej si den bez mobilu 📵"];
+const IDEAS=["Vidět západ slunce v poušti 🌵","Jet na road trip do jiného státu 🚗","Navštívit národní park 🏞️","Jít na zápas NBA 🏀","Ochutnat pravé texaské BBQ 🍖","Zažít rodeo 🤠","Navštívit velké město (NYC, Chicago…) 🏙️","Projet se na koni 🐎","Jít na koncert 🎤","Vidět oceán 🌊","Zažít Halloween trick-or-treating 🎃","Jet na horskou dráhu 🎢","Navštívit univerzitní kampus 🎓","Zahrát si na školním koncertě 🎶","Jet žlutým school busem na výlet 🚌","Zkusit kajak nebo paddleboard 🛶","Vidět hvězdy daleko od města ✨","Udělat si fotku se sochou nebo cedulí státu 📸","Jít na drive-in kino 🚙","Vyhrát něco na pouti 🎡"];
+function renderRand(kind){ const arr=kind==='act'?ACTS:IDEAS, i=LS.get('r_'+kind,Math.floor(Math.random()*arr.length))%arr.length;
+  return `<div class="chal" style="font-size:1.2rem;text-align:center;margin:20px 0">${esc(arr[i])}</div><div class="row"><button class="btn" onclick="LS.set('r_${kind}',${Math.floor(Math.random()*1000)});refreshTool()">🎲 Jiný nápad</button>${kind==='idea'?`<button class="btn primary" onclick="ideaAdd(${i})">＋ Do bucket listu</button>`:''}</div>`; }
+function ideaAdd(i){ cfg.bucket.push({id:Date.now(),text:IDEAS[i],done:false}); S.set('usa_bucket_list',cfg.bucket); renderBucket(); toast('✅ Přidáno do bucket listu'); confetti(40); }
+
+/* ---------- 33: kostka, mince, losování ---------- */
+function renderDice(){ return `<div class="row" style="justify-content:center;gap:8px;margin-top:10px"><button class="btn primary" onclick="rollDice()">🎲 Kostka</button><button class="btn primary" onclick="flipCoin()">🪙 Mince</button></div><div class="word" id="diceRes" style="text-align:center;font-size:3rem;margin:16px 0">❔</div><label class="l">🎯 Losování (odděl čárkou)</label><input id="pickIn" placeholder="Pizza, Tacos, Burger" value="${esc(LS.get('pick',''))}" oninput="LS.set('pick',this.value)"><button class="btn" style="width:100%;margin-top:8px" onclick="pickOne()">Vylosovat</button>`; }
+function rollDice(){ $('diceRes').textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][Math.floor(Math.random()*6)]; sfx('tick'); }
+function flipCoin(){ $('diceRes').textContent=Math.random()<.5?'Panna 👑':'Orel 🦅'; sfx('tick'); }
+function pickOne(){ const a=$('pickIn').value.split(',').map(s=>s.trim()).filter(Boolean); if(!a.length) return toast('Napiš možnosti ✍️'); $('diceRes').textContent=a[Math.floor(Math.random()*a.length)]; confetti(40); }
+
+/* ---------- 34–36: stopky, minutka, pomodoro ---------- */
+let sw={run:false,start:0,acc:0,laps:[]}, tm={end:0,left:0,run:false}, pomo={end:0,mode:'work',run:false};
+const fmtMs=ms=>{ const s=Math.max(0,ms)/1000; return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}.${String(Math.floor(ms%1000/100))}`; };
+const fmtS=ms=>{ const s=Math.ceil(Math.max(0,ms)/1000); return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; };
+function renderSW(){ const t=sw.acc+(sw.run?Date.now()-sw.start:0); return `<div class="pct" style="text-align:center;font-size:3rem;margin:16px 0" id="swT">${fmtMs(t)}</div><div class="row" style="justify-content:center;gap:8px"><button class="btn primary" onclick="swToggle()">${sw.run?'⏸️ Stop':'▶️ Start'}</button><button class="btn" onclick="swLap()">🏁 Kolo</button><button class="btn" onclick="sw={run:false,start:0,acc:0,laps:[]};refreshTool()">↺</button></div>${sw.laps.map((l,i)=>`<div class="item"><div class="grow">Kolo ${i+1}</div><b>${fmtMs(l)}</b></div>`).reverse().join('')}`; }
+function swToggle(){ if(sw.run){ sw.acc+=Date.now()-sw.start; sw.run=false; } else { sw.start=Date.now(); sw.run=true; } refreshTool(); }
+function swLap(){ if(!sw.run) return; sw.laps.push(sw.acc+Date.now()-sw.start); refreshTool(); }
+function renderTM(){ const left=tm.run?tm.end-Date.now():tm.left; return `<div class="pct" style="text-align:center;font-size:3rem;margin:16px 0" id="tmT">${fmtS(left)}</div><div class="row" style="justify-content:center;gap:6px">${[1,3,5,10,15,30].map(m=>`<button class="btn sm" onclick="tm={end:Date.now()+${m}*6e4,left:0,run:true};refreshTool()">${m} min</button>`).join('')}</div><div class="row" style="justify-content:center;margin-top:10px;gap:8px"><button class="btn" onclick="tmPause()">${tm.run?'⏸️ Pauza':'▶️ Pokračovat'}</button><button class="btn" onclick="tm={end:0,left:0,run:false};refreshTool()">↺</button></div><div class="sub" style="text-align:center;margin-top:10px">Zazvoní jen s otevřenou appkou.</div>`; }
+function tmPause(){ if(tm.run){ tm.left=tm.end-Date.now(); tm.run=false; } else if(tm.left>0){ tm.end=Date.now()+tm.left; tm.run=true; } refreshTool(); }
+function renderPomo(){ const left=pomo.run?pomo.end-Date.now():(pomo.mode==='work'?25:5)*6e4, done=LS.get('pomo',{})[todayK()]||0;
+  return `<div class="sub" style="text-align:center">${pomo.mode==='work'?'📚 Učení 25 min':'☕ Pauza 5 min'} · dnes ${done} ${pl(done,'blok','bloky','bloků')}</div><div class="pct" style="text-align:center;font-size:3rem;margin:16px 0" id="pmT">${fmtS(left)}</div><div class="row" style="justify-content:center;gap:8px"><button class="btn primary" onclick="pomoStart()">${pomo.run?'⏹️ Zastavit':'▶️ Start'}</button><button class="btn" onclick="pomo.mode=pomo.mode==='work'?'break':'work';pomo.run=false;refreshTool()">Přepnout</button></div>`; }
+function pomoStart(){ if(pomo.run){ pomo.run=false; } else { pomo.end=Date.now()+(pomo.mode==='work'?25:5)*6e4; pomo.run=true; } refreshTool(); }
+// běží i se zavřeným oknem nástroje (dokud je appka otevřená)
+setInterval(()=>{
+  const now=Date.now();
+  if(tm.run && now>=tm.end){ tm.run=false; tm.left=0; sfx('win'); confetti(80); toast('⏰ Minutka doběhla!',4000); if(navigator.vibrate) try{navigator.vibrate([300,100,300])}catch(e){} if(curTool==='timer') refreshTool(); }
+  if(pomo.run && now>=pomo.end){ pomo.run=false; if(pomo.mode==='work'){ const d=LS.get('pomo',{}); d[todayK()]=(d[todayK()]||0)+1; LS.set('pomo',d); toast('🍅 Blok učení hotový! Dej si pauzu.',4000); pomo.mode='break'; } else { toast('☕ Pauza skončila, jdeme na to!',4000); pomo.mode='work'; } sfx('win'); if(curTool==='pomo') refreshTool(); }
+  if(curTool==='sw' && sw.run && $('swT')) $('swT').textContent=fmtMs(sw.acc+now-sw.start);
+  if(curTool==='timer' && tm.run && $('tmT')) $('tmT').textContent=fmtS(tm.end-now);
+  if(curTool==='pomo' && pomo.run && $('pmT')) $('pmT').textContent=fmtS(pomo.end-now);
+},100);
+
+/* ---------- 37: poznámky, 38: kreslení ---------- */
+function renderNotes(){ return `<textarea id="notesTA" style="min-height:300px" placeholder="Cokoli si potřebuješ zapsat…" oninput="LS.set('notes',this.value);$('notesC').textContent=this.value.length+' znaků · uloženo ✓'">${esc(LS.get('notes',''))}</textarea><div class="sub" id="notesC">${LS.get('notes','').length} znaků · ukládá se samo</div>`; }
+let drawing=false, dCol='#ffffff';
+function renderDraw(){ return `<div class="row" style="gap:6px;margin-top:6px">${['#ffffff','#ff4d6d','#4f8cff','#2ee59d','#ffb547','#000000'].map(c=>`<button onclick="dCol='${c}'" style="width:30px;height:30px;border-radius:50%;background:${c};border:2px solid var(--line2)"></button>`).join('')}<button class="btn sm" onclick="drawClear()">🗑️</button><button class="btn sm" onclick="drawSave(true)">⬇️</button></div><canvas id="drawC" width="800" height="800" style="width:100%;aspect-ratio:1;background:#151b3d;border-radius:18px;margin-top:10px;touch-action:none"></canvas>`; }
+function drawInit(){ const c=$('drawC'); if(!c) return; const x=c.getContext('2d'), saved=LS.get('draw',null); if(saved){ const im=new Image(); im.onload=()=>x.drawImage(im,0,0); im.src=saved; }
+  const pos=e=>{ const r=c.getBoundingClientRect(); return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]; };
+  c.onpointerdown=e=>{ drawing=true; c.setPointerCapture(e.pointerId); const [a,b]=pos(e); x.beginPath(); x.moveTo(a,b); };
+  c.onpointermove=e=>{ if(!drawing) return; const [a,b]=pos(e); x.lineTo(a,b); x.strokeStyle=dCol; x.lineWidth=8; x.lineCap='round'; x.lineJoin='round'; x.stroke(); };
+  c.onpointerup=()=>{ drawing=false; drawSave(false); }; }
+function drawClear(){ const c=$('drawC'); c.getContext('2d').clearRect(0,0,c.width,c.height); LS.set('draw',null); }
+function drawSave(dl){ const c=$('drawC'); const u=c.toDataURL('image/png'); LS.set('draw',u); if(dl){ const a=document.createElement('a'); a.href=u; a.download='kresba.png'; a.click(); } }
+
+/* ---------- 39: měsíční rozpočet, 40: spořicí cíl ---------- */
+function renderBudget(){ const lim=LS.get('budget',150), now=new Date(), m=ymd(now).slice(0,7), spent=cfg.money.filter(x=>ymd(new Date(x.id)).slice(0,7)===m).reduce((a,x)=>a+x.usd,0), dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(), left=lim-spent, dl=dim-now.getDate()+1;
+  return `<div class="sub">Počítá se z výdajů v „💸 Kapesné“ za ${MONTHS[now.getMonth()].toLowerCase()}.</div><label class="l" style="margin-top:10px">Měsíční limit ($)</label><input type="number" value="${lim}" oninput="LS.set('budget',num(this.value));" onchange="refreshTool()"><div class="pct" style="margin-top:14px;color:${left<0?'var(--red)':'inherit'}">$${spent.toFixed(0)}<small> / $${lim}</small></div><div class="bar"><i style="width:${Math.min(100,lim?spent/lim*100:0)}%;${left<0?'background:var(--red)':''}"></i></div><div class="sub" style="margin-top:8px">${left>=0?`Zbývá $${left.toFixed(2)} → asi $${(left/dl).toFixed(2)} na den`:`⚠️ Limit překročen o $${(-left).toFixed(2)}`}</div>`; }
+function renderSave(){ const g=LS.get('saving',{name:'',target:500,saved:0}), p=g.target?Math.min(100,g.saved/g.target*100):0;
+  return `<div class="grid" style="grid-template-columns:1fr 1fr;gap:8px"><input placeholder="Na co spořím" value="${esc(g.name)}" onchange="svSet('name',this.value)"><input type="number" placeholder="Cíl $" value="${g.target}" onchange="svSet('target',num(this.value))"></div><div class="pct" style="text-align:center;margin-top:14px">$${g.saved.toFixed(0)}<small> / $${g.target}</small></div><div class="bar"><i style="width:${p}%"></i></div><div class="sub" style="text-align:center;margin-top:6px">${p>=100?'🎉 Cíl splněn!':`Chybí $${(g.target-g.saved).toFixed(2)} (${fmtNum((g.target-g.saved)*cfg.rate)} Kč)`}</div><div class="row" style="justify-content:center;gap:6px;margin-top:12px">${[-10,-5,5,10,20,50].map(a=>`<button class="btn sm ${a>0?'primary':''}" onclick="svAdd(${a})">${a>0?'+':''}${a} $</button>`).join('')}</div>`; }
+function svSet(k,v){ const g=LS.get('saving',{name:'',target:500,saved:0}); g[k]=v; LS.set('saving',g); refreshTool(); }
+function svAdd(a){ const g=LS.get('saving',{name:'',target:500,saved:0}); const was=g.saved>=g.target; g.saved=Math.max(0,g.saved+a); LS.set('saving',g); if(!was&&g.saved>=g.target&&g.target>0){ confetti(150); toast('🎉 Spořicí cíl splněn!'); } refreshTool(); }
+
+/* ---------- 41: statistiky deníku ---------- */
+function renderJStats(){ const ks=Object.keys(cfg.journal).sort(); if(!ks.length) return '<div class="empty">Deník je zatím prázdný 📓</div>';
+  const words=k=>(cfg.journal[k].note||'').split(/\s+/).filter(Boolean).length, tot=ks.reduce((a,k)=>a+words(k),0), longest=ks.reduce((a,k)=>words(k)>words(a)?k:a,ks[0]);
+  const wd=[0,0,0,0,0,0,0]; ks.forEach(k=>wd[parseLocal(k).getDay()]++); const names=['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'], top=wd.indexOf(Math.max(...wd));
+  let best=0,run=0,prev=null; ks.forEach(k=>{ const d=parseLocal(k); run= prev&&daysBetween(prev,d)===1 ? run+1 : 1; best=Math.max(best,run); prev=d; });
+  const st=[['📓',ks.length,'zápisů'],['✍️',fmtNum(tot),'slov celkem'],['📏',Math.round(tot/ks.length),'slov průměrně'],['🔥',best,'nejdelší série dní'],['📷',ks.filter(k=>cfg.journal[k].photo).length,'zápisů s fotkou'],['📅',names[top],'nejčastější den']];
+  return `<div class="grid stats" style="margin-top:10px">${st.map(([e,v,l])=>`<div class="stat"><span class="e">${e}</span><b>${v}</b><span>${l}</span></div>`).join('')}</div><button class="btn" style="width:100%;margin-top:12px" onclick="closeModal();openJournal('${longest}')">📖 Otevřít nejdelší zápis (${fmtDate(parseLocal(longest))})</button>`; }
+
+/* ---------- 42: hledání napříč appkou ---------- */
+function globalSearch(q){ q=q.trim().toLowerCase(); const box=$('gsRes'); if(q.length<2){ box.innerHTML=''; return; } const hit=s=>String(s||'').toLowerCase().includes(q), out=[];
+  Object.keys(cfg.journal).forEach(k=>{ if(hit(cfg.journal[k].note)) out.push(['📓',fmtDate(parseLocal(k))+' – '+cfg.journal[k].note.slice(0,60),`openJournal('${k}')`]); });
+  cfg.bucket.forEach(b=>{ if(hit(b.text)) out.push(['✅',b.text,"location.hash='#bucket'"]); });
+  allEvents().forEach(e=>{ if(hit(e.name)) out.push(['🎆',e.name+' – '+fmtDate(parseLocal(e.date)),"location.hash='#ev'"]); });
+  cfg.friends.forEach(f=>{ if(hit(f.name)||hit(f.where)) out.push(['👥',f.name,"location.hash='#friendsSec'"]); });
+  Object.keys(LISTS).forEach(id=>listData(id).forEach(x=>{ if(Object.values(x).some(hit)) out.push([LISTS[id].ic,LISTS[id].t+': '+(x[LISTS[id].f[0][0]]||''),`openTool('${id}')`]); }));
+  box.innerHTML=out.length?out.slice(0,30).map(([i,t,a])=>`<div class="jitem" onclick="${a}">${i} ${esc(t)}</div>`).join(''):'<div class="empty">Nic nenalezeno 🔍</div>'; }
+
+/* ---------- 43: připnutá akce, 44: export .ics, 45: tisk, 46: PIN, 47: úsporný režim, 48: písmo, 49: zkratky ---------- */
+function renderPrefs(){ const pin=LS.get('pin',''), pinned=LS.get('pinEv',''), ev=allEvents().filter(e=>e.date>=todayK());
+  return `<div class="box"><b>📌 Připnutá akce v hlavičce</b><select style="margin-top:8px" onchange="LS.set('pinEv',this.value);pinChip()"><option value="">— žádná —</option>${ev.map(e=>`<option value="${esc(e.date+'|'+e.name)}" ${pinned===e.date+'|'+e.name?'selected':''}>${esc(e.name)} (${fmtDate(parseLocal(e.date))})</option>`).join('')}</select></div>
+  <div class="box"><b>🔒 PIN na deník</b><div class="sub">Jen proti zvědavcům u tvého mobilu, není to šifrování.</div><div class="row" style="margin-top:8px;flex-wrap:nowrap"><input id="pinIn" type="password" inputmode="numeric" maxlength="8" placeholder="${pin?'PIN je nastavený':'Nový PIN (4–8 číslic)'}"><button class="btn sm" onclick="setPin()">${pin?'Změnit':'Nastavit'}</button>${pin?'<button class="btn sm" onclick="LS.set(\'pin\',\'\');refreshTool();toast(\'🔓 PIN zrušen\')">Zrušit</button>':''}</div></div>
+  <div class="box"><div class="row"><b>🔋 Úsporný režim</b><button class="btn sm" onclick="setLite(!window.LITE)">${window.LITE?'Zapnuto':'Vypnuto'}</button></div><div class="sub">Vypne hvězdy a animace, šetří baterii.</div></div>
+  <div class="box"><b>🔠 Velikost písma</b><div class="row" style="margin-top:8px;justify-content:flex-start;gap:6px">${[[.9,'Menší'],[1,'Normální'],[1.12,'Větší'],[1.25,'Největší']].map(([z,l])=>`<button class="btn sm ${LS.get('zoom',1)===z?'primary':''}" onclick="setZoom(${z})">${l}</button>`).join('')}</div></div>
+  <div class="box"><b>📅 Export do kalendáře</b><div class="sub">Všechny akce a svátky jako soubor .ics pro Apple/Google Kalendář.</div><button class="btn sm" style="margin-top:8px" onclick="exportIcs()">⬇️ Stáhnout .ics</button></div>
+  <div class="box"><b>🖨️ Tisk / PDF</b><div class="sub">Vytiskne přehled celé stránky (nebo ulož jako PDF).</div><button class="btn sm" style="margin-top:8px" onclick="closeModal();setTimeout(()=>print(),300)">🖨️ Tisknout</button></div>
+  <div class="box"><b>⌨️ Klávesové zkratky (počítač)</b><div class="sub">/ hledat · J dnešní deník · W Wrapped · N nástroje · S nastavení · ? nápověda</div></div>`; }
+function pinChip(){ const v=LS.get('pinEv',''), el=$('pinChip'); if(!v){ el.classList.add('hidden'); return; } const [d,...n]=v.split('|'), dd=daysBetween(new Date(),parseLocal(d)); if(dd<0){ el.classList.add('hidden'); return; } el.classList.remove('hidden'); el.textContent=`📌 ${n.join('|')} ${dd===0?'– DNES!':`za ${dni8(dd)}`}`; }
+const dni8 = n => n+' '+pl(n,'den','dny','dní');
+function setPin(){ const v=$('pinIn').value.trim(); if(!/^\d{4,8}$/.test(v)) return toast('PIN musí mít 4–8 číslic'); LS.set('pin',v); pinOk=true; refreshTool(); toast('🔒 PIN nastaven'); }
+let pinOk=false, pinCb=null;
+function askPin(cb){ pinCb=cb; curTool='pin'; $('toolTitle').textContent='🔒 Deník je zamčený'; $('toolBody').innerHTML=`<input id="pinTry" type="password" inputmode="numeric" maxlength="8" placeholder="Zadej PIN" style="margin-top:12px;font-size:1.4rem;text-align:center" onkeydown="if(event.key==='Enter')tryPin()"><button class="btn primary" style="width:100%;margin-top:10px" onclick="tryPin()">Odemknout</button>`; openModal('tool'); setTimeout(()=>$('pinTry')&&$('pinTry').focus(),100); }
+function tryPin(){ if($('pinTry').value===LS.get('pin','')){ pinOk=true; const cb=pinCb; closeModal(); cb&&cb(); } else { toast('❌ Špatný PIN'); sfx('bad'); $('pinTry').value=''; } }
+const needPin = () => LS.get('pin','') && !pinOk;
+const _openJournal=openJournal, _openEntries=openEntries;
+openJournal=function(k){ if(needPin()) return askPin(()=>_openJournal(k)); _openJournal(k); };
+openEntries=function(){ if(needPin()) return askPin(()=>_openEntries()); _openEntries(); };
+function setLite(v){ window.LITE=v; LS.set('lite',v); document.body.classList.toggle('lite',v); $('stars').style.display=v?'none':''; if(curTool==='prefs') refreshTool(); }
+function setZoom(z){ LS.set('zoom',z); document.querySelector('.wrap').style.zoom=z; if(curTool==='prefs') refreshTool(); }
+function exportIcs(){ const ev=allEvents(), d=s=>s.replace(/-/g,''), nx=s=>{ const x=parseLocal(s); x.setDate(x.getDate()+1); return ymd(x).replace(/-/g,''); };
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//USA Tracker//CS'].concat(ev.flatMap(e=>['BEGIN:VEVENT','UID:'+d(e.date)+'-'+encodeURIComponent(e.name).slice(0,40)+'@usa-tracker','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+d(e.date),'DTEND;VALUE=DATE:'+nx(e.date),'SUMMARY:'+e.name.replace(/[,;]/g,' '),'END:VEVENT'])).concat(['END:VCALENDAR']).join('\r\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download='usa-tracker-akce.ics'; a.click(); toast('📅 Kalendář stažen'); }
+addEventListener('keydown',e=>{ if(e.target.matches('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey) return; const k=e.key.toLowerCase();
+  if(k==='/'){ e.preventDefault(); location.hash='#tools2'; setTimeout(()=>$('gsIn').focus(),200); } else if(k==='j') openJournal(todayK()); else if(k==='w') openWrapped(); else if(k==='n') location.hash='#tools2'; else if(k==='s') openSettings(); else if(k==='?') toast('⌨️ / hledat · J deník · W Wrapped · N nástroje · S nastavení',4000); });
+
+/* ---------- rozcestník ---------- */
+const TOOLS = [
+  ...Object.entries(LISTS).map(([id,L])=>[id,L.ic,L.t]),
+  ...Object.entries(LOGS).map(([id,L])=>['log_'+id,L.ic,L.t]),
+  ['grat','🙏','Vděčnost'],['tt','🏫','Rozvrh hodin'],['flash','🃏','Kartičky slovíček'],['slang','🗣️','Kvíz slangu'],
+  ['riddle','🧩','Hádanka dne'],['fact','🇺🇸','Fakt dne'],['joke','😂','Vtip dne'],['cd','⏳','Moje odpočty'],['wc','🌍','Světové hodiny'],
+  ['date','📆','Datum US ⇄ CZ'],['tax','🧾','Daň z nákupu'],['sizes','👟','Velikosti'],['act','🎯','Co dělat o víkendu'],['dice','🎲','Kostka & losování'],
+  ['sw','⏱️','Stopky'],['timer','⏰','Minutka'],['pomo','🍅','Pomodoro'],['notes','📝','Poznámky'],['draw','🎨','Kreslení'],
+  ['budget','📊','Měsíční rozpočet'],['save','🐷','Spořicí cíl'],['jstats','📈','Statistiky deníku'],['idea','💭','Nápady do bucket listu'],['prefs','⚙️','Předvolby appky']
+];
+function toolHtml(id){
+  if(LISTS[id]) return renderList(id); if(id.startsWith('log_')) return renderLog(id.slice(4));
+  return ({grat:renderGrat,tt:renderTT,flash:renderFlash,slang:renderSlang,riddle:()=>renderDaily3('riddle'),fact:()=>renderDaily3('fact'),joke:()=>renderDaily3('joke'),cd:renderCD,wc:renderWC,date:renderDate,tax:renderTax,sizes:renderSizes,act:()=>renderRand('act'),idea:()=>renderRand('idea'),dice:renderDice,sw:renderSW,timer:renderTM,pomo:renderPomo,notes:renderNotes,draw:renderDraw,budget:renderBudget,save:renderSave,jstats:renderJStats,prefs:renderPrefs}[id]||(()=>''))();
+}
+function openTool(id){ const t=TOOLS.find(x=>x[0]===id); if(!t) return; openModal('tool'); curTool=id; $('toolTitle').textContent=t[1]+' '+t[2]; refreshTool();
+  if(id==='cd'||id==='wc') toolTimer=setInterval(()=>{ if(curTool===id && !document.activeElement.matches('input,select')) refreshTool(); },1000);
+  const used=LS.get('used',[]); if(!used.includes(id)){ used.push(id); LS.set('used',used); checkBadges(); } }
+function refreshTool(){ if(!curTool||curTool==='pin') return; const sc=$('toolBody').closest('.sheet').scrollTop; $('toolBody').innerHTML=toolHtml(curTool); $('toolBody').closest('.sheet').scrollTop=sc; if(curTool==='draw') drawInit(); if(curTool==='tax') taxCalc(); renderToolsGrid(); }
+function renderToolsGrid(){ $('toolsGrid').innerHTML=TOOLS.map(([id,ic,t])=>`<button class="tool" onclick="openTool('${id}')"><span>${ic}</span>${esc(t)}</button>`).join(''); $('toolsCount').textContent=TOOLS.length+' nástrojů'; }
+renderToolsGrid();
+if(LS.get('lite',false)) setLite(true);
+if(LS.get('zoom',1)!==1) setZoom(LS.get('zoom',1));
+pinChip(); setInterval(pinChip,60000);
+
 
 /* ================= START ================= */
 S.set('usa_bucket_list', cfg.bucket); S.set('usa_pack', cfg.pack);

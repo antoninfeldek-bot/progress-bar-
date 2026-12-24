@@ -34,3 +34,11 @@ Všechna data jsou uložená jen v prohlížeči (localStorage).
 - 🕰️ Stroj času po dnech až rok zpátky (i před USA), fotky z vybraného nebo nejbližšího dne, ▶️ přehrání
 - 📅 „Na tento den před rokem“ + okno s povolením přístupu k fotkám
 - 🖼️ Galerie podle měsíců, detail fotky s opravou data a mazáním, tečky u dnů s fotkou v kalendáři
+
+### Nové ve v8 – 🧰 Nástroje & seznamy (50 věcí)
+- Seznamy: výlety, dárky domů, filmy, jídla, písničky, hlášky, úkoly, známky, po návratu, co chybí z domova, co jsem se naučil, moje slovíčka, dluhy, kontakty
+- Denní záznamy: trénink na nástroj, spánek, voda, sport, kroky · vděčnost · rozvrh hodin
+- Kartičky slovíček, kvíz slangu, hádanka / fakt / vtip dne
+- Vlastní odpočty, světové hodiny, datum US ⇄ CZ, daň z nákupu, velikosti, kostka & losování, nápady na víkend a do bucket listu
+- Stopky, minutka, pomodoro, poznámky, kreslení, měsíční rozpočet, spořicí cíl, statistiky deníku
+- Hledání v celé appce, připnutá akce, export do kalendáře (.ics), tisk/PDF, PIN na deník, úsporný režim, velikost písma, klávesové zkratky
